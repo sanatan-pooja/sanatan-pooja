@@ -211,7 +211,7 @@
     // =========================================================
     // Apni Google Sheet ko "File -> Share -> Publish to web -> CSV" karke
     // jo link mile, use neeche quotes ke andar paste kar dein:
-    const GOOGLE_SHEET_CSV_URL = 'https://docs.https://docs.google.com/spreadsheets/d/e/2PACX-1vTOYkFuUtdsjo3YaSpTdAoX-M8shZNPdAxeiDpg1LGXz4j_gk31XnBJRcOzlNXeqPkUGJq1Q0KzK0ID/pub?output=csv';
+    const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTOYkFuUtdsjo3YaSpTdAoX-M8shZNPdAxeiDpg1LGXz4j_gk31XnBJRcOzlNXeqPkUGJq1Q0KzK0ID/pub?output=csv';
 
     // =========================================================
     // 1. AUTHENTIC DEVOTIONAL CONTENT DATABASE (BUILT-IN + LIVE)
@@ -1520,10 +1520,25 @@
     // =========================================================
     // 5. NAVIGATION & RENDER ENGINE
     // =========================================================
+    function pushNavState() {
+      try {
+        history.pushState(
+          {
+            view: state.view,
+            selectedCategoryId: state.selectedCategoryId,
+            selectedItemId: state.selectedItemId,
+            previousView: state.previousView
+          },
+          ''
+        );
+      } catch (e) {}
+    }
+
     function openCategory(catId) {
       state.previousView = state.view;
       state.selectedCategoryId = catId;
       state.view = 'category';
+      pushNavState();
       window.scrollTo({ top: 0, behavior: 'instant' });
       render();
     }
@@ -1536,11 +1551,21 @@
       const item = ITEMS.find((i) => i.id === itemId);
       if (item) state.selectedCategoryId = item.category;
       state.view = 'reader';
+      pushNavState();
       window.scrollTo({ top: 0, behavior: 'instant' });
       render();
     }
 
-    function navigateBack() {
+    function navigateBack(fromPopState) {
+      const modal = document.getElementById('note-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        closeNoteModal();
+        return;
+      }
+      if (!fromPopState && history.length > 1 && state.view !== 'home') {
+        history.back();
+        return;
+      }
       if (state.view === 'reader') {
         if (state.previousView === 'favourites' || state.previousView === 'home') {
           state.view = state.previousView;
@@ -2245,7 +2270,9 @@
       }
       const goMala = e.target.closest('[data-go-mala]');
       if (goMala) {
+        state.previousView = state.view;
         state.view = 'mala';
+        pushNavState();
         window.scrollTo({ top: 0, behavior: 'instant' });
         render();
         return;
@@ -2271,7 +2298,7 @@
     });
 
     // Static header & nav listeners
-    document.getElementById('btn-back').addEventListener('click', navigateBack);
+    document.getElementById('btn-back').addEventListener('click', () => navigateBack(false));
 
     document.getElementById('btn-shankh').addEventListener('click', () => {
       playShankhSound();
@@ -2291,7 +2318,11 @@
 
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.view = btn.dataset.nav;
+        if (state.view !== btn.dataset.nav) {
+          state.previousView = state.view;
+          state.view = btn.dataset.nav;
+          pushNavState();
+        }
         window.scrollTo({ top: 0, behavior: 'instant' });
         render();
       });
@@ -2486,7 +2517,29 @@
       }
     }
 
+    // Android Hardware / Gesture Back Button Handler
+    window.addEventListener('popstate', (event) => {
+      const modal = document.getElementById('note-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        closeNoteModal();
+        return;
+      }
+      if (event.state && event.state.view) {
+        state.view = event.state.view;
+        state.selectedCategoryId = event.state.selectedCategoryId || null;
+        state.selectedItemId = event.state.selectedItemId || null;
+        state.previousView = event.state.previousView || 'home';
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        render();
+      } else if (state.view !== 'home') {
+        navigateBack(true);
+      }
+    });
+
     // Init
+    try {
+      history.replaceState({ view: 'home', selectedCategoryId: null, selectedItemId: null, previousView: 'home' }, '');
+    } catch (e) {}
     loadCachedSheetItems();
     applyTheme();
     render();
