@@ -1,13 +1,13 @@
-const CACHE_NAME = 'sanatan-pooja-v1';
+const CACHE_NAME = 'sanatan-pooja-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './privacy-policy.html',
-  './images/hero.jpg',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-512-maskable.png'
+  './hero.jpg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-512-maskable.png'
 ];
 
 self.addEventListener('install', (event) => {
