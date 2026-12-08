@@ -76,7 +76,6 @@ jobs:
               <color name="colorPrimary">#d9531e</color>
               <color name="colorPrimaryDark">#b9380b</color>
               <color name="colorAccent">#e67e22</color>
-              <color name="ic_launcher_background">#b9380b</color>
           </resources>
           """)
           PYEOF
