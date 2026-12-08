@@ -207,9 +207,16 @@
 
   <script>
     // =========================================================
-    // 1. AUTHENTIC DEVOTIONAL CONTENT DATABASE (OFFLINE JSON)
+    // 0. GOOGLE SHEETS LIVE SYNC CONFIG
     // =========================================================
-    const CATEGORIES = [
+    // Apni Google Sheet ko "File -> Share -> Publish to web -> CSV" karke
+    // jo link mile, use neeche quotes ke andar paste kar dein:
+    const GOOGLE_SHEET_CSV_URL = '';
+
+    // =========================================================
+    // 1. AUTHENTIC DEVOTIONAL CONTENT DATABASE (BUILT-IN + LIVE)
+    // =========================================================
+    const BASE_CATEGORIES = [
       {
         id: 'din-pooja',
         title: 'दिन के अनुसार पूजा',
@@ -324,7 +331,7 @@
       }
     ];
 
-    const ITEMS = [
+    const BASE_ITEMS = [
       // --- आरती संग्रह ---
       {
         id: 'aarti-ganesh',
@@ -1270,8 +1277,13 @@
       notes: 'sanatan_app_notes_v1',
       theme: 'sanatan_app_theme_v1',
       fontSize: 'sanatan_app_fontsize_v1',
-      mala: 'sanatan_app_mala_v1'
+      mala: 'sanatan_app_mala_v1',
+      sheetCache: 'sanatan_app_sheet_cache_v1',
+      sheetSyncTime: 'sanatan_app_sheet_sync_time_v1'
     };
+
+    let CATEGORIES = [...BASE_CATEGORIES];
+    let ITEMS = [...BASE_ITEMS];
 
     const MALA_MANTRAS = [
       'ॐ नमः शिवाय',
@@ -1963,6 +1975,10 @@
             <h2 class="text-lg font-bold">सनातन पूजा संग्रह</h2>
             <p class="text-xs text-muted">हिन्दू धर्म ग्रंथ, आरती, चालीसा, मन्त्र, गीता एवं दैनिक पूजा विधि का आधुनिक और सरल मोबाइल ऐप डेमो।</p>
             <div class="pt-2 flex items-center justify-center gap-2">
+              <button id="btn-sync-sheet" type="button" class="px-4 py-2 rounded-xl surface-subtle text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#d9531e]"></i>
+                <span>नया डेटा सिंक करें</span>
+              </button>
               <button id="btn-share-app" type="button" class="px-4 py-2 rounded-xl bg-[#d9531e] text-white text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
                 <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
                 <span>इस ऐप को शेयर करें</span>
@@ -2185,6 +2201,11 @@
         addNoteBtn.addEventListener('click', () => openNoteModal(null));
       }
 
+      const syncBtn = document.getElementById('btn-sync-sheet');
+      if (syncBtn) {
+        syncBtn.addEventListener('click', () => syncFromGoogleSheet(true));
+      }
+
       const shareAppBtn = document.getElementById('btn-share-app');
       if (shareAppBtn) {
         shareAppBtn.addEventListener('click', () => {
@@ -2313,9 +2334,163 @@
       bar.style.width = pct.toFixed(1) + '%';
     });
 
+    // =========================================================
+    // 7. GOOGLE SHEETS LIVE CSV SYNC ENGINE
+    // =========================================================
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+      const clean = text.replace(/^\uFEFF/, '');
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(field);
+            field = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function applyExternalItems(extItems) {
+      CATEGORIES = [...BASE_CATEGORIES];
+      const itemMap = new Map();
+      BASE_ITEMS.forEach((it) => itemMap.set(it.id, it));
+
+      const extraGradients = [
+        'from-orange-500 to-rose-600',
+        'from-amber-600 to-orange-700',
+        'from-teal-600 to-cyan-700',
+        'from-indigo-600 to-purple-700'
+      ];
+
+      extItems.forEach((raw, idx) => {
+        if (!raw || !raw.title || !raw.content) return;
+        const catRaw = (raw.category || 'aarti').trim();
+        const catId = catRaw.toLowerCase().replace(/\s+/g, '-');
+        if (!CATEGORIES.some((c) => c.id === catId)) {
+          CATEGORIES.push({
+            id: catId,
+            title: catRaw,
+            en: catId,
+            subtitle: 'नया संकलित संग्रह',
+            emoji: '🕉️',
+            gradient: extraGradients[idx % extraGradients.length]
+          });
+        }
+        const id = (raw.id && raw.id.trim()) ? raw.id.trim() : ('sheet_' + idx + '_' + catId);
+        itemMap.set(id, {
+          id,
+          category: catId,
+          title: raw.title.trim(),
+          subtitle: (raw.subtitle || '').trim() || 'संकलित पाठ',
+          keywords: ((raw.keywords || '') + ' ' + raw.title + ' ' + catRaw).trim(),
+          content: raw.content.replace(/\\n/g, '\n').trim()
+        });
+      });
+
+      ITEMS = Array.from(itemMap.values());
+    }
+
+    function loadCachedSheetItems() {
+      const cached = safeRead(STORAGE_KEYS.sheetCache, []);
+      if (Array.isArray(cached) && cached.length > 0) {
+        applyExternalItems(cached);
+      }
+    }
+
+    async function syncFromGoogleSheet(showFeedback) {
+      if (!GOOGLE_SHEET_CSV_URL || !GOOGLE_SHEET_CSV_URL.trim().startsWith('http')) {
+        if (showFeedback) showToast('पहले index.html में Google Sheet CSV लिंक जोड़ें');
+        return;
+      }
+      try {
+        if (showFeedback) showToast('नया डेटा सिंक हो रहा है...');
+        const sep = GOOGLE_SHEET_CSV_URL.includes('?') ? '&' : '?';
+        const res = await fetch(GOOGLE_SHEET_CSV_URL + sep + '_t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+        if (rows.length < 2) {
+          if (showFeedback) showToast('शीट में कोई नया पाठ नहीं मिला');
+          return;
+        }
+        const headers = rows[0].map((h) => h.trim().toLowerCase());
+        const idxOf = (name) => headers.indexOf(name);
+        const iId = idxOf('id');
+        const iCat = idxOf('category');
+        const iTitle = idxOf('title');
+        const iSub = idxOf('subtitle');
+        const iKey = idxOf('keywords');
+        const iContent = idxOf('content');
+
+        const parsed = [];
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          const title = iTitle >= 0 ? (cols[iTitle] || '').trim() : '';
+          const content = iContent >= 0 ? (cols[iContent] || '').trim() : '';
+          if (!title || !content) continue;
+          parsed.push({
+            id: iId >= 0 ? (cols[iId] || '').trim() : '',
+            category: iCat >= 0 ? (cols[iCat] || '').trim() : 'aarti',
+            title,
+            subtitle: iSub >= 0 ? (cols[iSub] || '').trim() : '',
+            keywords: iKey >= 0 ? (cols[iKey] || '').trim() : '',
+            content
+          });
+        }
+
+        if (parsed.length > 0) {
+          safeWrite(STORAGE_KEYS.sheetCache, parsed);
+          safeWrite(STORAGE_KEYS.sheetSyncTime, new Date().toLocaleString('hi-IN'));
+          applyExternalItems(parsed);
+          render();
+          if (showFeedback) showToast('✅ ' + parsed.length + ' लाइव पाठ अपडेट हो गए!');
+        } else if (showFeedback) {
+          showToast('शीट खाली है या कॉलम नाम जांचें');
+        }
+      } catch (e) {
+        if (showFeedback) showToast('सिंक नहीं हो सका — इंटरनेट या शीट लिंक जांचें');
+      }
+    }
+
     // Init
+    loadCachedSheetItems();
     applyTheme();
     render();
+    syncFromGoogleSheet(false);
   </script>
 </body>
 </html>
