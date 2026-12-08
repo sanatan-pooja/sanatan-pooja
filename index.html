@@ -4,17 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>सनातन पूजा संग्रह — हिन्दू धर्म ग्रंथ एवं पूजा विधि</title>
-  <meta name="description" content="हिन्दू धर्म ग्रंथ, आरती, चालीसा, मन्त्र, श्रीमद्भगवद्गीता, श्रीरामचरितमानस एवं 108 माला जप काउंटर" />
-  <meta name="theme-color" content="#d9531e" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="पूजा संग्रह" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="./vendor/tailwind.js"></script>
+  <script src="./vendor/lucide.min.js"></script>
   <style>
     :root {
       --bg-page: #fdf8f2;
@@ -1971,11 +1962,7 @@
             </div>
             <h2 class="text-lg font-bold">सनातन पूजा संग्रह</h2>
             <p class="text-xs text-muted">हिन्दू धर्म ग्रंथ, आरती, चालीसा, मन्त्र, गीता एवं दैनिक पूजा विधि का आधुनिक और सरल मोबाइल ऐप डेमो।</p>
-            <div class="pt-2 flex items-center justify-center gap-2 flex-wrap">
-              <a href="./privacy-policy.html" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl surface-subtle text-xs font-bold flex items-center gap-1.5">
-                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#d9531e]"></i>
-                <span>Privacy Policy</span>
-              </a>
+            <div class="pt-2 flex items-center justify-center gap-2">
               <button id="btn-share-app" type="button" class="px-4 py-2 rounded-xl bg-[#d9531e] text-white text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
                 <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
                 <span>इस ऐप को शेयर करें</span>
@@ -2329,12 +2316,6 @@
     // Init
     applyTheme();
     render();
-    // Register Service Worker for Offline PWA & Android APK (PWABuilder)
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>

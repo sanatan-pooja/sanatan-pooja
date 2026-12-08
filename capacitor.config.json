@@ -1,0 +1,8 @@
+{
+  "appId": "com.sanatanpooja.app",
+  "appName": "सनातन पूजा संग्रह",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#fdf8f2"
+  }
+}
