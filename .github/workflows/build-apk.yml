@@ -156,12 +156,9 @@ jobs:
           assert 'buildTypes {' in g, 'buildTypes block not found'
           g = g.replace('buildTypes {', signing_block, 1)
 
-          rel_anchor = 'release {
-'
+          rel_anchor = 'release {\n'
           assert rel_anchor in g, 'release block not found'
-          g = g.replace(rel_anchor, 'release {
-            signingConfig signingConfigs.release
-', 1)
+          g = g.replace(rel_anchor, 'release {\n            signingConfig signingConfigs.release\n', 1)
           open(gradle_path, 'w', encoding='utf-8').write(g)
           PYEOF
 
