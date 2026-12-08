@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>सनातन पूजा संग्रह — हिन्दू धर्म ग्रंथ एवं पूजा विधि</title>
+  <meta name="description" content="हिन्दू धर्म ग्रंथ, आरती, चालीसा, मन्त्र, श्रीमद्भगवद्गीता, श्रीरामचरितमानस एवं 108 माला जप काउंटर" />
+  <meta name="theme-color" content="#d9531e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="पूजा संग्रह" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #fdf8f2;
+      --bg-card: #ffffff;
+      --bg-subtle: #fff3e4;
+      --text-main: #2b1810;
+      --text-muted: #6e4e3c;
+      --border-soft: #f0dcc6;
+      --accent: #d9531e;
+      --accent-dark: #a8380b;
+      --accent-soft: #ffedd5;
+    }
+
+    body.theme-sepia {
+      --bg-page: #f5ebd6;
+      --bg-card: #fbf4e4;
+      --bg-subtle: #efe0c2;
+      --text-main: #3b2614;
+      --text-muted: #6c4f35;
+      --border-soft: #e0cca8;
+    }
+
+    body.theme-dark {
+      --bg-page: #14110f;
+      --bg-card: #1f1a17;
+      --bg-subtle: #2b231e;
+      --text-main: #f5ebe0;
+      --text-muted: #bda796;
+      --border-soft: #382d26;
+    }
+
+    body {
+      font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-page);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(43, 24, 16, 0.08);
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    .bell-ring {
+      animation: bellSwing 0.7s ease-in-out;
+    }
+
+    @keyframes bellSwing {
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(18deg); }
+      40% { transform: rotate(-16deg); }
+      60% { transform: rotate(12deg); }
+      80% { transform: rotate(-8deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .reader-text {
+      line-height: 1.95;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .toast-enter {
+      animation: toastUp 0.25s ease-out forwards;
+    }
+
+    @keyframes toastUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="theme-light">
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header id="app-header" class="sticky top-0 z-30 bg-gradient-to-r from-[#b9380b] via-[#d9531e] to-[#e67e22] text-white shadow-md">
+      <div class="flex items-center justify-between px-4 py-3 gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="btn-back" type="button" aria-label="वापस जाएं" class="hidden p-1.5 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 transition shrink-0">
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          </button>
+          <div id="brand-om" class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-xl font-bold shrink-0 shadow-inner">
+            ॐ
+          </div>
+          <div class="min-w-0">
+            <h1 id="header-title" class="text-base font-bold leading-tight truncate">सनातन पूजा संग्रह</h1>
+            <p id="header-subtitle" class="text-[11px] text-orange-100 truncate">संपूर्ण धर्म ग्रंथ एवं पूजा विधि</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-shankh" type="button" title="शंख ध्वनि बजाएं" aria-label="शंख ध्वनि बजाएं" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 transition flex items-center justify-center text-base">
+            🐚
+          </button>
+          <button id="btn-bell" type="button" title="मंदिर घंटी बजाएं" aria-label="मंदिर घंटी बजाएं" class="p-2 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 transition">
+            <i data-lucide="bell-ring" class="w-5 h-5"></i>
+          </button>
+          <button id="btn-theme" type="button" title="थीम बदलें" aria-label="थीम बदलें" class="p-2 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 transition">
+            <i data-lucide="sun-moon" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Reader scroll progress bar -->
+      <div id="reader-progress-wrap" class="hidden h-1 w-full bg-black/20">
+        <div id="reader-progress-bar" class="h-full bg-amber-300 transition-all duration-150" style="width: 0%;"></div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main id="app-main" class="flex-1 pb-24 overflow-x-hidden">
+      <!-- Views rendered dynamically -->
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[520px] z-30 surface-card border-t shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+      <div class="grid grid-cols-5 py-1.5 px-1">
+        <button data-nav="home" type="button" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <i data-lucide="home" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[10px] font-medium">होम</span>
+        </button>
+        <button data-nav="mala" type="button" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <i data-lucide="circle-dot" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[10px] font-medium">जप माला</span>
+        </button>
+        <button data-nav="favourites" type="button" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition relative">
+          <i data-lucide="heart" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[10px] font-medium">पसंदीदा</span>
+          <span id="fav-badge" class="hidden absolute top-1 right-2 min-w-[16px] h-4 px-1 rounded-full bg-[#d9531e] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button data-nav="notebook" type="button" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <i data-lucide="notebook-pen" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[10px] font-medium">नोट बुक</span>
+        </button>
+        <button data-nav="about" type="button" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <i data-lucide="info" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[10px] font-medium">जानकारी</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#2b1810] text-white text-xs font-medium shadow-lg max-w-[90%] text-center whitespace-nowrap"></div>
+
+    <!-- Note Modal -->
+    <div id="note-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+      <div class="surface-card w-full max-w-[460px] rounded-2xl p-5 shadow-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="note-modal-title" class="text-base font-bold">नया पूजा नोट लिखें</h3>
+          <button id="btn-close-note-modal" type="button" aria-label="बंद करें" class="p-1.5 rounded-full surface-subtle">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <form id="note-form" class="space-y-3">
+          <div>
+            <label for="note-title-input" class="block text-xs font-semibold text-muted mb-1">शीर्षक (Title)</label>
+            <input id="note-title-input" type="text" required placeholder="जैसे: सोमवार व्रत संकल्प या मंत्र नोट" class="w-full px-3.5 py-2.5 rounded-xl surface-subtle border border-[var(--border-soft)] text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <div>
+            <label for="note-body-input" class="block text-xs font-semibold text-muted mb-1">विवरण (Note)</label>
+            <textarea id="note-body-input" rows="5" required placeholder="यहाँ अपना संकल्प, मंत्र, व्रत तारीख या पूजा सामग्री लिखें..." class="w-full px-3.5 py-2.5 rounded-xl surface-subtle border border-[var(--border-soft)] text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none"></textarea>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button id="btn-cancel-note" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold surface-subtle">रद्द करें</button>
+            <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-[#d9531e] text-white hover:bg-[#b9380b] active:scale-95 transition">सेव करें</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. AUTHENTIC DEVOTIONAL CONTENT DATABASE (OFFLINE JSON)
+    // =========================================================
+    const CATEGORIES = [
+      {
+        id: 'din-pooja',
+        title: 'दिन के अनुसार पूजा',
+        en: 'din weekday pooja monday tuesday wednesday thursday friday saturday sunday',
+        subtitle: 'सोमवार से रविवार दैनिक पूजा विधि',
+        emoji: '🪔',
+        gradient: 'from-orange-500 to-amber-600'
+      },
+      {
+        id: 'aarti',
+        title: 'आरती संग्रह',
+        en: 'aarti ganesh laxmi shiv durga hanuman',
+        subtitle: 'प्रमुख देवी-देवताओं की आरती',
+        emoji: '🔥',
+        gradient: 'from-red-500 to-orange-600'
+      },
+      {
+        id: 'chalisa',
+        title: 'चालीसा संग्रह',
+        en: 'chalisa hanuman ganesh shiv durga',
+        subtitle: 'हनुमान, गणेश व अन्य पावन चालीसा',
+        emoji: '🙏',
+        gradient: 'from-amber-500 to-yellow-600'
+      },
+      {
+        id: 'mantra',
+        title: 'मन्त्र संग्रह',
+        en: 'mantra gayatri mahamrityunjaya om',
+        subtitle: 'वैदिक एवं सिद्ध मन्त्र अर्थ सहित',
+        emoji: '🕉️',
+        gradient: 'from-rose-600 to-red-700'
+      },
+      {
+        id: 'gita',
+        title: 'श्रीमद्भगवद्गीता',
+        en: 'bhagavad gita geeta krishna shloka',
+        subtitle: 'प्रमुख अध्याय, श्लोक एवं सरल अर्थ',
+        emoji: '📖',
+        gradient: 'from-indigo-600 to-blue-700'
+      },
+      {
+        id: 'ramcharitmanas',
+        title: 'श्रीरामचरितमानस',
+        en: 'ramcharitmanas ramayan sundarkand balkand',
+        subtitle: 'बालकाण्ड व सुन्दरकाण्ड की पावन चौपाइयाँ',
+        emoji: '🏹',
+        gradient: 'from-emerald-600 to-teal-700'
+      },
+      {
+        id: 'vrat',
+        title: 'व्रत और उत्सव',
+        en: 'vrat utsav ekadashi navratri mahashivratri',
+        subtitle: 'एकादशी, नवरात्रि व महाशिवरात्रि विधि',
+        emoji: '🌺',
+        gradient: 'from-pink-600 to-rose-600'
+      },
+      {
+        id: 'stotra',
+        title: 'स्तोत्र संग्रह',
+        en: 'stotra shiv tandav vishnu stuti',
+        subtitle: 'पावन स्तोत्र व ध्यान श्लोक',
+        emoji: '✨',
+        gradient: 'from-purple-600 to-violet-700'
+      },
+      {
+        id: 'kavach',
+        title: 'सम्पूर्ण कवच संग्रह',
+        en: 'kavach durga narayan hanuman suraksha',
+        subtitle: 'श्री दुर्गा एवं नारायण कवच पाठ',
+        emoji: '🛡️',
+        gradient: 'from-amber-600 to-red-700'
+      },
+      {
+        id: 'sahasranam',
+        title: 'सहस्त्रनाम व नामावली',
+        en: 'sahasranam vishnu lalita shiv namavali',
+        subtitle: 'विष्णु व ललिता सहस्त्रनाम परिचय',
+        emoji: '📜',
+        gradient: 'from-cyan-600 to-blue-700'
+      },
+      {
+        id: 'katha',
+        title: 'पौराणिक कथाएँ',
+        en: 'pauranik katha story ganesh samudra manthan',
+        subtitle: 'प्रेरक धर्म कथाएँ एवं महात्म्य',
+        emoji: '📚',
+        gradient: 'from-teal-600 to-emerald-700'
+      },
+      {
+        id: 'havan',
+        title: 'सम्पूर्ण हवन विधि',
+        en: 'havan yagya vidhi ahuti mantra',
+        subtitle: 'दैनिक सरल हवन व आहुति मन्त्र',
+        emoji: '🪵',
+        gradient: 'from-orange-600 to-red-600'
+      },
+      {
+        id: 'sanskar',
+        title: 'संस्कार विधि',
+        en: 'sanskar 16 solah vidhi hindu tradition',
+        subtitle: 'हिन्दू धर्म के सोलह प्रमुख संस्कार',
+        emoji: '🪷',
+        gradient: 'from-fuchsia-600 to-purple-700'
+      },
+      {
+        id: 'bhajan',
+        title: 'भजन संग्रह',
+        en: 'bhajan meera krishna ram achyutam keshavam',
+        subtitle: 'मधुर भक्ति भजन एवं संकीर्तन',
+        emoji: '🎵',
+        gradient: 'from-rose-500 to-pink-600'
+      }
+    ];
+
+    const ITEMS = [
+      // --- आरती संग्रह ---
+      {
+        id: 'aarti-ganesh',
+        category: 'aarti',
+        title: 'श्री गणेश जी की आरती',
+        subtitle: 'जय गणेश जय गणेश देवा',
+        keywords: 'ganesh aarti jai ganesh deva ganpati',
+        content: `जय गणेश जय गणेश, जय गणेश देवा।
+माता जाकी पार्वती, पिता महादेवा॥
+
+एक दंत दयावंत, चार भुजा धारी।
+माथे सिंदूर सोहे, मूसे की सवारी॥
+जय गणेश जय गणेश, जय गणेश देवा...
+
+पान चढ़े फल चढ़े, और चढ़े मेवा।
+लड्डुअन का भोग लगे, संत करें सेवा॥
+जय गणेश जय गणेश, जय गणेश देवा...
+
+अंधन को आँख देत, कोढ़िन को काया।
+बाँझन को पुत्र देत, निर्धन को माया॥
+जय गणेश जय गणेश, जय गणेश देवा...
+
+'सूर' श्याम शरण आए, सफल कीजे सेवा।
+माता जाकी पार्वती, पिता महादेवा॥
+दीनन की लाज रखो, शंभु सुतकारी।
+कामना को पूर्ण करो, जाऊँ बलिहारी॥
+
+जय गणेश जय गणेश, जय गणेश देवा।
+माता जाकी पार्वती, पिता महादेवा॥`
+      },
+      {
+        id: 'aarti-shiv',
+        category: 'aarti',
+        title: 'श्री शिव जी की आरती',
+        subtitle: 'ॐ जय शिव ओंकारा',
+        keywords: 'shiv aarti om jai shiv omkara mahadev bholenath',
+        content: `ॐ जय शिव ओंकारा, स्वामी जय शिव ओंकारा।
+ब्रह्मा विष्णु सदाशिव, अर्द्धांगी धारा॥
+ॐ जय शिव ओंकारा...
+
+एकानन चतुरानन, पंचानन राजे।
+हंसासन गरुड़ासन, वृषवाहन साजे॥
+ॐ जय शिव ओंकारा...
+
+दो भुज चार चतुर्भुज, दस भुज अति सोहे।
+त्रिगुण रूप निरखता, त्रिभुवन जन मोहे॥
+ॐ जय शिव ओंकारा...
+
+अक्षमाला वनमाला, रुण्डमाला धारी।
+चंदन मृगमद सोहै, भाले शशिधारी॥
+ॐ जय शिव ओंकारा...
+
+श्वेतांबर पीतांबर, बाघांबर अंगे।
+सनकादिक गरुड़ादिक, भूतादिक संगे॥
+ॐ जय शिव ओंकारा...
+
+कर के मध्य कमंडलु, चक्र त्रिशूल धर्ता।
+जगकर्ता जगभर्ता, जगसंहारकर्ता॥
+ॐ जय शिव ओंकारा...
+
+ब्रह्मा विष्णु सदाशिव, जानत अविवेका।
+प्रणवाक्षर के मध्ये, ये तीनों एका॥
+ॐ जय शिव ओंकारा...
+
+त्रिगुण शिवजी की आरती, जो कोई नर गावे।
+कहत शिवानंद स्वामी, मनवांछित फल पावे॥
+ॐ जय शिव ओंकारा...`
+      },
+      {
+        id: 'aarti-laxmi',
+        category: 'aarti',
+        title: 'श्री लक्ष्मी माता की आरती',
+        subtitle: 'ॐ जय लक्ष्मी माता',
+        keywords: 'laxmi lakshmi mata aarti diwali',
+        content: `ॐ जय लक्ष्मी माता, मैया जय लक्ष्मी माता।
+तुमको निशिदिन सेवत, हरि विष्णु विधाता॥
+ॐ जय लक्ष्मी माता...
+
+उमा रमा ब्रह्माणी, तुम ही जग-माता।
+सूर्य-चंद्रमा ध्यावत, नारद ऋषि गाता॥
+ॐ जय लक्ष्मी माता...
+
+दुर्गा रूप निरंजनी, सुख संपत्ति दाता।
+जो कोई तुमको ध्यावत, ऋद्धि-सिद्धि धन पाता॥
+ॐ जय लक्ष्मी माता...
+
+तुम पाताल-निवासिनि, तुम ही शुभदाता।
+कर्म-प्रभाव-प्रकाशिनी, भवनिधि की त्राता॥
+ॐ जय लक्ष्मी माता...
+
+जिस घर में तुम रहतीं, सब सद्गुण आता।
+सब संभव हो जाता, मन नहीं घबराता॥
+ॐ जय लक्ष्मी माता...
+
+तुम बिन यज्ञ न होते, वस्त्र न कोई पाता।
+खान-पान का वैभव, सब तुमसे आता॥
+ॐ जय लक्ष्मी माता...
+
+शुभ-गुण मंदिर सुंदर, क्षीरोदधि-जाता।
+रत्न चतुर्दश तुम बिन, कोई नहीं पाता॥
+ॐ जय लक्ष्मी माता...
+
+महालक्ष्मी जी की आरती, जो कोई जन गाता।
+उर आनंद समाता, पाप उतर जाता॥
+ॐ जय लक्ष्मी माता...`
+      },
+
+      // --- चालीसा संग्रह ---
+      {
+        id: 'chalisa-hanuman',
+        category: 'chalisa',
+        title: 'श्री हनुमान चालीसा',
+        subtitle: 'संपूर्ण दोहा एवं चौपाई',
+        keywords: 'hanuman chalisa bajrangbali shri guru charan saroj raj',
+        content: `॥ दोहा ॥
+श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।
+बरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥
+बुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार।
+बल बुधि बिद्या देहु मोहिं, हरहु कलेस बिकार॥
+
+॥ चौपाई ॥
+जय हनुमान ज्ञान गुन सागर।
+जय कपीस तिहुँ लोक उजागर॥ १ ॥
+
+राम दूत अतुलित बल धामा।
+अंजनि-पुत्र पवनसुत नामा॥ २ ॥
+
+महाबीर बिक्रम बजरंगी।
+कुमति निवार सुमति के संगी॥ ३ ॥
+
+कंचन बरन बिराज सुबेसा।
+कानन कुंडल कुंचित केसा॥ ४ ॥
+
+हाथ बज्र औ ध्वजा बिराजै।
+काँधे मूँज जनेऊ साजै॥ ५ ॥
+
+संकर सुवन केसरीनंदन।
+तेज प्रताप महा जग बंदन॥ ६ ॥
+
+विद्यावान गुनी अति चातुर।
+राम काज करिबे को आतुर॥ ७ ॥
+
+प्रभु चरित्र सुनिबे को रसिया।
+राम लखन सीता मन बसिया॥ ८ ॥
+
+सूक्ष्म रूप धरि सियहिं दिखावा।
+बिकट रूप धरि लंक जरावा॥ ९ ॥
+
+भीम रूप धरि असुर सँहारे।
+रामचंद्र के काज सँवारे॥ १० ॥
+
+लाय सजीवन लखन जियाये।
+श्रीरघुबीर हरषि उर लाये॥ ११ ॥
+
+रघुपति कीन्ही बहुत बड़ाई।
+तुम मम प्रिय भरतहि सम भाई॥ १२ ॥
+
+सहस बदन तुम्हरो जस गावैं।
+अस कहि श्रीपति कंठ लगावैं॥ १३ ॥
+
+सनकादिक ब्रह्मादि मुनीसा।
+नारद सारद सहित अहीसा॥ १४ ॥
+
+जम कुबेर दिगपाल जहाँ ते।
+कबि कोबिद कहि सके कहाँ ते॥ १५ ॥
+
+तुम उपकार सुग्रीवहिं कीन्हा।
+राम मिलाय राज पद दीन्हा॥ १६ ॥
+
+तुम्हरो मंत्र बिभीषन माना।
+लंकेस्वर भए सब जग जाना॥ १७ ॥
+
+जुग सहस्र जोजन पर भानू।
+लील्यो ताहि मधुर फल जानू॥ १८ ॥
+
+प्रभु मुद्रिका मेलि मुख माहीं।
+जलधि लाँघि गये अचरज नाहीं॥ १९ ॥
+
+दुर्गम काज जगत के जेते।
+सुगम अनुग्रह तुम्हरे तेते॥ २० ॥
+
+राम दुआरे तुम रखवारे।
+होत न आज्ञा बिनु पैसारे॥ २१ ॥
+
+सब सुख लहै तुम्हारी सरना।
+तुम रक्षक काहू को डर ना॥ २२ ॥
+
+आपन तेज सम्हारो आपै।
+तीनों लोक हाँक तें काँपै॥ २३ ॥
+
+भूत पिसाच निकट नहिं आवै।
+महाबीर जब नाम सुनावै॥ २४ ॥
+
+नासै रोग हरै सब पीरा।
+जपत निरंतर हनुमत बीरा॥ २५ ॥
+
+संकट तें हनुमान छुड़ावै।
+मन क्रम बचन ध्यान जो लावै॥ २६ ॥
+
+सब पर राम तपस्वी राजा।
+तिन के काज सकल तुम साजा॥ २७ ॥
+
+और मनोरथ जो कोई लावै।
+सोइ अमित जीवन फल पावै॥ २८ ॥
+
+चारों जुग परताप तुम्हारा।
+है परसिद्ध जगत उजियारा॥ २९ ॥
+
+साधु संत के तुम रखवारे।
+असुर निकंदन राम दुलारे॥ ३० ॥
+
+अष्ट सिद्धि नौ निधि के दाता।
+अस बर दीन जानकी माता॥ ३१ ॥
+
+राम रसायन तुम्हरे पासा।
+सदा रहो रघुपति के दासा॥ ३२ ॥
+
+तुम्हरे भजन राम को पावै।
+जनम जनम के दुख बिसरावै॥ ३३ ॥
+
+अंत काल रघुबर पुर जाई।
+जहाँ जन्म हरि-भक्त कहाई॥ ३४ ॥
+
+और देवता चित्त न धरई।
+हनुमत सेइ सर्ब सुख करई॥ ३५ ॥
+
+संकट कटै मिटै सब पीरा।
+जो सुमिरै हनुमत बलबीरा॥ ३६ ॥
+
+जै जै जै हनुमान गोसाईं।
+कृपा करहु गुरुदेव की नाईं॥ ३७ ॥
+
+जो सत बार पाठ कर कोई।
+छूटहि बंदि महा सुख होई॥ ३८ ॥
+
+जो यह पढ़ै हनुमान चालीसा।
+होय सिद्धि साखी गौरीसा॥ ३९ ॥
+
+तुलसीदास सदा हरि चेरा।
+कीजै नाथ हृदय मँह डेरा॥ ४० ॥
+
+॥ दोहा ॥
+पवनतनय संकट हरन, मंगल मूरति रूप।
+राम लखन सीता सहित, हृदय बसहु सुर भूप॥`
+      },
+      {
+        id: 'chalisa-ganesh',
+        category: 'chalisa',
+        title: 'श्री गणेश चालीसा',
+        subtitle: 'प्रमुख दोहा एवं पाठ',
+        keywords: 'ganesh chalisa jai ganpati sadgun sadan',
+        content: `॥ दोहा ॥
+जय गणपति सद्गुण सदन, कविवर बदन कृपाल।
+विघ्न हरण मंगल करण, जय जय गिरिजालाल॥
+
+॥ चौपाई ॥
+जय जय जय गणपति गणराजू।
+मंगल भरण करण शुभ काजू॥
+
+जै गजबदन सदन सुखदाता।
+विश्व विनायक बुधि विधाता॥
+
+वक्र तुण्ड शुचि शुण्ड सुहावन।
+तिलक त्रिपुण्ड भाल मन भावन॥
+
+राजत मणि मुक्तन उर माला।
+स्वर्ण मुकुट शिर नयन विशाला॥
+
+पुस्तक पाणि कुठार त्रिशूलं।
+मोदक भोग सुगन्धित फूलं॥
+
+सुन्दर पीताम्बर तन साजित।
+चरण पादुका मुनि मन राजित॥
+
+धनि शिव सुवन षडानन भ्राता।
+गौरी लालन विश्व-विख्याता॥
+
+ऋद्धि-सिद्धि तव चंवर सुधारे।
+मूषक वाहन सोहत द्वारे॥
+
+॥ दोहा ॥
+श्री गणेश यह चालीसा, पाठ करै कर ध्यान।
+नित नव मंगल गृह बसै, लहे जगत सन्मान॥`
+      },
+
+      // --- मन्त्र संग्रह ---
+      {
+        id: 'mantra-gayatri',
+        category: 'mantra',
+        title: 'श्री गायत्री महामन्त्र',
+        subtitle: 'मन्त्र एवं सरल हिन्दी अर्थ',
+        keywords: 'gayatri mantra om bhur bhuvah svah',
+        content: `॥ मन्त्र ॥
+ॐ भूर्भुवः स्वः
+तत्सवितुर्वरेण्यं
+भर्गो देवस्य धीमहि
+धियो यो नः प्रचोदयात्॥
+
+॥ सरल अर्थ ॥
+उस प्राणस्वरूप, दुःखनाशक, सुखस्वरूप, श्रेष्ठ, तेजस्वी, पापनाशक, देवस्वरूप परमात्मा को हम अंतरात्मा में धारण करें। वह परमात्मा हमारी बुद्धि को सन्मार्ग की ओर प्रेरित करे।
+
+॥ जप विधि ॥
+• प्रातःकाल स्नान कर सूर्योदय के समय पूर्व दिशा की ओर मुख करके बैठें।
+• शांत मन से कम से कम 11, 21 या 108 बार (एक माला) इस महामन्त्र का जप करें।`
+      },
+      {
+        id: 'mantra-mahamrityunjaya',
+        category: 'mantra',
+        title: 'महामृत्युंजय मन्त्र',
+        subtitle: 'भगवान शिव का आरोग्य व रक्षा मन्त्र',
+        keywords: 'mahamrityunjaya mantra om tryambakam yajamahe shiv',
+        content: `॥ मन्त्र ॥
+ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्।
+उर्वारुकमिव बन्धनान् मृत्योर्मुक्षीय मामृतात्॥
+
+॥ सरल अर्थ ॥
+हम त्रिनेत्रधारी भगवान शिव की आराधना करते हैं, जो समस्त संसार में सुगंध (सद्गुण) और पुष्टि (स्वास्थ्य व समृद्धि) का वर्धन करते हैं। जिस प्रकार पका हुआ खरबूजा स्वतः बेल के बंधन से मुक्त हो जाता है, उसी प्रकार प्रभु हमें मृत्यु व भय के बंधन से मुक्त कर अमृतत्व प्रदान करें।
+
+॥ जप लाभ ॥
+यह मन्त्र मानसिक शांति, उत्तम स्वास्थ्य, दीर्घायु और संकट निवारण के लिए अत्यंत प्रभावशाली माना गया है।`
+      },
+
+      // --- श्रीमद्भगवद्गीता ---
+      {
+        id: 'gita-ch2',
+        category: 'gita',
+        title: 'अध्याय 2 — सांख्य योग',
+        subtitle: 'कर्मयोग व आत्मा के प्रमुख श्लोक',
+        keywords: 'bhagavad gita chapter 2 karmanye vadhikaraste sankhya yoga',
+        content: `॥ श्लोक 2.47 ॥
+कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।
+मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥
+
+अर्थ: हे अर्जुन! तेरा अधिकार केवल कर्म करने में है, फल की इच्छा में कभी नहीं। इसलिए तू कर्मफल का हेतु मत बन और न ही अकर्मण्यता (कर्म न करने) में तेरी आसक्ति हो।
+
+॥ श्लोक 2.20 ॥
+न जायते म्रियते वा कदाचिन्
+नायं भूत्वा भविता वा न भूयः।
+अजो नित्यः शाश्वतोऽयं पुराणो
+न हन्यते हन्यमाने शरीरे॥
+
+अर्थ: यह आत्मा किसी काल में भी न तो जन्मता है और न मरता है। यह अजन्मा, नित्य, शाश्वत और पुरातन है। शरीर के नष्ट हो जाने पर भी आत्मा का नाश नहीं होता।
+
+॥ श्लोक 2.48 ॥
+योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय।
+सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥
+
+अर्थ: हे धनंजय! आसक्ति को त्यागकर तथा सिद्धि और असिद्धि में समान भाव रखकर योग में स्थित होकर कर्म कर। यही समत्व भाव 'योग' कहलाता है।`
+      },
+      {
+        id: 'gita-ch4',
+        category: 'gita',
+        title: 'अध्याय 4 — ज्ञान कर्म संन्यास योग',
+        subtitle: 'धर्म की रक्षा व अवतार वचन',
+        keywords: 'bhagavad gita chapter 4 yada yada hi dharmasya',
+        content: `॥ श्लोक 4.7 ॥
+यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।
+अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥
+
+अर्थ: हे भारत! जब-जब धर्म की हानि और अधर्म की वृद्धि होती है, तब-तब मैं स्वयं को प्रकट (अवतरित) करता हूँ।
+
+॥ श्लोक 4.8 ॥
+परित्राणाय साधूनां विनाशाय च दुष्कृताम्।
+धर्मसंस्थापनार्थाय सम्भवामि युगे युगे॥
+
+अर्थ: साधु-सज्जनों के उद्धार के लिए, दुष्टों के विनाश के लिए और धर्म की पुनः स्थापना के लिए मैं प्रत्येक युग में प्रकट होता हूँ।
+
+॥ श्लोक 4.39 ॥
+श्रद्धावाँल्लभते ज्ञानं तत्परः संयतेन्द्रियः।
+ज्ञानं लब्ध्वा परां शान्तिमचिरेणाधिगच्छति॥
+
+अर्थ: श्रद्धावान, तत्पर और जितेन्द्रिय मनुष्य ज्ञान को प्राप्त करता है, और ज्ञान प्राप्त कर शीघ्र ही परम शांति को प्राप्त हो जाता है।`
+      },
+
+      // --- श्रीरामचरितमानस ---
+      {
+        id: 'ram-sundarkand',
+        category: 'ramcharitmanas',
+        title: 'सुन्दरकाण्ड — प्रारंभिक पाठ',
+        subtitle: 'मंगलाचरण एवं हनुमान प्रस्थान',
+        keywords: 'sundarkand ramcharitmanas shantam shashvatam hanuman',
+        content: `॥ मंगलाचरण ॥
+शान्तं शाश्वतमप्रमेयमनघं निर्वाणशान्तिप्रदं
+ब्रह्माशम्भुफणीन्द्रसेव्यमनिशं वेदान्तवेद्यं विभुम्।
+रामाख्यं जगदीश्वरं सुरगुरुं मायामनुष्यं हरिं
+वन्देऽहं करुणाकरं रघुवरं भूपालचूडामणिम्॥
+
+॥ चौपाई ॥
+जामवंत के बचन सुहाए। सुनि हनुमंत हृदय अति भाए॥
+तब लगि मोहि परिखेहु तुम्ह भाई। सहि दुख कंद मूल फल खाई॥
+जब लगि आवौं सीतहि देखी। होइहि काजु मोहि हरष बिसेषी॥
+
+यह कहि नाइ सबन्हि कहुँ माथा। चलेउ हरषि हियँ धरि रघुनाथा॥
+सिंधु तीर एक भूधर सुंदर। कौतुक कूदि चढ़ेउ ता ऊपर॥
+बार बार रघुबीर सँभारी। तरकेउ पवनतनय बल भारी॥
+
+॥ दोहा ॥
+प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥
+गरल सुधा रिपु करहिं मिताई। गोपद सिंधु अनल सितलाई॥`
+      },
+      {
+        id: 'ram-balkand',
+        category: 'ramcharitmanas',
+        title: 'बालकाण्ड — मंगलाचरण',
+        subtitle: 'वाणी-विनायक वंदना',
+        keywords: 'balkand ramcharitmanas varnanam arthasanghanam',
+        content: `॥ श्लोक 1 ॥
+वर्णानामर्थसंघानां रसानां छन्दसामपि।
+मङ्गलानां च कर्त्तारौ वन्दे वाणीविनायकौ॥
+
+अर्थ: अक्षरों, अर्थसमूहों, रसों, छन्दों और मंगलों के करने वाली भगवती सरस्वती और श्री गणेश जी की मैं वंदना करता हूँ।
+
+॥ श्लोक 2 ॥
+भवानीशङ्करौ वन्दे श्रद्धाविश्वासरूपिणौ।
+याभ्यां विना न पश्यन्ति सिद्धाः स्वान्तःस्थमीश्वरम्॥
+
+अर्थ: श्रद्धा और विश्वास के स्वरूप श्री पार्वती जी और श्री शंकर जी की मैं वंदना करता हूँ, जिनके बिना सिद्धजन अपने अंतःकरण में स्थित ईश्वर को नहीं देख सकते।`
+      },
+
+      // --- दिन के अनुसार पूजा ---
+      {
+        id: 'day-0',
+        category: 'din-pooja',
+        dayIndex: 0,
+        title: 'रविवार — सूर्य देव पूजा',
+        subtitle: 'सूर्य अर्घ्य, तेज एवं आरोग्य विधि',
+        keywords: 'sunday ravivar surya dev pooja',
+        content: `॥ प्रमुख देवता ॥
+भगवान श्री सूर्य नारायण
+
+॥ पूजा विधि ॥
+• प्रातःकाल सूर्योदय के समय स्नान कर ताँबे के लोटे में शुद्ध जल, लाल पुष्प और थोड़ा रोली-अक्षत डालें।
+• सूर्य देव को जल (अर्घ्य) अर्पित करते हुए नीचे दिए मन्त्र का जप करें।
+
+॥ पावन मन्त्र ॥
+ॐ घृणि सूर्याय नमः॥ (11 या 21 बार जपें)
+
+॥ विशेष ॥
+रविवार को लाल या केसरिया वस्त्र पहनना और आदित्य हृदय स्तोत्र का पाठ करना अत्यंत शुभ माना जाता है।`
+      },
+      {
+        id: 'day-1',
+        category: 'din-pooja',
+        dayIndex: 1,
+        title: 'सोमवार — भगवान शिव पूजा',
+        subtitle: 'जलाभिषेक, बेलपत्र एवं पंचाक्षर मन्त्र',
+        keywords: 'monday somvar shiv mahadev pooja',
+        content: `॥ प्रमुख देवता ॥
+देवाधिदेव महादेव (भगवान शिव)
+
+॥ पूजा विधि ॥
+• प्रातः स्नान कर शिवलिंग पर शुद्ध जल या कच्चे दूध से अभिषेक करें।
+• बेलपत्र, सफेद पुष्प, अक्षत और भस्म/चंदन अर्पित करें।
+• घी का दीपक जलाकर शिव चालीसा या शिव आरती करें।
+
+॥ पावन मन्त्र ॥
+ॐ नमः शिवाय॥ (कम से कम 108 बार मानसिक या मौखिक जप)
+
+॥ विशेष ॥
+सोमवार के दिन सफेद वस्त्र धारण करना और मन को शांत रखना अत्यंत फलदायी होता है।`
+      },
+      {
+        id: 'day-2',
+        category: 'din-pooja',
+        dayIndex: 2,
+        title: 'मंगलवार — श्री हनुमान पूजा',
+        subtitle: 'संकट मोचन पूजा एवं चालीसा पाठ',
+        keywords: 'tuesday mangalvar hanuman bajrangbali pooja',
+        content: `॥ प्रमुख देवता ॥
+संकट मोचन श्री हनुमान जी
+
+॥ पूजा विधि ॥
+• प्रातः या संध्या समय चमेली के तेल या घी का दीपक जलाएँ।
+• हनुमान जी को लाल पुष्प, सिंदूर और गुड़-चने या बूंदी का भोग अर्पित करें।
+• श्रद्धा पूर्वक 'श्री हनुमान चालीसा' या 'सुन्दरकाण्ड' का पाठ करें।
+
+॥ पावन मन्त्र ॥
+ॐ हं हनुमते नमः॥
+
+॥ विशेष ॥
+मंगलवार को लाल या केसरिया रंग शुभ माना जाता है। इस दिन बड़ों का सम्मान और जरूरतमंद को दान करना लाभकारी है।`
+      },
+      {
+        id: 'day-3',
+        category: 'din-pooja',
+        dayIndex: 3,
+        title: 'बुधवार — श्री गणेश पूजा',
+        subtitle: 'दूर्वा अर्पण एवं विघ्नहर्ता आराधना',
+        keywords: 'wednesday budhvar ganesh ganpati pooja',
+        content: `॥ प्रमुख देवता ॥
+प्रथम पूज्य श्री गणेश जी
+
+॥ पूजा विधि ॥
+• गणेश जी को हरी दूर्वा (21 गाँठ), लाल पुष्प और मोदक या लड्डू का भोग लगाएँ।
+• धूप-दीप जलाकर श्री गणेश आरती और गणेश चालीसा का पाठ करें।
+
+॥ पावन मन्त्र ॥
+ॐ गं गणपतये नमः॥
+
+॥ विशेष ॥
+बुधवार को हरे रंग का विशेष महत्व है। नई विद्या, व्यापार या शुभ कार्य की शुरुआत के लिए यह दिन श्रेष्ठ माना जाता है।`
+      },
+      {
+        id: 'day-4',
+        category: 'din-pooja',
+        dayIndex: 4,
+        title: 'गुरुवार — भगवान विष्णु पूजा',
+        subtitle: 'पीले पुष्प, तुलसी दल एवं गुरु कृपा',
+        keywords: 'thursday guruvar brihaspativar vishnu pooja',
+        content: `॥ प्रमुख देवता ॥
+भगवान श्री हरि विष्णु एवं बृहस्पति देव
+
+॥ पूजा विधि ॥
+• केले के वृक्ष या भगवान विष्णु की प्रतिमा के समक्ष घी का दीपक जलाएँ।
+• पीले पुष्प, चने की दाल, गुड़ और तुलसी दल अर्पित करें।
+• श्री विष्णु सहस्रनाम या गुरु चालीसा का पाठ करें।
+
+॥ पावन मन्त्र ॥
+ॐ नमो भगवते वासुदेवाय॥
+
+॥ विशेष ॥
+गुरुवार को पीले वस्त्र धारण करना और गुरुजनों का आशीर्वाद लेना अत्यंत शुभ माना जाता है।`
+      },
+      {
+        id: 'day-5',
+        category: 'din-pooja',
+        dayIndex: 5,
+        title: 'शुक्रवार — माँ लक्ष्मी व दुर्गा पूजा',
+        subtitle: 'सुख-समृद्धि एवं शक्ति आराधना',
+        keywords: 'friday shukravar laxmi durga santoshi mata pooja',
+        content: `॥ प्रमुख देवी ॥
+माँ महालक्ष्मी, माँ दुर्गा एवं संतोषी माता
+
+॥ पूजा विधि ॥
+• संध्या समय घर के मुख्य द्वार व पूजा स्थल पर घी का दीपक जलाएँ।
+• माता को कमल या गुलाब का पुष्प, खीर या मिश्री का भोग अर्पित करें।
+• श्री लक्ष्मी आरती या श्री सूक्त का पाठ करें।
+
+॥ पावन मन्त्र ॥
+ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद महालक्ष्म्यै नमः॥
+
+॥ विशेष ॥
+शुक्रवार को घर में स्वच्छता और मधुर वाणी रखने से सकारात्मक ऊर्जा का वास होता है।`
+      },
+      {
+        id: 'day-6',
+        category: 'din-pooja',
+        dayIndex: 6,
+        title: 'शनिवार — शनिदेव व हनुमान पूजा',
+        subtitle: 'पीपल दीपदान एवं शांति उपाय',
+        keywords: 'saturday shanivar shani dev hanuman pooja',
+        content: `॥ प्रमुख देवता ॥
+न्याय के देवता श्री शनिदेव एवं श्री हनुमान जी
+
+॥ पूजा विधि ॥
+• संध्या समय पीपल के वृक्ष के नीचे सरसों के तेल का दीपक जलाएँ।
+• हनुमान चालीसा का पाठ करें और काले तिल या अन्न का दान करें।
+
+॥ पावन मन्त्र ॥
+ॐ शं शनैश्चराय नमः॥
+
+॥ विशेष ॥
+शनिवार को सत्य, परिश्रम और असहाय लोगों की सहायता करने से शनिदेव की विशेष कृपा प्राप्त होती है।`
+      },
+
+      // --- व्रत और उत्सव ---
+      {
+        id: 'vrat-ekadashi',
+        category: 'vrat',
+        title: 'एकादशी व्रत विधि एवं नियम',
+        subtitle: 'भगवान विष्णु को समर्पित श्रेष्ठ व्रत',
+        keywords: 'ekadashi vrat vidhi vishnu fasting',
+        content: `॥ महत्व ॥
+प्रत्येक माह के शुक्ल पक्ष और कृष्ण पक्ष की एकादशी तिथि भगवान श्री हरि विष्णु को समर्पित है।
+
+॥ प्रमुख नियम ॥
+1. दशमी की संध्या से ही सात्विक भोजन करें।
+2. एकादशी के दिन प्रातः स्नान कर व्रत का संकल्प लें।
+3. इस दिन अन्न (विशेषकर चावल) का त्याग कर फलाहार या निर्जल व्रत रखा जाता है।
+4. तुलसी दल के साथ भगवान विष्णु की पूजा, आरती और विष्णु सहस्रनाम का पाठ करें।
+5. द्वादशी के दिन प्रातः पूजा व दान के पश्चात व्रत का पारण करें।`
+      },
+      {
+        id: 'vrat-navratri',
+        category: 'vrat',
+        title: 'नवरात्रि पूजा एवं नौ देवियाँ',
+        subtitle: 'घटस्थापना व नवदुर्गा के नौ स्वरूप',
+        keywords: 'navratri durga pooja ghatasthapana 9 devi',
+        content: `॥ नवदुर्गा के नौ पावन स्वरूप ॥
+1. प्रथम दिन — माँ शैलपुत्री
+2. द्वितीय दिन — माँ ब्रह्मचारिणी
+3. तृतीय दिन — माँ चंद्रघंटा
+4. चतुर्थ दिन — माँ कुष्मांडा
+5. पंचम दिन — माँ स्कंदमाता
+6. षष्ठम दिन — माँ कात्यायनी
+7. सप्तम दिन — माँ कालरात्रि
+8. अष्टम दिन — माँ महागौरी
+9. नवम दिन — माँ सिद्धिदात्री
+
+॥ संक्षिप्त पूजा विधि ॥
+प्रतिपदा को शुभ मुहूर्त में कलश (घट) स्थापना करें, अखंड ज्योति जलाएँ और प्रतिदिन दुर्गा सप्तशती, दुर्गा चालीसा एवं आरती का पाठ करें। अष्टमी या नवमी को कन्या पूजन कर व्रत पूर्ण करें।`
+      },
+
+      // --- स्तोत्र एवं कवच ---
+      {
+        id: 'stotra-shiv-tandav',
+        category: 'stotra',
+        title: 'शिव ताण्डव स्तोत्रम्',
+        subtitle: 'रावण रचित पावन स्तोत्र (प्रमुख श्लोक)',
+        keywords: 'shiv tandav stotram jatatavigalajjala',
+        content: `जटाटवीगलज्जलप्रवाहपावितस्थले
+गलेऽवलम्ब्य लम्बितां भुजङ्गतुङ्गमालिकाम्।
+डमड्डमड्डमड्डमन्निनादवड्डमर्वयं
+चकार चण्डताण्डवं तनोतु नः शिवः शिवम्॥ १ ॥
+
+जटाकटाहसम्भ्रमभ्रमन्निलिम्पनिर्झरी
+विलोलवीचिवल्लरीविराजमानमूर्धनि।
+धगद्धगद्धगज्ज्वलल्ललाटपट्टपावके
+किशोरचन्द्रशेखरे रतिः प्रतिक्षणं मम॥ २ ॥
+
+धराधरेन्द्रनन्दिनीविलासबन्धुबन्धुर
+स्फुरद्दिगन्तसन्ततिप्रमोदमानमानसे।
+कृपाकटाक्षधोरणीनिरुद्धदुर्धरापदि
+क्वचिद्दिगम्बरे मनो विनोदमेतु वस्तुनि॥ ३ ॥
+
+॥ भावार्थ ॥
+जिनकी सघन जटाओं से प्रवाहित गंगाजल से उनका कंठ पवित्र है, जिनके गले में विशाल सर्प की माला सुशोभित है, जो डमरू की डम-डम ध्वनि के साथ प्रचंड तांडव नृत्य करते हैं, वे भगवान शिव हमारा कल्याण करें।`
+      },
+      {
+        id: 'stotra-vishnu-dhyan',
+        category: 'stotra',
+        title: 'श्री विष्णु ध्यान एवं स्तुति',
+        subtitle: 'शान्ताकारं भुजगशयनम्',
+        keywords: 'vishnu stuti shantakaram bhujagashayanam sahasranam',
+        content: `॥ ध्यान श्लोक ॥
+शान्ताकारं भुजगशयनं पद्मनाभं सुरेशं
+विश्वाधारं गगनसदृशं मेघवर्णं शुभाङ्गम्।
+लक्ष्मीकान्तं कमलनयनं योगिभिर्ध्यानगम्यं
+वन्दे विष्णुं भवभयहरं सर्वलोकैकनाथम्॥
+
+॥ सरल अर्थ ॥
+जिनका स्वरूप अत्यंत शांत है, जो शेषनाग की शय्या पर विराजमान हैं, जिनकी नाभि में कमल है, जो देवताओं के स्वामी, संपूर्ण विश्व के आधार, आकाश के समान सर्वव्यापी, मेघ के समान श्यामवर्ण और सुंदर अंगों वाले हैं; उन लक्ष्मीपति, कमलनयन, योगियों द्वारा ध्यान से प्राप्त होने वाले और संसार के समस्त भय को हरने वाले भगवान विष्णु को मैं प्रणाम करता हूँ।`
+      },
+      {
+        id: 'aarti-durga',
+        category: 'aarti',
+        title: 'श्री दुर्गा माता की आरती',
+        subtitle: 'जय अम्बे गौरी मैया जय श्यामा गौरी',
+        keywords: 'durga mata aarti jai ambe gauri navratri',
+        content: `जय अम्बे गौरी, मैया जय श्यामा गौरी।
+तुमको निशदिन ध्यावत, हरि ब्रह्मा शिवरी॥
+जय अम्बे गौरी...
+
+माँग सिन्दूर विराजत, टीको मृगमद को।
+उज्ज्वल से दोउ नैना, चन्द्रवदन नीको॥
+जय अम्बे गौरी...
+
+कनक समान कलेवर, रक्ताम्बर राजै।
+रक्तपुष्प गल माला, कण्ठन पर साजै॥
+जय अम्बे गौरी...
+
+केहरि वाहन राजत, खड्ग खप्पर धारी।
+सुर-नर-मुनि-जन सेवत, तिनके दुखहारी॥
+जय अम्बे गौरी...
+
+कानन कुण्डल शोभित, नासाग्रे मोती।
+कोटिक चन्द्र दिवाकर, सम राजत ज्योती॥
+जय अम्बे गौरी...
+
+शुम्भ-निशुम्भ बिदारे, महिषासुर घाती।
+धूम्र विलोचन नैना, निशदिन मदमाती॥
+जय अम्बे गौरी...
+
+यह अम्बे जी की आरती, जो कोई नर गावै।
+कहत शिवानन्द स्वामी, सुख सम्पत्ति पावै॥
+जय अम्बे गौरी...`
+      },
+      {
+        id: 'chalisa-shiv',
+        category: 'chalisa',
+        title: 'श्री शिव चालीसा',
+        subtitle: 'जय गणेश गिरिजा सुवन (प्रमुख पाठ)',
+        keywords: 'shiv chalisa jai ganesh girija suvan bholenath',
+        content: `॥ दोहा ॥
+जय गणेश गिरिजा सुवन, मंगल मूल सुजान।
+कहत अयोध्यादास तुम, देहु अभय वरदान॥
+
+॥ चौपाई ॥
+जय गिरिजा पति दीन दयाला।
+सदा करत सन्तन प्रतिपाला॥
+
+भाल चन्द्रमा सोहत नीके।
+कानन कुण्डल नागफनी के॥
+
+अंग गौर शिर गंग बहाये।
+मुण्डमाल तन क्षार लगाए॥
+
+वस्त्र खाल बाघम्बर सोहे।
+छवि को देखि नाग मन मोहे॥
+
+मैना मातु की हवे दुलारी।
+बाम अंग सोहत छवि न्यारी॥
+
+कर त्रिशूल सोहत छवि भारी।
+करत सदा शत्रुन क्षयकारी॥
+
+नन्दि गणेश सोहै तहँ कैसे।
+सागर मध्य कमल हैं जैसे॥
+
+देवन जबहीं जाय पुकारा।
+तब ही दुख प्रभु आप निवारा॥
+
+॥ दोहा ॥
+नित्त नेम कर प्रातः ही, पाठ करौं चालीसा।
+तुम मेरी मनोकामना, पूर्ण करो जगदीश॥`
+      },
+      {
+        id: 'kavach-durga',
+        category: 'kavach',
+        title: 'श्री दुर्गा कवच (प्रमुख पाठ)',
+        subtitle: 'नवदुर्गा रक्षा एवं कल्याण स्तोत्र',
+        keywords: 'durga kavach devi kavacham navdurga raksha',
+        content: `॥ ध्यान एवं नवदुर्गा नाम ॥
+प्रथमं शैलपुत्री च द्वितीयं ब्रह्मचारिणी।
+तृतीयं चन्द्रघण्टेति कूष्माण्डेति चतुर्थकम्॥
+पञ्चमं स्कन्दमातेति षष्ठं कात्यायनीति च।
+सप्तमं कालरात्रीति महागौरीति चाष्टमम्॥
+नवमं सिद्धिदात्री च नवदुर्गाः प्रकीर्तिताः।
+उक्तान्येतानि नामानि ब्रह्मणैव महात्मना॥
+
+॥ रक्षा प्रार्थना ॥
+प्राच्यां रक्षतु मामैन्द्री आग्नेय्यामग्निदेवता।
+दक्षिणेऽवतु वाराही नैर्ऋत्यां खड्गधारिणी॥
+प्रतीच्यां वारुणी रक्षेद्वायव्यां मृगवाहिनी।
+उदीच्यां पातु कौमारी ऐशान्यां शूलधारिणी॥
+
+॥ महत्व ॥
+श्रद्धापूर्वक दुर्गा कवच का पाठ करने से भय, रोग और नकारात्मक ऊर्जा से रक्षा होती है तथा मन में अद्भुत साहस का संचार होता है।`
+      },
+      {
+        id: 'kavach-narayan',
+        category: 'kavach',
+        title: 'श्री नारायण कवच (परिचय व मूल मन्त्र)',
+        subtitle: 'श्रीमद्भागवत महापुराण से उद्धृत',
+        keywords: 'narayan kavach vishnu bhagavatam protection',
+        content: `॥ मूल प्रार्थना ॥
+हरिर्विदध्यान्मम सर्वरक्षां न्यस्ताङ्घ्रिपद्मः पतगेन्द्रपृष्ठे।
+दरारिचर्मासिगदेषुचापपाशान्दधानोऽष्टगुणोऽष्टबाहुः॥
+
+जलेषु मां रक्षतु मत्स्यमूर्तिर्यादोगणेभ्यो वरुणस्य पाशात्।
+स्थलेषु मायावटुवामनोऽव्यात्त्रिविक्रमः खेऽवतु विश्वरूपः॥
+
+॥ मूल रक्षा मन्त्र ॥
+ॐ नमो नारायणाय॥
+ॐ नमो भगवते वासुदेवाय॥
+
+॥ सरल अर्थ ॥
+गरुड़ पर विराजमान, आठ भुजाओं में शंख, चक्र, गदा, धनुष आदि धारण करने वाले भगवान श्रीहरि मेरी सब ओर से रक्षा करें। जल में मत्स्य अवतार, स्थल पर वामन अवतार और आकाश में त्रिविक्रम भगवान मेरी रक्षा करें।`
+      },
+      {
+        id: 'sahasranam-vishnu',
+        category: 'sahasranam',
+        title: 'श्री विष्णु सहस्रनाम (आरंभ व फलश्रुति)',
+        subtitle: 'विश्वं विष्णुर्वषट्कारो...',
+        keywords: 'vishnu sahasranam vishwam vishnur vashatkaro',
+        content: `॥ प्रारंभिक श्लोक ॥
+विश्वं विष्णुर्वषट्कारो भूतभव्यभवत्प्रभुः।
+भूतकृद्भूतभृद्भावो भूतात्मा भूतभावनः॥ १ ॥
+
+पूतात्मा परमात्मा च मुक्तानां परमा गतिः।
+अव्ययः पुरुषः साक्षी क्षेत्रज्ञोऽक्षर एव च॥ २ ॥
+
+योगो योगविदां नेता प्रधानपुरुषेश्वरः।
+नारसिंहवपुः श्रीमान् केशवः पुरुषोत्तमः॥ ३ ॥
+
+॥ संक्षिप्त मंत्र (एक श्लोकी फल) ॥
+श्रीराम राम रामेति रमे रामे मनोरमे।
+सहस्रनाम तत्तुल्यं रामनाम वरानने॥
+
+अर्थ: भगवान शिव माता पार्वती से कहते हैं कि प्रेमपूर्वक 'श्रीराम' नाम का जप करना संपूर्ण विष्णु सहस्रनाम के पाठ के समान फलदायी है।`
+      },
+      {
+        id: 'sahasranam-lalita',
+        category: 'sahasranam',
+        title: 'श्री ललिता सहस्रनाम (प्रारंभिक ध्यान)',
+        subtitle: 'श्रीमाता श्रीमहाराज्ञी श्रीमत्सिंहासनेश्वरी',
+        keywords: 'lalita sahasranam shrimata devi stotra',
+        content: `॥ प्रारंभिक श्लोक ॥
+ॐ ऐं ह्रीं श्रीं श्रीमाता श्रीमहाराज्ञी श्रीमत्सिंहासनेश्वरी।
+चिदग्निकुण्डसम्भूता देवकार्यसमुद्यता॥ १ ॥
+
+उद्यद्भानुसहस्राभा चतुर्बाहुसमन्विता।
+रागस्वरूपपाशाढ्या क्रोधाकाराङ्कुशोज्ज्वला॥ २ ॥
+
+॥ पाठ का लाभ ॥
+शुक्रवार और पूर्णिमा के दिन माँ ललिता त्रिपुरसुन्दरी के इन पावन नामों का स्मरण करने से सौभाग्य, शांति और आध्यात्मिक उन्नति प्राप्त होती है।`
+      },
+      {
+        id: 'katha-ganesh-pratham',
+        category: 'katha',
+        title: 'श्री गणेश प्रथम पूज्य कैसे बने?',
+        subtitle: 'माता-पिता की परिक्रमा की प्रेरक पौराणिक कथा',
+        keywords: 'ganesh pratham pujya katha story shiv parvati kartikeya',
+        content: `॥ कथा ॥
+एक बार देवताओं में इस बात पर विचार हुआ कि सबसे पहले किस देवता की पूजा होनी चाहिए। भगवान शिव ने एक परीक्षा रखी — जो सबसे पहले संपूर्ण पृथ्वी की परिक्रमा करके कैलाश लौटेगा, वही 'प्रथम पूज्य' कहलाएगा।
+
+सभी देवता अपने-अपने तेज वाहनों पर सवार होकर पृथ्वी की परिक्रमा के लिए निकल पड़े। भगवान कार्तिकेय भी अपने मयूर वाहन पर उड़ चले।
+
+किंतु श्री गणेश जी का वाहन मूषक था। उन्होंने अपनी दिव्य बुद्धि का प्रयोग किया और अपने माता-पिता (माता पार्वती एवं भगवान शिव) के चारों ओर श्रद्धापूर्वक सात परिक्रमा कीं और उनके चरणों में प्रणाम कर बैठ गए।
+
+जब शिव जी ने कारण पूछा तो गणेश जी ने विनम्रता से कहा — "हे प्रभु! माता-पिता के चरणों में ही संपूर्ण ब्रह्माण्ड और तीनों लोक समाहित हैं। आपकी परिक्रमा ही समस्त पृथ्वी की परिक्रमा है।"
+
+गणेश जी की इस बुद्धिमत्ता और मातृ-पितृ भक्ति से सभी देवता प्रसन्न हो गए और भगवान शिव ने उन्हें वरदान दिया कि प्रत्येक शुभ कार्य में सर्वप्रथम श्री गणेश की ही पूजा होगी।
+
+॥ शिक्षा ॥
+माता-पिता का सम्मान और विवेकपूर्ण निर्णय जीवन में सबसे बड़ी सफलता दिलाता है।`
+      },
+      {
+        id: 'katha-samudra-manthan',
+        category: 'katha',
+        title: 'समुद्र मंथन एवं 14 रत्नों की कथा',
+        subtitle: 'अमृत प्राप्ति और नीलकंठ महादेव का त्याग',
+        keywords: 'samudra manthan katha 14 ratna shiv neelkanth',
+        content: `॥ संक्षिप्त कथा ॥
+देवताओं और असुरों ने अमृत प्राप्ति के लिए मंदराचल पर्वत को मथनी और नागराज वासुकि को रस्सी बनाकर क्षीरसागर का मंथन किया। भगवान विष्णु ने कूर्म (कछुआ) अवतार लेकर पर्वत को अपनी पीठ पर धारण किया।
+
+मंथन से सबसे पहले भयंकर 'हलाहल विष' निकला, जिससे सृष्टि जलने लगी। संसार की रक्षा के लिए भगवान शिव ने उस विष को अपने कंठ में धारण कर लिया और वे 'नीलकंठ' कहलाए।
+
+इसके पश्चात समुद्र से क्रमशः कामधेनु, उच्चैःश्रवा अश्व, ऐरावत हाथी, कौस्तुभ मणि, कल्पवृक्ष, रंभा अप्सरा, माँ महालक्ष्मी, वारुणी, चंद्रमा, पारिजात, पाञ्चजन्य शंख, भगवान धन्वंतरि और अंत में अमृत कलश प्रकट हुए।
+
+॥ शिक्षा ॥
+जीवन में किसी भी बड़े लक्ष्य (अमृत) को पाने के लिए निरंतर परिश्रम और धैर्य (मंथन) आवश्यक है।`
+      },
+      {
+        id: 'havan-daily',
+        category: 'havan',
+        title: 'दैनिक सरल हवन विधि एवं आहुति मन्त्र',
+        subtitle: 'घर में शुद्ध वातावरण के लिए संक्षिप्त यज्ञ',
+        keywords: 'havan vidhi yagya ahuti mantra swaha',
+        content: `॥ आवश्यक सामग्री ॥
+हवन कुंड, आम की सूखी समिधा (लकड़ी), शुद्ध देसी घी, हवन सामग्री (जौ, तिल, गुग्गुल, कपूर, लोबान, चावल), जल पात्र और आचमनी।
+
+॥ संक्षिप्त विधि ॥
+1. स्नान कर पूर्व या उत्तर दिशा की ओर मुख करके बैठें और तीन बार आचमन करें।
+2. हवन कुंड में कपूर की सहायता से अग्नि प्रज्वलित करें।
+3. नीचे दिए मन्त्रों के साथ घी व हवन सामग्री की आहुति दें:
+
+• ॐ गणेशाय नमः स्वाहा॥ (1 आहुति)
+• ॐ अग्नये स्वाहा॥ (1 आहुति)
+• ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात् स्वाहा॥ (11 या 21 आहुति)
+• ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् स्वाहा॥ (5 या 11 आहुति)
+
+॥ पूर्णाहुति ॥
+अंत में खड़े होकर सूखे नारियल/सामग्री से पूर्णाहुति दें:
+"ॐ पूर्णमदः पूर्णमिदं पूर्णात्पूर्णमुदच्यते। पूर्णस्य पूर्णमादाय पूर्णमेवावशिष्यते स्वाहा॥"
+इसके बाद आरती कर भस्म मस्तक पर लगाएँ।`
+      },
+      {
+        id: 'sanskar-16',
+        category: 'sanskar',
+        title: 'हिन्दू धर्म के सोलह (16) प्रमुख संस्कार',
+        subtitle: 'जन्म से लेकर जीवन की पूर्णता तक के वैदिक संस्कार',
+        keywords: '16 sanskar solah sanskar hindu vidhi naamkaran vivah',
+        content: `सनातन परंपरा में मनुष्य के शारीरिक, मानसिक और आध्यात्मिक उत्थान के लिए 16 प्रमुख संस्कार निर्धारित किए गए हैं:
+
+1. गर्भाधान — उत्तम संतान की कामना का संस्कार।
+2. पुंसवन — गर्भ की रक्षा एवं स्वस्थ विकास हेतु।
+3. सीमन्तोन्नयन — गर्भवती माता के मानसिक संतोष हेतु।
+4. जातकर्म — शिशु के जन्म के समय का मंगल संस्कार।
+5. नामकरण — शिशु को शुभ और अर्थपूर्ण नाम देना।
+6. निष्क्रमण — शिशु को पहली बार सूर्य व चंद्र के दर्शन कराना।
+7. अन्नप्राशन — शिशु को पहली बार अन्न ग्रहण कराना।
+8. चूड़ाकर्म (मुण्डन) — प्रथम केश-कर्तन संस्कार।
+9. कर्णवेध — कान छिदवाने का स्वास्थ्य व परंपरा संस्कार।
+10. विद्यारम्भ — अक्षर ज्ञान और शिक्षा का आरंभ।
+11. उपनयन (यज्ञोपवीत) — जनेऊ धारण कर गुरुकुल/अध्ययन प्रवेश।
+12. वेदारम्भ — वेदों व शास्त्रों के अध्ययन का प्रारंभ।
+13. केशान्त (गोदान) — अध्ययन पूर्ण होने का संकेत।
+14. समावर्तन — शिक्षा पूर्ण कर गृहस्थ जीवन की तैयारी।
+15. विवाह — दो आत्माओं व परिवारों का पावन बंधन।
+16. अन्त्येष्टि — जीवन यात्रा पूर्ण होने पर अंतिम संस्कार।`
+      },
+      {
+        id: 'bhajan-meera',
+        category: 'bhajan',
+        title: 'पायो जी मैंने राम रतन धन पायो',
+        subtitle: 'संत मीराबाई का अमर भक्ति भजन',
+        keywords: 'payo ji maine ram ratan dhan payo meera bhajan',
+        content: `पायो जी मैंने राम रतन धन पायो॥
+
+वस्तु अमोलक दी मेरे सतगुरु,
+किरपा करि अपनायो।
+पायो जी मैंने राम रतन धन पायो॥
+
+जनम-जनम की पूँजी पाई,
+जग में सभी खोवायो।
+पायो जी मैंने राम रतन धन पायो॥
+
+खरचै न खूटै, चोर न लूटै,
+दिन-दिन बढ़त सवायो।
+पायो जी मैंने राम रतन धन पायो॥
+
+सत की नाव खेवटिया सतगुरु,
+भवसागर तर आयो।
+पायो जी मैंने राम रतन धन पायो॥
+
+मीरा के प्रभु गिरिधर नागर,
+हरख-हरख जस गायो।
+पायो जी मैंने राम रतन धन पायो॥`
+      },
+      {
+        id: 'bhajan-achyutam',
+        category: 'bhajan',
+        title: 'अच्युतम केशवम कृष्ण दामोदरम',
+        subtitle: 'श्री कृष्ण संकीर्तन भजन',
+        keywords: 'achyutam keshavam krishna damodaram bhajan',
+        content: `अच्युतम केशवम कृष्ण दामोदरम,
+राम नारायणम जानकी वल्लभम॥
+
+कौन कहता है भगवान आते नहीं,
+तुम मीरा के जैसे बुलाते नहीं॥
+अच्युतम केशवम कृष्ण दामोदरम...
+
+कौन कहता है भगवान खाते नहीं,
+बेर शबरी के जैसे खिलाते नहीं॥
+अच्युतम केशवम कृष्ण दामोदरम...
+
+कौन कहता है भगवान सोते नहीं,
+माँ यशोदा के जैसे सुलाते नहीं॥
+अच्युतम केशवम कृष्ण दामोदरम...
+
+कौन कहता है भगवान नाचते नहीं,
+गोपियों की तरह तुम नचाते नहीं॥
+अच्युतम केशवम कृष्ण दामोदरम...`
+      }
+    ];
+
+    // =========================================================
+    // 2. STATE & STORAGE HELPERS
+    // =========================================================
+    const STORAGE_KEYS = {
+      favs: 'sanatan_app_favs_v1',
+      notes: 'sanatan_app_notes_v1',
+      theme: 'sanatan_app_theme_v1',
+      fontSize: 'sanatan_app_fontsize_v1',
+      mala: 'sanatan_app_mala_v1'
+    };
+
+    const MALA_MANTRAS = [
+      'ॐ नमः शिवाय',
+      'श्री राम जय राम जय जय राम',
+      'ॐ नमो भगवते वासुदेवाय',
+      'राधे राधे',
+      'ॐ गं गणपतये नमः',
+      'ॐ हं हनुमते नमः',
+      'ॐ भूर्भुवः स्वः (गायत्री मन्त्र)'
+    ];
+
+    function safeRead(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeWrite(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    const state = {
+      view: 'home', // 'home' | 'category' | 'reader' | 'favourites' | 'notebook' | 'about'
+      selectedCategoryId: null,
+      selectedItemId: null,
+      previousView: 'home',
+      searchQuery: '',
+      theme: safeRead(STORAGE_KEYS.theme, 'light'), // 'light' | 'sepia' | 'dark'
+      fontSize: safeRead(STORAGE_KEYS.fontSize, 18),
+      favourites: safeRead(STORAGE_KEYS.favs, ['aarti-ganesh', 'chalisa-hanuman']),
+      notes: safeRead(STORAGE_KEYS.notes, []),
+      editingNoteId: null,
+      mala: safeRead(STORAGE_KEYS.mala, {
+        beads: 0,
+        completedMalas: 0,
+        totalJaap: 0,
+        mantra: 'ॐ नमः शिवाय',
+        soundOn: true
+      }),
+      confirmResetMala: false
+    };
+
+    // =========================================================
+    // 3. SYNTHESIZED TEMPLE BELL SOUND (WEB AUDIO API)
+    // =========================================================
+    let audioCtx = null;
+
+    function playTempleBell() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const partials = [
+          { freq: 528, gain: 0.28, decay: 2.8 },
+          { freq: 1056, gain: 0.16, decay: 2.1 },
+          { freq: 1588, gain: 0.10, decay: 1.5 },
+          { freq: 2140, gain: 0.06, decay: 0.9 },
+          { freq: 2790, gain: 0.04, decay: 0.6 }
+        ];
+
+        partials.forEach((p) => {
+          const osc = audioCtx.createOscillator();
+          const gainNode = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(p.freq, now);
+          gainNode.gain.setValueAtTime(0.001, now);
+          gainNode.gain.exponentialRampToValueAtTime(p.gain, now + 0.015);
+          gainNode.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+          osc.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + p.decay + 0.05);
+        });
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    function playShankhSound() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const duration = 2.6;
+        const master = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(420, now);
+        filter.frequency.linearRampToValueAtTime(520, now + 0.5);
+        filter.frequency.linearRampToValueAtTime(460, now + duration);
+        filter.Q.value = 3.2;
+
+        master.gain.setValueAtTime(0.001, now);
+        master.gain.exponentialRampToValueAtTime(0.24, now + 0.35);
+        master.gain.setValueAtTime(0.22, now + 1.8);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        filter.connect(master);
+        master.connect(audioCtx.destination);
+
+        [220, 440, 662].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(freq * 0.96, now);
+          osc.frequency.exponentialRampToValueAtTime(freq, now + 0.28);
+          osc.frequency.setValueAtTime(freq, now + 2.0);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.97, now + duration);
+          osc.connect(filter);
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        });
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    function playBeadClick() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(280, now + 0.045);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    // =========================================================
+    // 4. UI UTILITIES (TOAST, COPY, THEME)
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden', 'toast-enter');
+      void el.offsetWidth;
+      el.classList.add('toast-enter');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2400);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (e) {
+        showToast('कॉपी करने में समस्या आई');
+      }
+    }
+
+    function applyTheme() {
+      document.body.classList.remove('theme-light', 'theme-sepia', 'theme-dark');
+      document.body.classList.add('theme-' + state.theme);
+      safeWrite(STORAGE_KEYS.theme, state.theme);
+    }
+
+    function cycleTheme() {
+      const order = ['light', 'sepia', 'dark'];
+      const labels = { light: 'दिन (Light) थीम', sepia: 'पुस्तक (Sepia) थीम', dark: 'रात्रि (Dark) थीम' };
+      const next = order[(order.indexOf(state.theme) + 1) % order.length];
+      state.theme = next;
+      applyTheme();
+      showToast(labels[next] + ' चालू की गई');
+      if (state.view === 'reader') render();
+    }
+
+    function toggleFavourite(itemId) {
+      const idx = state.favourites.indexOf(itemId);
+      if (idx === -1) {
+        state.favourites.push(itemId);
+        showToast('पसंदीदा (Favourite) में जोड़ा गया ❤️');
+      } else {
+        state.favourites.splice(idx, 1);
+        showToast('पसंदीदा से हटाया गया');
+      }
+      safeWrite(STORAGE_KEYS.favs, state.favourites);
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================
+    // 5. NAVIGATION & RENDER ENGINE
+    // =========================================================
+    function openCategory(catId) {
+      state.previousView = state.view;
+      state.selectedCategoryId = catId;
+      state.view = 'category';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+    }
+
+    function openReader(itemId) {
+      if (state.view !== 'reader') {
+        state.previousView = state.view;
+      }
+      state.selectedItemId = itemId;
+      const item = ITEMS.find((i) => i.id === itemId);
+      if (item) state.selectedCategoryId = item.category;
+      state.view = 'reader';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+    }
+
+    function navigateBack() {
+      if (state.view === 'reader') {
+        if (state.previousView === 'favourites' || state.previousView === 'home') {
+          state.view = state.previousView;
+        } else {
+          state.view = 'category';
+        }
+      } else if (state.view === 'category') {
+        state.view = 'home';
+      } else {
+        state.view = 'home';
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+    }
+
+    function updateHeaderAndNav() {
+      const btnBack = document.getElementById('btn-back');
+      const brandOm = document.getElementById('brand-om');
+      const titleEl = document.getElementById('header-title');
+      const subEl = document.getElementById('header-subtitle');
+      const progressWrap = document.getElementById('reader-progress-wrap');
+      const favBadge = document.getElementById('fav-badge');
+
+      if (state.favourites.length > 0) {
+        favBadge.textContent = String(state.favourites.length);
+        favBadge.classList.remove('hidden');
+      } else {
+        favBadge.classList.add('hidden');
+      }
+
+      progressWrap.classList.toggle('hidden', state.view !== 'reader');
+
+      if (state.view === 'home') {
+        btnBack.classList.add('hidden');
+        brandOm.classList.remove('hidden');
+        titleEl.textContent = 'सनातन पूजा संग्रह';
+        subEl.textContent = 'संपूर्ण धर्म ग्रंथ एवं पूजा विधि';
+      } else if (state.view === 'category') {
+        const cat = CATEGORIES.find((c) => c.id === state.selectedCategoryId);
+        btnBack.classList.remove('hidden');
+        brandOm.classList.add('hidden');
+        titleEl.textContent = cat ? cat.title : 'संग्रह';
+        subEl.textContent = cat ? cat.subtitle : '';
+      } else if (state.view === 'reader') {
+        const item = ITEMS.find((i) => i.id === state.selectedItemId);
+        btnBack.classList.remove('hidden');
+        brandOm.classList.add('hidden');
+        titleEl.textContent = item ? item.title : 'पाठ';
+        subEl.textContent = item ? item.subtitle : '';
+      } else if (state.view === 'mala') {
+        btnBack.classList.add('hidden');
+        brandOm.classList.remove('hidden');
+        titleEl.textContent = '108 माला जप काउंटर';
+        subEl.textContent = 'पूर्ण माला: ' + state.mala.completedMalas + ' • कुल जप: ' + state.mala.totalJaap;
+      } else if (state.view === 'favourites') {
+        btnBack.classList.add('hidden');
+        brandOm.classList.remove('hidden');
+        titleEl.textContent = 'मेरे पसंदीदा (Favourite)';
+        subEl.textContent = state.favourites.length + ' सहेजे गए पाठ';
+      } else if (state.view === 'notebook') {
+        btnBack.classList.add('hidden');
+        brandOm.classList.remove('hidden');
+        titleEl.textContent = 'मेरी पूजा नोट बुक';
+        subEl.textContent = 'व्रत, संकल्प व निजी नोट्स';
+      } else if (state.view === 'about') {
+        btnBack.classList.add('hidden');
+        brandOm.classList.remove('hidden');
+        titleEl.textContent = 'ऐप जानकारी एवं सुझाव';
+        subEl.textContent = 'डेमो वर्ज़न 1.0 • ऑफलाइन रेडी';
+      }
+
+      const activeTab = ['home', 'mala', 'favourites', 'notebook', 'about'].includes(state.view)
+        ? state.view
+        : 'home';
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isActive = btn.dataset.nav === activeTab;
+        btn.classList.toggle('text-[#d9531e]', isActive);
+        btn.classList.toggle('bg-orange-500/10', isActive);
+        btn.classList.toggle('text-muted', !isActive);
+      });
+    }
+
+    function renderHome() {
+      const todayIdx = new Date().getDay();
+      const todayPooja = ITEMS.find((i) => i.dayIndex === todayIdx) || ITEMS.find((i) => i.id === 'day-2');
+      const q = state.searchQuery.trim().toLowerCase();
+
+      let searchResultsHtml = '';
+      if (q.length > 0) {
+        const matches = ITEMS.filter((item) => {
+          return (
+            item.title.toLowerCase().includes(q) ||
+            item.subtitle.toLowerCase().includes(q) ||
+            item.keywords.toLowerCase().includes(q) ||
+            item.content.toLowerCase().includes(q)
+          );
+        });
+        if (matches.length === 0) {
+          searchResultsHtml = `
+            <div class="surface-card rounded-2xl p-6 text-center">
+              <p class="text-sm font-semibold">कोई परिणाम नहीं मिला</p>
+              <p class="text-xs text-muted mt-1">"हनुमान", "गणेश", "गीता", "गायत्री" या "आरती" खोज कर देखें।</p>
+            </div>
+          `;
+        } else {
+          searchResultsHtml = `
+            <div class="space-y-2.5">
+              <p class="text-xs font-semibold text-muted px-1">${matches.length} परिणाम मिले</p>
+              ${matches.map((item) => renderItemRow(item)).join('')}
+            </div>
+          `;
+        }
+      }
+
+      const categoriesHtml = CATEGORIES.map((cat) => {
+        const count = ITEMS.filter((i) => i.category === cat.id).length;
+        return `
+          <button type="button" data-open-cat="${cat.id}" class="surface-card rounded-2xl p-3.5 text-left hover:shadow-md active:scale-[0.98] transition flex flex-col justify-between gap-2.5">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${cat.gradient} flex items-center justify-center text-2xl shadow-sm">
+                ${cat.emoji}
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full surface-subtle text-[#d9531e]">${count} पाठ</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold leading-snug">${cat.title}</h3>
+              <p class="text-[11px] text-muted mt-0.5 line-clamp-1">${cat.subtitle}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="p-4 space-y-4">
+          <!-- Hero Devotional Banner -->
+          <div class="relative rounded-2xl overflow-hidden shadow-md h-44">
+            <img src="./images/hero.jpg" alt="मंदिर आरती एवं दीपक" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent flex flex-col justify-end p-4 text-white">
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-amber-300 mb-1">
+                <span>✨</span> आज की विशेष पूजा
+              </span>
+              <h2 class="text-lg font-bold leading-tight">${todayPooja.title}</h2>
+              <div class="flex items-center justify-between gap-2 mt-2">
+                <p class="text-xs text-orange-100 truncate">${todayPooja.subtitle}</p>
+                <button type="button" data-open-item="${todayPooja.id}" class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#e67e22] hover:bg-[#d9531e] text-white text-xs font-bold shadow active:scale-95 transition">
+                  विधि पढ़ें →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="home-search-input" type="text" value="${escapeHtml(state.searchQuery)}" placeholder="आरती, चालीसा, गीता, मंत्र खोजें... (जैसे: हनुमान, gita)" class="w-full pl-10 pr-9 py-3 rounded-2xl surface-card text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 shadow-xs" />
+            ${q ? `<button id="btn-clear-search" type="button" aria-label="खोज हटाएं" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full surface-subtle"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>` : ''}
+          </div>
+
+          ${q ? searchResultsHtml : `
+            <!-- Quick Popular Chips -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+              <button type="button" data-go-mala="1" class="shrink-0 px-3 py-1.5 rounded-full bg-orange-500/15 text-[#d9531e] border border-orange-300/60 text-xs font-bold transition">📿 108 जप माला</button>
+              <button type="button" data-open-item="chalisa-hanuman" class="shrink-0 px-3 py-1.5 rounded-full surface-card text-xs font-semibold hover:border-orange-400 transition">🙏 हनुमान चालीसा</button>
+              <button type="button" data-open-item="aarti-ganesh" class="shrink-0 px-3 py-1.5 rounded-full surface-card text-xs font-semibold hover:border-orange-400 transition">🔥 गणेश आरती</button>
+              <button type="button" data-open-item="mantra-gayatri" class="shrink-0 px-3 py-1.5 rounded-full surface-card text-xs font-semibold hover:border-orange-400 transition">🕉️ गायत्री मन्त्र</button>
+              <button type="button" data-open-item="gita-ch2" class="shrink-0 px-3 py-1.5 rounded-full surface-card text-xs font-semibold hover:border-orange-400 transition">📖 भगवद्गीता</button>
+            </div>
+
+            <!-- Categories Grid -->
+            <div>
+              <div class="flex items-center justify-between mb-2.5 px-0.5">
+                <h2 class="text-sm font-bold">प्रमुख धर्म ग्रंथ एवं संग्रह</h2>
+                <span class="text-[11px] text-muted">${CATEGORIES.length} श्रेणियाँ • ${ITEMS.length} पाठ</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                ${categoriesHtml}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderItemRow(item) {
+      const isFav = state.favourites.includes(item.id);
+      const cat = CATEGORIES.find((c) => c.id === item.category);
+      return `
+        <div class="surface-card rounded-2xl p-3.5 flex items-center justify-between gap-3 hover:shadow-sm transition">
+          <button type="button" data-open-item="${item.id}" class="flex items-center gap-3 text-left flex-1 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${cat ? cat.gradient : 'from-orange-500 to-amber-500'} flex items-center justify-center text-lg shrink-0 shadow-xs">
+              ${cat ? cat.emoji : '📖'}
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold truncate">${item.title}</h3>
+              <p class="text-xs text-muted truncate mt-0.5">${item.subtitle}</p>
+            </div>
+          </button>
+          <button type="button" data-toggle-fav="${item.id}" aria-label="पसंदीदा" class="p-2 rounded-full surface-subtle active:scale-90 transition shrink-0">
+            <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-red-500 text-red-500' : 'text-muted'}"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderCategory() {
+      const cat = CATEGORIES.find((c) => c.id === state.selectedCategoryId);
+      const list = ITEMS.filter((i) => i.category === state.selectedCategoryId);
+      return `
+        <div class="p-4 space-y-3">
+          <div class="rounded-2xl p-4 bg-gradient-to-r ${cat ? cat.gradient : 'from-orange-500 to-amber-600'} text-white shadow-sm flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0">
+              ${cat ? cat.emoji : '📖'}
+            </div>
+            <div>
+              <h2 class="text-base font-bold">${cat ? cat.title : ''}</h2>
+              <p class="text-xs text-white/90 mt-0.5">${list.length} संकलित पाठ • पढ़ने के लिए टैप करें</p>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            ${list.map((item) => renderItemRow(item)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReader() {
+      const item = ITEMS.find((i) => i.id === state.selectedItemId);
+      if (!item) return renderHome();
+      const isFav = state.favourites.includes(item.id);
+      const catItems = ITEMS.filter((i) => i.category === item.category);
+      const currentIdx = catItems.findIndex((i) => i.id === item.id);
+      const prevItem = currentIdx > 0 ? catItems[currentIdx - 1] : null;
+      const nextItem = currentIdx < catItems.length - 1 ? catItems[currentIdx + 1] : null;
+
+      return `
+        <div class="p-4 space-y-4">
+          <!-- Reader Controls Bar -->
+          <div class="surface-card rounded-2xl p-2.5 flex items-center justify-between gap-2 flex-wrap shadow-xs">
+            <div class="flex items-center gap-1.5">
+              <button id="btn-font-dec" type="button" class="px-2.5 py-1.5 rounded-xl surface-subtle text-xs font-bold active:scale-95 transition">A-</button>
+              <span class="text-xs font-semibold text-muted min-w-[34px] text-center">${state.fontSize}px</span>
+              <button id="btn-font-inc" type="button" class="px-2.5 py-1.5 rounded-xl surface-subtle text-xs font-bold active:scale-95 transition">A+</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-toggle-fav="${item.id}" class="p-2 rounded-xl surface-subtle active:scale-95 transition" title="पसंदीदा">
+                <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-red-500 text-red-500' : ''}"></i>
+              </button>
+              <button id="btn-reader-shankh" type="button" class="px-2 py-1.5 rounded-xl surface-subtle active:scale-95 transition text-sm leading-none" title="शंख ध्वनि">
+                🐚
+              </button>
+              <button id="btn-reader-bell" type="button" class="p-2 rounded-xl surface-subtle active:scale-95 transition" title="घंटी बजाएं">
+                <i data-lucide="bell-ring" class="w-4 h-4 text-[#d9531e]"></i>
+              </button>
+              <button id="btn-copy-item" type="button" class="px-3 py-1.5 rounded-xl bg-[#d9531e] text-white text-xs font-bold flex items-center gap-1 active:scale-95 transition">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span>शेयर / कॉपी</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Reading Card -->
+          <article class="surface-card rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="text-center pb-4 mb-4 border-b border-[var(--border-soft)]">
+              <div class="text-2xl mb-1">ॐ</div>
+              <h2 class="text-xl font-bold text-[#d9531e]">${item.title}</h2>
+              <p class="text-xs text-muted mt-1">${item.subtitle}</p>
+            </div>
+            <div class="reader-text font-medium" style="font-size: ${state.fontSize}px;">${escapeHtml(item.content)}</div>
+          </article>
+
+          <!-- Prev / Next Navigation -->
+          <div class="grid grid-cols-2 gap-2.5">
+            ${prevItem ? `
+              <button type="button" data-open-item="${prevItem.id}" class="surface-card rounded-2xl p-3 text-left hover:border-orange-400 transition">
+                <span class="text-[11px] text-muted block">← पिछला पाठ</span>
+                <span class="text-xs font-bold truncate block mt-0.5">${prevItem.title}</span>
+              </button>
+            ` : '<div></div>'}
+            ${nextItem ? `
+              <button type="button" data-open-item="${nextItem.id}" class="surface-card rounded-2xl p-3 text-right hover:border-orange-400 transition">
+                <span class="text-[11px] text-muted block">अगला पाठ →</span>
+                <span class="text-xs font-bold truncate block mt-0.5">${nextItem.title}</span>
+              </button>
+            ` : '<div></div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMala() {
+      const m = state.mala;
+      const pct = Math.min(100, (m.beads / 108) * 100);
+      const radius = 84;
+      const circumference = 2 * Math.PI * radius;
+      const dashOffset = circumference * (1 - pct / 100);
+      const mantraOptions = MALA_MANTRAS.map((mt) =>
+        `<option value="${escapeHtml(mt)}" ${m.mantra === mt ? 'selected' : ''}>${escapeHtml(mt)}</option>`
+      ).join('');
+
+      return `
+        <div class="p-4 space-y-4">
+          <!-- Mantra Selector Card -->
+          <div class="surface-card rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="mala-mantra-select" class="text-xs font-bold text-muted">अपना जप मन्त्र चुनें</label>
+              <button id="btn-mala-sound" type="button" class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold flex items-center gap-1">
+                <span>${m.soundOn ? '🔊 ध्वनि चालू' : '🔇 ध्वनि बंद'}</span>
+              </button>
+            </div>
+            <select id="mala-mantra-select" class="w-full px-3 py-2.5 rounded-xl surface-subtle border border-[var(--border-soft)] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500">
+              ${mantraOptions}
+            </select>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="surface-card rounded-2xl p-3 text-center">
+              <span class="text-[11px] text-muted block">वर्तमान मनका</span>
+              <span class="text-xl font-extrabold text-[#d9531e]">${m.beads}<span class="text-xs font-medium text-muted">/108</span></span>
+            </div>
+            <div class="surface-card rounded-2xl p-3 text-center">
+              <span class="text-[11px] text-muted block">पूर्ण माला</span>
+              <span class="text-xl font-extrabold text-emerald-600">${m.completedMalas}</span>
+            </div>
+            <div class="surface-card rounded-2xl p-3 text-center">
+              <span class="text-[11px] text-muted block">कुल जप</span>
+              <span class="text-xl font-extrabold">${m.totalJaap}</span>
+            </div>
+          </div>
+
+          <!-- Big Interactive Tap Bead Ring -->
+          <div class="surface-card rounded-3xl p-6 flex flex-col items-center justify-center space-y-4 shadow-sm">
+            <p class="text-sm font-bold text-[#d9531e] text-center">${escapeHtml(m.mantra)}</p>
+
+            <button id="btn-mala-tap" type="button" aria-label="जप गिनें" class="relative w-52 h-52 rounded-full flex items-center justify-center active:scale-95 transition select-none focus:outline-none">
+              <svg class="w-52 h-52 -rotate-90" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="${radius}" fill="none" stroke="var(--border-soft)" stroke-width="12" />
+                <circle cx="100" cy="100" r="${radius}" fill="none" stroke="#d9531e" stroke-width="12" stroke-linecap="round"
+                  stroke-dasharray="${circumference.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}"
+                  style="transition: stroke-dashoffset 0.18s ease;" />
+              </svg>
+              <div class="absolute inset-4 rounded-full bg-gradient-to-br from-[#d9531e] to-[#f39c12] text-white shadow-lg flex flex-col items-center justify-center">
+                <span class="text-4xl font-extrabold leading-none">${m.beads}</span>
+                <span class="text-xs font-semibold text-orange-100 mt-1.5">टैप करें • ॐ जपें</span>
+              </div>
+            </button>
+
+            <p class="text-[11px] text-muted text-center">108 मनके पूरे होते ही मंदिर की घंटी अपने आप बजेगी और 1 माला जुड़ जाएगी।</p>
+
+            <div class="flex items-center gap-2 pt-1">
+              ${state.confirmResetMala ? `
+                <button id="btn-mala-reset-confirm" type="button" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold active:scale-95 transition">हाँ, रीसेट करें</button>
+                <button id="btn-mala-reset-cancel" type="button" class="px-4 py-2 rounded-xl surface-subtle text-xs font-semibold">रद्द करें</button>
+              ` : `
+                <button id="btn-mala-reset" type="button" class="px-4 py-2 rounded-xl surface-subtle text-xs font-semibold text-muted hover:text-red-600 flex items-center gap-1.5 transition">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  <span>गिनती रीसेट करें</span>
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFavourites() {
+      const favItems = ITEMS.filter((i) => state.favourites.includes(i.id));
+      if (favItems.length === 0) {
+        return `
+          <div class="p-8 text-center space-y-3">
+            <div class="w-16 h-16 rounded-full surface-subtle mx-auto flex items-center justify-center text-3xl">❤️</div>
+            <h2 class="text-base font-bold">अभी कोई पसंदीदा पाठ नहीं है</h2>
+            <p class="text-xs text-muted max-w-xs mx-auto">किसी भी आरती, चालीसा या श्लोक के सामने ❤️ आइकन दबाकर उसे यहाँ सहेज सकते हैं।</p>
+            <button type="button" data-go-home="1" class="px-5 py-2.5 rounded-full bg-[#d9531e] text-white text-xs font-bold shadow active:scale-95 transition">ग्रंथ देखें</button>
+          </div>
+        `;
+      }
+      return `
+        <div class="p-4 space-y-2.5">
+          ${favItems.map((item) => renderItemRow(item)).join('')}
+        </div>
+      `;
+    }
+
+    function renderNotebook() {
+      const notesHtml = state.notes.length === 0
+        ? `
+          <div class="surface-card rounded-2xl p-7 text-center space-y-2.5">
+            <div class="w-14 h-14 rounded-full surface-subtle mx-auto flex items-center justify-center text-2xl">📝</div>
+            <h3 class="text-sm font-bold">आपकी पूजा नोट बुक खाली है</h3>
+            <p class="text-xs text-muted">यहाँ आप अपने व्रत की तारीख, पूजा सामग्री, संकल्प या पसंदीदा मंत्र लिखकर सुरक्षित रख सकते हैं।</p>
+          </div>
+        `
+        : state.notes.map((note) => `
+          <div class="surface-card rounded-2xl p-4 space-y-2 shadow-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold">${escapeHtml(note.title)}</h3>
+                <span class="text-[10px] text-muted">${escapeHtml(note.updatedAt)}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" data-edit-note="${note.id}" aria-label="संपादित करें" class="p-1.5 rounded-lg surface-subtle hover:text-orange-600 transition">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" data-delete-note="${note.id}" aria-label="हटाएं" class="p-1.5 rounded-lg surface-subtle hover:text-red-600 transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+            <p class="text-xs text-muted whitespace-pre-line leading-relaxed">${escapeHtml(note.body)}</p>
+          </div>
+        `).join('');
+
+      return `
+        <div class="p-4 space-y-3.5">
+          <button id="btn-add-note" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#d9531e] to-[#e67e22] text-white text-sm font-bold shadow flex items-center justify-center gap-2 active:scale-[0.98] transition">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>नया पूजा नोट लिखें</span>
+          </button>
+          <div class="space-y-2.5">${notesHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderAbout() {
+      return `
+        <div class="p-4 space-y-4">
+          <div class="surface-card rounded-2xl p-5 text-center space-y-2">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#b9380b] to-[#e67e22] text-white text-3xl font-bold mx-auto flex items-center justify-center shadow">
+              ॐ
+            </div>
+            <h2 class="text-lg font-bold">सनातन पूजा संग्रह</h2>
+            <p class="text-xs text-muted">हिन्दू धर्म ग्रंथ, आरती, चालीसा, मन्त्र, गीता एवं दैनिक पूजा विधि का आधुनिक और सरल मोबाइल ऐप डेमो।</p>
+            <div class="pt-2 flex items-center justify-center gap-2 flex-wrap">
+              <a href="./privacy-policy.html" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl surface-subtle text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#d9531e]"></i>
+                <span>Privacy Policy</span>
+              </a>
+              <button id="btn-share-app" type="button" class="px-4 py-2 rounded-xl bg-[#d9531e] text-white text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span>इस ऐप को शेयर करें</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold flex items-center gap-1.5">
+              <i data-lucide="mail" class="w-4 h-4 text-[#d9531e]"></i>
+              <span>Contact Us (अपने सुझाव दें)</span>
+            </h3>
+            <form id="feedback-form" class="space-y-2.5">
+              <input id="fb-name" type="text" required placeholder="आपका नाम" class="w-full px-3.5 py-2.5 rounded-xl surface-subtle border border-[var(--border-soft)] text-xs focus:outline-none focus:ring-2 focus:ring-orange-500" />
+              <textarea id="fb-msg" rows="3" required placeholder="कौन सा नया ग्रंथ, आरती या फीचर जुड़वाना चाहते हैं?" class="w-full px-3.5 py-2.5 rounded-xl surface-subtle border border-[var(--border-soft)] text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none"></textarea>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-[#d9531e] text-white text-xs font-bold hover:bg-[#b9380b] active:scale-[0.98] transition">सुझाव भेजें</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateHeaderAndNav();
+      const main = document.getElementById('app-main');
+      if (state.view === 'home') {
+        main.innerHTML = renderHome();
+      } else if (state.view === 'category') {
+        main.innerHTML = renderCategory();
+      } else if (state.view === 'reader') {
+        main.innerHTML = renderReader();
+      } else if (state.view === 'mala') {
+        main.innerHTML = renderMala();
+      } else if (state.view === 'favourites') {
+        main.innerHTML = renderFavourites();
+      } else if (state.view === 'notebook') {
+        main.innerHTML = renderNotebook();
+      } else if (state.view === 'about') {
+        main.innerHTML = renderAbout();
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      bindDynamicEvents();
+    }
+
+    // =========================================================
+    // 6. EVENT BINDINGS
+    // =========================================================
+    function openNoteModal(noteId) {
+      const modal = document.getElementById('note-modal');
+      const titleHeading = document.getElementById('note-modal-title');
+      const titleInput = document.getElementById('note-title-input');
+      const bodyInput = document.getElementById('note-body-input');
+
+      if (noteId) {
+        const note = state.notes.find((n) => n.id === noteId);
+        if (!note) return;
+        state.editingNoteId = noteId;
+        titleHeading.textContent = 'नोट संपादित करें';
+        titleInput.value = note.title;
+        bodyInput.value = note.body;
+      } else {
+        state.editingNoteId = null;
+        titleHeading.textContent = 'नया पूजा नोट लिखें';
+        titleInput.value = '';
+        bodyInput.value = '';
+      }
+      modal.classList.remove('hidden');
+      titleInput.focus();
+    }
+
+    function closeNoteModal() {
+      document.getElementById('note-modal').classList.add('hidden');
+      state.editingNoteId = null;
+    }
+
+    function bindDynamicEvents() {
+      const searchInput = document.getElementById('home-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          const cursorPos = e.target.selectionStart;
+          render();
+          const newInput = document.getElementById('home-search-input');
+          if (newInput) {
+            newInput.focus();
+            newInput.setSelectionRange(cursorPos, cursorPos);
+          }
+        });
+      }
+
+      const clearBtn = document.getElementById('btn-clear-search');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          render();
+        });
+      }
+
+      const fontDec = document.getElementById('btn-font-dec');
+      if (fontDec) {
+        fontDec.addEventListener('click', () => {
+          state.fontSize = Math.max(14, state.fontSize - 2);
+          safeWrite(STORAGE_KEYS.fontSize, state.fontSize);
+          render();
+        });
+      }
+
+      const fontInc = document.getElementById('btn-font-inc');
+      if (fontInc) {
+        fontInc.addEventListener('click', () => {
+          state.fontSize = Math.min(28, state.fontSize + 2);
+          safeWrite(STORAGE_KEYS.fontSize, state.fontSize);
+          render();
+        });
+      }
+
+      const readerShankh = document.getElementById('btn-reader-shankh');
+      if (readerShankh) {
+        readerShankh.addEventListener('click', () => {
+          playShankhSound();
+          showToast('🐚 पावन शंख ध्वनि');
+        });
+      }
+
+      const malaTap = document.getElementById('btn-mala-tap');
+      if (malaTap) {
+        malaTap.addEventListener('click', () => {
+          state.confirmResetMala = false;
+          state.mala.beads += 1;
+          state.mala.totalJaap += 1;
+          try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+          if (state.mala.beads >= 108) {
+            state.mala.beads = 0;
+            state.mala.completedMalas += 1;
+            if (state.mala.soundOn) playTempleBell();
+            try { if (navigator.vibrate) navigator.vibrate([40, 60, 40]); } catch (e) {}
+            showToast('🎉 108 जप पूर्ण! आपकी ' + state.mala.completedMalas + ' माला संपूर्ण हुई 🙏');
+          } else if (state.mala.soundOn) {
+            playBeadClick();
+          }
+          safeWrite(STORAGE_KEYS.mala, state.mala);
+          render();
+        });
+      }
+
+      const malaSelect = document.getElementById('mala-mantra-select');
+      if (malaSelect) {
+        malaSelect.addEventListener('change', (e) => {
+          state.mala.mantra = e.target.value;
+          safeWrite(STORAGE_KEYS.mala, state.mala);
+          render();
+        });
+      }
+
+      const malaSoundBtn = document.getElementById('btn-mala-sound');
+      if (malaSoundBtn) {
+        malaSoundBtn.addEventListener('click', () => {
+          state.mala.soundOn = !state.mala.soundOn;
+          safeWrite(STORAGE_KEYS.mala, state.mala);
+          showToast(state.mala.soundOn ? 'जप ध्वनि चालू की गई' : 'जप ध्वनि बंद की गई');
+          render();
+        });
+      }
+
+      const malaReset = document.getElementById('btn-mala-reset');
+      if (malaReset) {
+        malaReset.addEventListener('click', () => {
+          state.confirmResetMala = true;
+          render();
+        });
+      }
+
+      const malaResetCancel = document.getElementById('btn-mala-reset-cancel');
+      if (malaResetCancel) {
+        malaResetCancel.addEventListener('click', () => {
+          state.confirmResetMala = false;
+          render();
+        });
+      }
+
+      const malaResetConfirm = document.getElementById('btn-mala-reset-confirm');
+      if (malaResetConfirm) {
+        malaResetConfirm.addEventListener('click', () => {
+          state.mala.beads = 0;
+          state.mala.completedMalas = 0;
+          state.mala.totalJaap = 0;
+          state.confirmResetMala = false;
+          safeWrite(STORAGE_KEYS.mala, state.mala);
+          showToast('जप माला रीसेट कर दी गई');
+          render();
+        });
+      }
+
+      const readerBell = document.getElementById('btn-reader-bell');
+      if (readerBell) {
+        readerBell.addEventListener('click', () => {
+          readerBell.classList.remove('bell-ring');
+          void readerBell.offsetWidth;
+          readerBell.classList.add('bell-ring');
+          playTempleBell();
+          showToast('🔔 ॐ नमः शिवाय — मंदिर घंटी');
+        });
+      }
+
+      const copyItemBtn = document.getElementById('btn-copy-item');
+      if (copyItemBtn) {
+        copyItemBtn.addEventListener('click', () => {
+          const item = ITEMS.find((i) => i.id === state.selectedItemId);
+          if (!item) return;
+          const shareText = `🙏 ${item.title}\n\n${item.content}\n\n— सनातन पूजा संग्रह ऐप`;
+          copyTextToClipboard(shareText, 'पाठ कॉपी हो गया — अब WhatsApp पर शेयर करें!');
+        });
+      }
+
+      const addNoteBtn = document.getElementById('btn-add-note');
+      if (addNoteBtn) {
+        addNoteBtn.addEventListener('click', () => openNoteModal(null));
+      }
+
+      const shareAppBtn = document.getElementById('btn-share-app');
+      if (shareAppBtn) {
+        shareAppBtn.addEventListener('click', () => {
+          copyTextToClipboard(
+            '🙏 सनातन पूजा संग्रह — आरती, चालीसा, गीता, रामायण और दैनिक पूजा विधि का संपूर्ण संग्रह!',
+            'ऐप संदेश कॉपी हो गया!'
+          );
+        });
+      }
+
+      const fbForm = document.getElementById('feedback-form');
+      if (fbForm) {
+        fbForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          fbForm.reset();
+          showToast('धन्यवाद! आपका सुझाव दर्ज कर लिया गया है 🙏');
+        });
+      }
+    }
+
+    // Delegated click handler on main container
+    document.getElementById('app-main').addEventListener('click', (e) => {
+      const catBtn = e.target.closest('[data-open-cat]');
+      if (catBtn) {
+        openCategory(catBtn.dataset.openCat);
+        return;
+      }
+      const itemBtn = e.target.closest('[data-open-item]');
+      if (itemBtn) {
+        openReader(itemBtn.dataset.openItem);
+        return;
+      }
+      const favBtn = e.target.closest('[data-toggle-fav]');
+      if (favBtn) {
+        toggleFavourite(favBtn.dataset.toggleFav);
+        return;
+      }
+      const goMala = e.target.closest('[data-go-mala]');
+      if (goMala) {
+        state.view = 'mala';
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        render();
+        return;
+      }
+      const goHome = e.target.closest('[data-go-home]');
+      if (goHome) {
+        state.view = 'home';
+        render();
+        return;
+      }
+      const editNoteBtn = e.target.closest('[data-edit-note]');
+      if (editNoteBtn) {
+        openNoteModal(editNoteBtn.dataset.editNote);
+        return;
+      }
+      const delNoteBtn = e.target.closest('[data-delete-note]');
+      if (delNoteBtn) {
+        state.notes = state.notes.filter((n) => n.id !== delNoteBtn.dataset.deleteNote);
+        safeWrite(STORAGE_KEYS.notes, state.notes);
+        showToast('नोट हटाया गया');
+        render();
+      }
+    });
+
+    // Static header & nav listeners
+    document.getElementById('btn-back').addEventListener('click', navigateBack);
+
+    document.getElementById('btn-shankh').addEventListener('click', () => {
+      playShankhSound();
+      showToast('🐚 पावन शंख ध्वनि');
+    });
+
+    document.getElementById('btn-bell').addEventListener('click', () => {
+      const btn = document.getElementById('btn-bell');
+      btn.classList.remove('bell-ring');
+      void btn.offsetWidth;
+      btn.classList.add('bell-ring');
+      playTempleBell();
+      showToast('🔔 शुभमस्तु — मंदिर घंटी');
+    });
+
+    document.getElementById('btn-theme').addEventListener('click', cycleTheme);
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.nav;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        render();
+      });
+    });
+
+    document.getElementById('btn-close-note-modal').addEventListener('click', closeNoteModal);
+    document.getElementById('btn-cancel-note').addEventListener('click', closeNoteModal);
+
+    document.getElementById('note-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('note-title-input').value.trim();
+      const body = document.getElementById('note-body-input').value.trim();
+      if (!title || !body) return;
+      const nowStr = new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      if (state.editingNoteId) {
+        state.notes = state.notes.map((n) =>
+          n.id === state.editingNoteId ? { ...n, title, body, updatedAt: nowStr } : n
+        );
+        showToast('नोट अपडेट किया गया ✅');
+      } else {
+        state.notes.unshift({
+          id: 'note_' + Date.now(),
+          title,
+          body,
+          updatedAt: nowStr
+        });
+        showToast('नया नोट सहेजा गया ✅');
+      }
+      safeWrite(STORAGE_KEYS.notes, state.notes);
+      closeNoteModal();
+      render();
+    });
+
+    // Reader scroll progress bar
+    window.addEventListener('scroll', () => {
+      if (state.view !== 'reader') return;
+      const bar = document.getElementById('reader-progress-bar');
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = pct.toFixed(1) + '%';
+    });
+
+    // Init
+    applyTheme();
+    render();
+    // Register Service Worker for Offline PWA & Android APK (PWABuilder)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
