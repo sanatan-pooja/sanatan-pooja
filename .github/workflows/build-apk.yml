@@ -1,0 +1,94 @@
+name: Build Native Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare Offline Web Assets (www)
+        run: |
+          mkdir -p www/vendor
+          cp index.html www/index.html
+          cp hero.jpg www/hero.jpg
+          cp icon-512.png www/icon-512.png
+          curl -fsSL https://cdn.tailwindcss.com/3.4.17 -o www/vendor/tailwind.js
+          curl -fsSL https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js -o www/vendor/lucide.min.js
+
+      - name: Install Capacitor & Add Android Platform
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Generate Native Android Icons & Theme Color
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - << 'PYEOF'
+          import os
+          from PIL import Image
+
+          src = Image.open('icon-512.png').convert('RGBA')
+          res_dir = 'android/app/src/main/res'
+          sizes = {
+            'mipmap-mdpi': 48,
+            'mipmap-hdpi': 72,
+            'mipmap-xhdpi': 96,
+            'mipmap-xxhdpi': 144,
+            'mipmap-xxxhdpi': 192
+          }
+          for folder, sz in sizes.items():
+            d = os.path.join(res_dir, folder)
+            os.makedirs(d, exist_ok=True)
+            resized = src.resize((sz, sz), Image.LANCZOS)
+            resized.save(os.path.join(d, 'ic_launcher.png'))
+            resized.save(os.path.join(d, 'ic_launcher_round.png'))
+            fg = Image.new('RGBA', (sz, sz), (185, 56, 11, 255))
+            inner_sz = int(sz * 0.78)
+            inner = src.resize((inner_sz, inner_sz), Image.LANCZOS)
+            off = (sz - inner_sz) // 2
+            fg.paste(inner, (off, off), inner)
+            fg.save(os.path.join(d, 'ic_launcher_foreground.png'))
+
+          colors_path = os.path.join(res_dir, 'values', 'colors.xml')
+          os.makedirs(os.path.dirname(colors_path), exist_ok=True)
+          with open(colors_path, 'w', encoding='utf-8') as f:
+            f.write("""<?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="colorPrimary">#d9531e</color>
+              <color name="colorPrimaryDark">#b9380b</color>
+              <color name="colorAccent">#e67e22</color>
+              <color name="ic_launcher_background">#b9380b</color>
+          </resources>
+          """)
+          PYEOF
+
+      - name: Build Native Android APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload Ready APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sanatan-Pooja-Sangrah-Native-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
