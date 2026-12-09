@@ -112,28 +112,29 @@
   <div class="app-shell">
     <!-- Top Header -->
     <header id="app-header" class="sticky top-0 z-30 bg-gradient-to-r from-[#b9380b] via-[#d9531e] to-[#e67e22] text-white shadow-md">
-      <div class="flex items-center justify-between px-4 py-3 gap-2">
+      <div class="flex items-center justify-between px-3.5 py-3 gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <button id="btn-back" type="button" aria-label="वापस जाएं" class="hidden p-1.5 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 transition shrink-0">
+          <button id="btn-back" type="button" aria-label="वापस जाएं" class="hidden p-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition shrink-0">
             <i data-lucide="arrow-left" class="w-5 h-5"></i>
           </button>
-          <div id="brand-om" class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-xl font-bold shrink-0 shadow-inner">
-            ॐ
-          </div>
+          <button id="btn-menu" type="button" aria-label="मेनू खोलें" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition shrink-0">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
           <div class="min-w-0">
             <h1 id="header-title" class="text-base font-bold leading-tight truncate">सनातन पूजा संग्रह</h1>
             <p id="header-subtitle" class="text-[11px] text-orange-100 truncate">संपूर्ण धर्म ग्रंथ एवं पूजा विधि</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btn-shankh" type="button" title="शंख ध्वनि बजाएं" aria-label="शंख ध्वनि बजाएं" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 transition flex items-center justify-center text-base">
+          <button id="btn-shankh" type="button" title="शंख ध्वनि बजाएं" aria-label="शंख ध्वनि बजाएं" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 active:scale-90 transition flex items-center justify-center text-base">
             🐚
           </button>
-          <button id="btn-bell" type="button" title="मंदिर घंटी बजाएं" aria-label="मंदिर घंटी बजाएं" class="p-2 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 transition">
-            <i data-lucide="bell-ring" class="w-5 h-5"></i>
+          <button id="btn-notif-open" type="button" title="सुबह सुविचार नोटिफिकेशन" aria-label="नोटिफिकेशन सेटिंग" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 active:scale-90 transition flex items-center justify-center relative">
+            <i data-lucide="bell" class="w-5 h-5"></i>
+            <span id="notif-active-dot" class="w-2 h-2 rounded-full bg-amber-300 absolute top-1.5 right-1.5"></span>
           </button>
-          <button id="btn-theme" type="button" title="थीम बदलें" aria-label="थीम बदलें" class="p-2 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 transition">
-            <i data-lucide="sun-moon" class="w-5 h-5"></i>
+          <button id="btn-info-page" type="button" title="About, Contact & Privacy Policy" aria-label="जानकारी व गोपनीयता नीति" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 active:scale-90 transition flex items-center justify-center">
+            <i data-lucide="info" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
@@ -174,6 +175,122 @@
         </button>
       </div>
     </nav>
+
+
+    <!-- Slide-out Sidebar Drawer -->
+    <div id="side-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[1px] transition-opacity">
+      <aside id="side-drawer-panel" class="w-[82%] max-w-[310px] h-full bg-[var(--bg-card)] text-[var(--text-main)] shadow-2xl flex flex-col overflow-y-auto">
+        <!-- Drawer Banner -->
+        <div class="bg-gradient-to-br from-[#9e2a06] via-[#d9531e] to-[#f08a24] text-white p-5 relative">
+          <button id="btn-close-drawer" type="button" aria-label="बंद करें" class="absolute top-3 right-3 p-1.5 rounded-full bg-black/20 hover:bg-black/30 active:scale-90 transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+          <div class="flex items-center gap-3">
+            <img src="./icon-512.png" alt="Logo" class="w-14 h-14 rounded-2xl shadow-lg border-2 border-amber-200/70 object-cover bg-orange-900 shrink-0" />
+            <div class="min-w-0">
+              <h2 id="drawer-app-name" class="text-base font-bold leading-tight truncate">सनातन पूजा संग्रह</h2>
+              <p class="text-[11px] text-amber-100 mt-0.5">दैनिक पूजा एवं धर्म ग्रंथ</p>
+              <span id="drawer-counts" class="inline-block mt-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/25 text-amber-200">14 श्रेणियाँ • 85+ पाठ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawer Menu Items -->
+        <div class="p-3 space-y-1 flex-1">
+          <button type="button" data-drawer-nav="home" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-orange-500/10 active:scale-[0.98] transition text-left">
+            <span class="w-9 h-9 rounded-full bg-orange-500/15 text-[#d9531e] flex items-center justify-center shrink-0"><i data-lucide="home" class="w-4 h-4"></i></span>
+            <span class="text-sm font-bold">मुख्य पृष्ठ</span>
+          </button>
+
+          <button type="button" data-drawer-nav="favourites" class="w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl hover:bg-orange-500/10 active:scale-[0.98] transition text-left">
+            <span class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-rose-500/15 text-rose-600 flex items-center justify-center shrink-0"><i data-lucide="heart" class="w-4 h-4"></i></span>
+              <span class="text-sm font-bold">फेवरेट सूची</span>
+            </span>
+            <span id="drawer-fav-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full surface-subtle text-[#d9531e]">0</span>
+          </button>
+
+          <button type="button" data-drawer-nav="mala" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-orange-500/10 active:scale-[0.98] transition text-left">
+            <span class="w-9 h-9 rounded-full bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0 text-base">📿</span>
+            <span class="text-sm font-bold">108 जप माला</span>
+          </button>
+
+          <button type="button" id="drawer-btn-refresh" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/15 active:scale-[0.98] transition text-left">
+            <span class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0"><i data-lucide="refresh-cw" class="w-4 h-4"></i></span>
+            <div>
+              <span class="text-sm font-bold text-emerald-700 dark:text-emerald-400 block leading-tight">ऐप डेटा रिफ्रेश करें</span>
+              <span class="text-[10px] text-muted">नए पाठ, आरती व फोटो तुरंत लाएं</span>
+            </div>
+          </button>
+
+          <button type="button" id="drawer-btn-notif" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-orange-500/10 active:scale-[0.98] transition text-left">
+            <span class="w-9 h-9 rounded-full bg-orange-500/15 text-[#d9531e] flex items-center justify-center shrink-0"><i data-lucide="bell" class="w-4 h-4"></i></span>
+            <span class="text-sm font-bold">सुबह सुविचार नोटिफिकेशन</span>
+          </button>
+
+          <button type="button" id="drawer-btn-bell-sound" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-orange-500/10 active:scale-[0.98] transition text-left">
+            <span class="w-9 h-9 rounded-full bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0"><i data-lucide="bell-ring" class="w-4 h-4"></i></span>
+            <span class="text-sm font-bold">मंदिर घंटी बजाएं</span>
+          </button>
+
+          <!-- Theme Switcher Row -->
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-muted">ऐप थीम</span>
+            <div class="flex items-center gap-1">
+              <button type="button" data-set-theme="light" class="px-2.5 py-1 rounded-lg surface-subtle text-[11px] font-bold">☀️ दिन</button>
+              <button type="button" data-set-theme="sepia" class="px-2.5 py-1 rounded-lg surface-subtle text-[11px] font-bold">📜 सेपिया</button>
+              <button type="button" data-set-theme="dark" class="px-2.5 py-1 rounded-lg surface-subtle text-[11px] font-bold">🌙 रात</button>
+            </div>
+          </div>
+
+          <div class="h-px bg-[var(--border-soft)] my-1.5"></div>
+
+          <button type="button" id="drawer-btn-share" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-orange-500/10 active:scale-[0.98] transition text-left">
+            <span class="w-8 h-8 rounded-full bg-blue-500/15 text-blue-600 flex items-center justify-center shrink-0"><i data-lucide="share-2" class="w-4 h-4"></i></span>
+            <span class="text-sm font-semibold">ऐप शेयर करें</span>
+          </button>
+
+          <button type="button" id="drawer-btn-rate" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-orange-500/10 active:scale-[0.98] transition text-left">
+            <span class="w-8 h-8 rounded-full bg-amber-500/15 text-amber-600 flex items-center justify-center shrink-0"><i data-lucide="star" class="w-4 h-4"></i></span>
+            <span class="text-sm font-semibold">रेटिंग देकर सहयोग करें</span>
+          </button>
+
+          <button type="button" data-drawer-nav="about" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-orange-500/10 active:scale-[0.98] transition text-left">
+            <span class="w-8 h-8 rounded-full bg-purple-500/15 text-purple-600 flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+            <span class="text-sm font-semibold">About, Contact & Privacy</span>
+          </button>
+
+          <!-- Highlighted Notes CTA -->
+          <button type="button" data-drawer-nav="notebook" class="mt-2 w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-amber-200 via-amber-100 to-orange-100 text-[#4a1c07] shadow-sm border border-amber-300/70 active:scale-[0.98] transition">
+            <span class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-[#d9531e] text-white flex items-center justify-center shrink-0"><i data-lucide="notebook-pen" class="w-4 h-4"></i></span>
+              <span class="text-sm font-extrabold">Notes बनाएं</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#b9380b]"></i>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Morning Suvichar Notification Modal -->
+    <div id="notif-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-4">
+      <div class="surface-card rounded-3xl w-full max-w-[440px] p-5 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-2xl bg-orange-500/15 text-[#d9531e] flex items-center justify-center text-xl">🔔</span>
+            <div>
+              <h3 class="text-base font-bold leading-tight">दैनिक सुबह सुविचार</h3>
+              <p class="text-[11px] text-muted">रोज़ सुबह पावन सुविचार नोटिफिकेशन</p>
+            </div>
+          </div>
+          <button id="btn-close-notif-modal" type="button" aria-label="बंद करें" class="p-2 rounded-full surface-subtle active:scale-90 transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="notif-modal-body" class="space-y-3"></div>
+      </div>
+    </div>
 
     <!-- Toast Notification -->
     <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#2b1810] text-white text-xs font-medium shadow-lg max-w-[90%] text-center whitespace-nowrap"></div>
@@ -1299,6 +1416,182 @@
       adminCache: 'sanatan_app_admin_cache_v1'
     };
 
+
+    const SUVICHAR_STORAGE_KEY = 'sanatan_app_suvichar_prefs_v1';
+    const BASE_SUVICHAR = [
+      { text: 'कर्म करो और फल की चिंता ईश्वर पर छोड़ दो — सच्ची निष्ठा से किया गया हर कर्म पूजा है।', src: 'श्रीमद्भगवद्गीता' },
+      { text: 'जहाँ सत्य, प्रेम और करुणा है, वहीं ईश्वर का वास होता है। आपका दिन मंगलमय हो!', src: 'सनातन सुविचार' },
+      { text: 'सुबह की शुरुआत प्रभु स्मरण से करने पर दिन की हर बाधा सरल हो जाती है। जय श्री राम!', src: 'प्रातः वंदना' },
+      { text: 'धीरज, धर्म, मित्र अरु नारी — आपद काल परखिए चारी। संयम ही सच्ची शक्ति है।', src: 'श्रीरामचरितमानस' },
+      { text: 'मन को शांत रखो, क्योंकि शांत मन में ही ईश्वर की वाणी और सही मार्ग सुनाई देता है।', src: 'गीता सार' },
+      { text: 'जो व्यक्ति सबके कल्याण की कामना करता है, प्रभु स्वयं उसके रक्षक बन जाते हैं।', src: 'संत वाणी' },
+      { text: 'विघ्नहर्ता श्री गणेश आपकी सभी बाधाएँ दूर करें और जीवन में सुख-समृद्धि लाएँ।', src: 'श्री गणेश कृपा' },
+      { text: 'अहंकार को त्यागकर विनम्रता अपनाओ — झुकने वाला वृक्ष ही सबसे अधिक फल देता है।', src: 'नीति वचन' },
+      { text: 'हनुमान जी जैसी भक्ति और सेवा भाव रखने वाले को संसार का कोई भय नहीं सताता।', src: 'हनुमान भक्ति' },
+      { text: 'प्रत्येक नया सूर्योदय ईश्वर का आशीर्वाद है — इसे सकारात्मक विचार और मुस्कान से जिएँ।', src: 'सुप्रभात' },
+      { text: 'सत्य परेशान हो सकता है, लेकिन कभी पराजित नहीं हो सकता। धर्म के पथ पर अडिग रहें।', src: 'सनातन धर्म' },
+      { text: 'क्रोध से भ्रम होता है और शांत चित्त से विवेक जागता है — आज शांत रहकर निर्णय लें।', src: 'श्रीमद्भगवद्गीता' },
+      { text: 'माता-पिता की सेवा और गुरु का सम्मान संसार के सबसे बड़े तीर्थ के समान है।', src: 'संस्कार वाणी' },
+      { text: 'भगवान शिव की तरह विष को कंठ में रोकना और दूसरों को अमृत देना ही सच्चा बड़प्पन है।', src: 'शिव तत्व' },
+      { text: 'अच्छा समय लाने के लिए अच्छे कर्म और सच्चे विश्वास का बीज रोज़ बोना पड़ता है।', src: 'प्रेरणा सुविचार' },
+      { text: 'मनुष्य अपने विचारों से ही महान बनता है — सुबह मन में केवल शुभ और पावन विचार रखें।', src: 'उपनिषद सार' },
+      { text: 'जहाँ श्रद्धा और विश्वास है, वहाँ असंभव भी संभव हो जाता है। हर हर महादेव!', src: 'भक्ति भाव' },
+      { text: 'दूसरों की सहायता के लिए बढ़े हाथ, प्रार्थना करते हुए होठों से भी अधिक पवित्र होते हैं।', src: 'सेवा धर्म' },
+      { text: 'सुख में ईश्वर का धन्यवाद और दुःख में ईश्वर पर विश्वास ही सच्चे भक्त की पहचान है।', src: 'भक्ति सूत्र' },
+      { text: 'मधुर वाणी और विनम्र व्यवहार से बड़े से बड़ा कार्य सहज ही सिद्ध हो जाता है।', src: 'सुभाषित' },
+      { text: 'श्री कृष्ण कहते हैं — जो हुआ अच्छा हुआ, जो हो रहा है अच्छा हो रहा है, जो होगा वह भी अच्छा होगा।', src: 'गीता उपदेश' },
+      { text: 'सच्चा धन संतोष है — जिसके मन में संतोष है, वही इस संसार का सबसे धनी व्यक्ति है।', src: 'संत कबीर वाणी' },
+      { text: 'माँ दुर्गा की कृपा से आपका साहस, स्वास्थ्य और सौभाग्य सदैव बना रहे। जय माता दी!', src: 'शक्ति वंदना' },
+      { text: 'नियमित प्रार्थना मन की धूल साफ करती है और जीवन में नई ऊर्जा का संचार करती है।', src: 'दैनिक साधना' },
+      { text: 'क्षमा वीर का आभूषण है — दूसरों को क्षमा करके अपने मन को हल्का और प्रसन्न रखें।', src: 'धर्म नीति' },
+      { text: 'मेहनत इतनी खामोशी से और ईमानदारी से करो कि सफलता स्वयं प्रभु का प्रसाद बन जाए।', src: 'कर्मयोग' },
+      { text: 'हारे का सहारा बाबा श्याम हमारा — सच्चे मन से पुकारने पर प्रभु अवश्य सुनते हैं।', src: 'श्याम भक्ति' },
+      { text: 'समय अनमोल है, इसे व्यर्थ की चिंता में नहीं बल्कि सृजन और भजन में लगाएँ।', src: 'जीवन सूत्र' },
+      { text: 'जब इरादे नेक हों और मन में प्रभु का नाम हो, तो कठिन रास्ते भी आसान हो जाते हैं।', src: 'सुप्रभात' },
+      { text: 'स्वयं के दोष देखना और दूसरों के गुण देखना ही आध्यात्मिक उन्नति का पहला कदम है।', src: 'सत्संग वाणी' },
+      { text: 'गंगा की तरह पवित्र मन और सूर्य की तरह तेजस्वी कर्म आपको सदैव ऊँचाई पर ले जाते हैं।', src: 'सनातन सुविचार' }
+    ];
+    let SUVICHAR_LIST = [...BASE_SUVICHAR];
+
+    function getSuvicharPrefs() {
+      const def = { enabled: true, hour: 7, minute: 0 };
+      const saved = safeRead(SUVICHAR_STORAGE_KEY, null);
+      if (!saved || typeof saved !== 'object') return def;
+      return {
+        enabled: saved.enabled !== false,
+        hour: Number.isFinite(Number(saved.hour)) ? Number(saved.hour) : 7,
+        minute: Number.isFinite(Number(saved.minute)) ? Number(saved.minute) : 0
+      };
+    }
+
+    function saveSuvicharPrefs(prefs) {
+      safeWrite(SUVICHAR_STORAGE_KEY, prefs);
+    }
+
+    function getTodaySuvichar(offsetDays = 0) {
+      const now = new Date();
+      now.setDate(now.getDate() + offsetDays);
+      const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+      const list = SUVICHAR_LIST.length > 0 ? SUVICHAR_LIST : BASE_SUVICHAR;
+      return list[Math.abs(dayOfYear) % list.length];
+    }
+
+    function getLocalNotifPlugin() {
+      try {
+        return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications)
+          ? window.Capacitor.Plugins.LocalNotifications
+          : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function scheduleMorningSuvichar(showFeedback) {
+      const prefs = getSuvicharPrefs();
+      const LN = getLocalNotifPlugin();
+      if (!LN) {
+        if (showFeedback) showToast('यह फीचर Android APK ऐप में नोटिफिकेशन भेजेगा');
+        return;
+      }
+      try {
+        // Cancel existing scheduled morning suvichar (IDs 5001..5030)
+        const cancelIds = [];
+        for (let i = 1; i <= 30; i++) cancelIds.push({ id: 5000 + i });
+        try { await LN.cancel({ notifications: cancelIds }); } catch (e) {}
+
+        if (!prefs.enabled) {
+          if (showFeedback) showToast('🔕 सुबह का सुविचार नोटिफिकेशन बंद कर दिया गया');
+          return;
+        }
+
+        let perm = await LN.checkPermissions();
+        if (perm.display !== 'granted') {
+          perm = await LN.requestPermissions();
+        }
+        if (perm.display !== 'granted') {
+          if (showFeedback) showToast('कृपया फोन Settings में Notification की अनुमति दें');
+          return;
+        }
+
+        try {
+          await LN.createChannel({
+            id: 'daily_suvichar',
+            name: 'दैनिक सुविचार',
+            description: 'रोज़ सुबह का पावन सुविचार',
+            importance: 4,
+            visibility: 1
+          });
+        } catch (e) {}
+
+        const notifications = [];
+        const now = new Date();
+        for (let d = 0; d < 30; d++) {
+          const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, prefs.hour, prefs.minute, 0, 0);
+          if (target.getTime() <= Date.now() + 5000) {
+            target.setDate(target.getDate() + 30);
+          }
+          const q = getTodaySuvichar(d);
+          notifications.push({
+            id: 5001 + d,
+            title: '🙏 सुप्रभात • आज का सुविचार',
+            body: q.text + ' — ' + q.src,
+            largeBody: q.text + ' (' + q.src + ')',
+            channelId: 'daily_suvichar',
+            schedule: { at: target, allowWhileIdle: true },
+            autoCancel: true
+          });
+        }
+        await LN.schedule({ notifications });
+        if (showFeedback) {
+          const hr = prefs.hour;
+          const minStr = String(prefs.minute).padStart(2, '0');
+          showToast(`✅ रोज़ सुबह ${hr}:${minStr} बजे का सुविचार सेट हो गया!`);
+        }
+      } catch (e) {
+        if (showFeedback) showToast('नोटिफिकेशन सेट नहीं हो सका — Permission जांचें');
+      }
+    }
+
+    async function sendTestSuvicharNotification() {
+      const LN = getLocalNotifPlugin();
+      if (!LN) {
+        showToast('टेस्ट नोटिफिकेशन Android APK इंस्टॉल होने पर काम करेगा');
+        return;
+      }
+      try {
+        let perm = await LN.checkPermissions();
+        if (perm.display !== 'granted') perm = await LN.requestPermissions();
+        if (perm.display !== 'granted') {
+          showToast('कृपया Notification की अनुमति दें');
+          return;
+        }
+        try {
+          await LN.createChannel({
+            id: 'daily_suvichar',
+            name: 'दैनिक सुविचार',
+            description: 'रोज़ सुबह का पावन सुविचार',
+            importance: 4,
+            visibility: 1
+          });
+        } catch (e) {}
+        const q = getTodaySuvichar(0);
+        await LN.schedule({
+          notifications: [{
+            id: 5999,
+            title: '🙏 सुप्रभात • आज का सुविचार',
+            body: q.text + ' — ' + q.src,
+            largeBody: q.text + ' (' + q.src + ')',
+            channelId: 'daily_suvichar',
+            schedule: { at: new Date(Date.now() + 3000), allowWhileIdle: true },
+            autoCancel: true
+          }]
+        });
+        showToast('🔔 3 सेकंड में ऊपर नोटिफिकेशन आएगा...');
+      } catch (e) {
+        showToast('टेस्ट नोटिफिकेशन भेजने में समस्या आई');
+      }
+    }
+
     let CATEGORIES = [...BASE_CATEGORIES];
     let ITEMS = [...BASE_ITEMS];
     let APP_BRAND = {
@@ -1605,7 +1898,7 @@
 
     function updateHeaderAndNav() {
       const btnBack = document.getElementById('btn-back');
-      const brandOm = document.getElementById('brand-om');
+      const brandOm = document.getElementById('btn-menu');
       const titleEl = document.getElementById('header-title');
       const subEl = document.getElementById('header-subtitle');
       const progressWrap = document.getElementById('reader-progress-wrap');
@@ -1755,6 +2048,33 @@
               <button type="button" data-open-item="mantra-gayatri" class="shrink-0 px-3 py-1.5 rounded-full surface-card text-xs font-semibold hover:border-orange-400 transition">🕉️ गायत्री मन्त्र</button>
               <button type="button" data-open-item="gita-ch2" class="shrink-0 px-3 py-1.5 rounded-full surface-card text-xs font-semibold hover:border-orange-400 transition">📖 भगवद्गीता</button>
             </div>
+
+            <!-- Today's Morning Suvichar Card -->
+            ${(() => {
+              const sq = getTodaySuvichar(0);
+              const sp = getSuvicharPrefs();
+              const timeTxt = sp.enabled ? `सुबह ${sp.hour}:${String(sp.minute).padStart(2, '0')}` : 'बंद';
+              return `
+                <div class="surface-card rounded-2xl p-3.5 border-l-4 border-[#d9531e] space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-[#d9531e] flex items-center gap-1">
+                      <span>✨</span> आज का सुविचार
+                    </span>
+                    <button type="button" id="btn-go-suvichar-settings" class="text-[10px] font-bold px-2 py-0.5 rounded-full surface-subtle text-stone-600 flex items-center gap-1 active:scale-95 transition">
+                      <span>🔔</span> <span>${timeTxt}</span>
+                    </button>
+                  </div>
+                  <p class="text-[13px] font-medium leading-relaxed">“${sq.text}”</p>
+                  <div class="flex items-center justify-between pt-0.5">
+                    <span class="text-[11px] text-muted">— ${sq.src}</span>
+                    <button type="button" id="btn-share-suvichar" class="text-[11px] font-bold text-[#d9531e] flex items-center gap-1 active:scale-95 transition">
+                      <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                      <span>शेयर करें</span>
+                    </button>
+                  </div>
+                </div>
+              `;
+            })()}
 
             <!-- Categories Grid -->
             <div>
@@ -2020,7 +2340,7 @@
               ॐ
             </div>
             <h2 class="text-lg font-bold">सनातन पूजा संग्रह</h2>
-            <p class="text-xs text-muted">हिन्दू धर्म ग्रंथ, आरती, चालीसा, मन्त्र, गीता एवं दैनिक पूजा विधि का आधुनिक और सरल मोबाइल ऐप डेमो।</p>
+            <p class="text-xs text-muted">हिन्दू धर्म ग्रंथ, आरती, चालीसा, स्तोत्र, स्तुति, मन्त्र, गीता एवं दैनिक पूजा विधि का सम्पूर्ण और सरल मोबाइल ऐप।</p>
             <div class="pt-2 flex items-center justify-center gap-2">
               <button id="btn-sync-sheet" type="button" class="px-4 py-2 rounded-xl surface-subtle text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#d9531e]"></i>
@@ -2033,6 +2353,43 @@
             </div>
           </div>
 
+          <!-- Daily Morning Suvichar Notification Settings -->
+          ${(() => {
+            const sp = getSuvicharPrefs();
+            const times = [
+              { h: 6, label: 'सुबह 6:00' },
+              { h: 7, label: 'सुबह 7:00' },
+              { h: 8, label: 'सुबह 8:00' },
+              { h: 9, label: 'सुबह 9:00' }
+            ];
+            return `
+              <div class="surface-card rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-bold flex items-center gap-1.5">
+                      <span>🔔</span> दैनिक सुबह सुविचार
+                    </h3>
+                    <p class="text-[11px] text-muted mt-0.5">रोज़ सुबह नोटिफिकेशन में नया पावन सुविचार पाएं</p>
+                  </div>
+                  <button id="btn-toggle-suvichar" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 ${sp.enabled ? 'bg-emerald-600 text-white' : 'surface-subtle text-muted'}">
+                    ${sp.enabled ? 'चालू ✓' : 'बंद'}
+                  </button>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  ${times.map((t) => `
+                    <button type="button" data-suvichar-hour="${t.h}" class="py-2 rounded-xl text-[11px] font-bold transition active:scale-95 ${sp.hour === t.h && sp.enabled ? 'bg-[#d9531e] text-white shadow-xs' : 'surface-subtle text-muted'}">
+                      ${t.label}
+                    </button>
+                  `).join('')}
+                </div>
+                <button id="btn-test-suvichar" type="button" class="w-full py-2.5 rounded-xl bg-orange-500/15 border border-orange-300/60 text-[#d9531e] text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
+                  <span>🔔</span>
+                  <span>अभी टेस्ट नोटिफिकेशन भेजें (3 सेकंड में)</span>
+                </button>
+              </div>
+            `;
+          })()}
+
           <div class="surface-card rounded-2xl p-4 space-y-3">
             <h3 class="text-sm font-bold flex items-center gap-1.5">
               <i data-lucide="mail" class="w-4 h-4 text-[#d9531e]"></i>
@@ -2043,6 +2400,24 @@
               <textarea id="fb-msg" rows="3" required placeholder="कौन सा नया ग्रंथ, आरती या फीचर जुड़वाना चाहते हैं?" class="w-full px-3.5 py-2.5 rounded-xl surface-subtle border border-[var(--border-soft)] text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none"></textarea>
               <button type="submit" class="w-full py-2.5 rounded-xl bg-[#d9531e] text-white text-xs font-bold hover:bg-[#b9380b] active:scale-[0.98] transition">सुझाव भेजें</button>
             </form>
+          </div>
+
+          <!-- Privacy Policy Section (Play Store Required) -->
+          <div class="surface-card rounded-2xl p-4 space-y-2.5">
+            <h3 class="text-sm font-bold flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#d9531e]"></i>
+              <span>Privacy Policy (गोपनीयता नीति)</span>
+            </h3>
+            <p class="text-xs text-muted leading-relaxed">
+              <strong>सनातन पूजा संग्रह</strong> आपकी गोपनीयता का पूर्ण सम्मान करता है। यह ऐप आपसे कोई व्यक्तिगत लॉगिन, फोन नंबर, कॉन्टैक्ट या लोकेशन डेटा एकत्र नहीं करता। आपके फेवरेट पाठ, जप माला गिनती और पूजा नोट्स केवल आपके अपने फोन में सुरक्षित रहते हैं।
+            </p>
+            <p class="text-xs text-muted leading-relaxed">
+              इंटरनेट का उपयोग केवल नए आरती, चालीसा व सुविचार अपडेट सिंक करने के लिए किया जाता है। सुबह सुविचार नोटिफिकेशन की अनुमति केवल दैनिक सुविचार दिखाने हेतु उपयोग होती है।
+            </p>
+            <a href="https://sanatan-pooja.github.io/sanatan-pooja/privacy-policy.html" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-bold text-[#d9531e] pt-1">
+              <span>पूर्ण Privacy Policy ऑनलाइन पढ़ें</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
           </div>
         </div>
       `;
@@ -2256,6 +2631,51 @@
         });
       }
 
+      const shareSuvBtn = document.getElementById('btn-share-suvichar');
+      if (shareSuvBtn) {
+        shareSuvBtn.addEventListener('click', () => {
+          const sq = getTodaySuvichar(0);
+          shareText('🙏 सुप्रभात • आज का सुविचार', `✨ आज का सुविचार\n\n“${sq.text}”\n— ${sq.src}\n\n📿 सनातन पूजा संग्रह ऐप`);
+        });
+      }
+
+      const goSuvSettings = document.getElementById('btn-go-suvichar-settings');
+      if (goSuvSettings) {
+        goSuvSettings.addEventListener('click', () => {
+          openNotifModal();
+        });
+      }
+
+      const toggleSuvBtn = document.getElementById('btn-toggle-suvichar');
+      if (toggleSuvBtn) {
+        toggleSuvBtn.addEventListener('click', async () => {
+          const sp = getSuvicharPrefs();
+          sp.enabled = !sp.enabled;
+          saveSuvicharPrefs(sp);
+          render();
+          await scheduleMorningSuvichar(true);
+        });
+      }
+
+      document.querySelectorAll('[data-suvichar-hour]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const sp = getSuvicharPrefs();
+          sp.enabled = true;
+          sp.hour = Number(btn.getAttribute('data-suvichar-hour')) || 7;
+          sp.minute = 0;
+          saveSuvicharPrefs(sp);
+          render();
+          await scheduleMorningSuvichar(true);
+        });
+      });
+
+      const testSuvBtn = document.getElementById('btn-test-suvichar');
+      if (testSuvBtn) {
+        testSuvBtn.addEventListener('click', () => {
+          sendTestSuvicharNotification();
+        });
+      }
+
       const shareAppBtn = document.getElementById('btn-share-app');
       if (shareAppBtn) {
         shareAppBtn.addEventListener('click', () => {
@@ -2330,7 +2750,7 @@
       showToast('🐚 पावन शंख ध्वनि');
     });
 
-    document.getElementById('btn-bell').addEventListener('click', () => {
+    document.getElementById('btn-bell')?.addEventListener('click', () => {
       const btn = document.getElementById('btn-bell');
       btn.classList.remove('bell-ring');
       void btn.offsetWidth;
@@ -2339,7 +2759,7 @@
       showToast('🔔 शुभमस्तु — मंदिर घंटी');
     });
 
-    document.getElementById('btn-theme').addEventListener('click', cycleTheme);
+    document.getElementById('btn-theme')?.addEventListener('click', cycleTheme);
 
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2606,8 +3026,230 @@
       }
     }
 
+
+    // =========================================================
+    // SIDEBAR DRAWER & NOTIFICATION MODAL CONTROLS
+    // =========================================================
+    function openSideDrawer() {
+      const bd = document.getElementById('side-drawer-backdrop');
+      const nameEl = document.getElementById('drawer-app-name');
+      const cntEl = document.getElementById('drawer-counts');
+      const favEl = document.getElementById('drawer-fav-count');
+      if (nameEl) nameEl.textContent = APP_BRAND.appName || 'सनातन पूजा संग्रह';
+      if (cntEl) cntEl.textContent = `${CATEGORIES.length} श्रेणियाँ • ${ITEMS.length} पाठ`;
+      if (favEl) favEl.textContent = String(state.favourites.length);
+      if (bd) bd.classList.remove('hidden');
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    }
+
+    function closeSideDrawer() {
+      const bd = document.getElementById('side-drawer-backdrop');
+      if (bd) bd.classList.add('hidden');
+    }
+
+    function renderNotifModalBody() {
+      const body = document.getElementById('notif-modal-body');
+      const dot = document.getElementById('notif-active-dot');
+      if (!body) return;
+      const sp = getSuvicharPrefs();
+      const sq = getTodaySuvichar(0);
+      if (dot) dot.classList.toggle('hidden', !sp.enabled);
+      const times = [
+        { h: 6, label: 'सुबह 6:00' },
+        { h: 7, label: 'सुबह 7:00' },
+        { h: 8, label: 'सुबह 8:00' },
+        { h: 9, label: 'सुबह 9:00' }
+      ];
+      body.innerHTML = `
+        <div class="p-3.5 rounded-2xl surface-subtle border-l-4 border-[#d9531e] space-y-1">
+          <p class="text-[11px] font-bold text-[#d9531e]">✨ आज का सुविचार</p>
+          <p class="text-xs font-medium leading-relaxed">“${sq.text}”</p>
+          <p class="text-[11px] text-muted">— ${sq.src}</p>
+        </div>
+
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-bold">सुबह नोटिफिकेशन अलर्ट</span>
+          <button id="modal-toggle-suvichar" type="button" class="px-4 py-1.5 rounded-full text-xs font-bold transition active:scale-95 ${sp.enabled ? 'bg-emerald-600 text-white' : 'surface-subtle text-muted'}">
+            ${sp.enabled ? 'चालू ✓' : 'बंद'}
+          </button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1.5">
+          ${times.map((t) => `
+            <button type="button" data-modal-suvichar-hour="${t.h}" class="py-2 rounded-xl text-[11px] font-bold transition active:scale-95 ${sp.hour === t.h && sp.enabled ? 'bg-[#d9531e] text-white shadow-xs' : 'surface-subtle text-muted'}">
+              ${t.label}
+            </button>
+          `).join('')}
+        </div>
+
+        <button id="modal-test-suvichar" type="button" class="w-full py-2.5 rounded-xl bg-[#d9531e] text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
+          <span>🔔</span>
+          <span>अभी टेस्ट नोटिफिकेशन भेजें (3 सेकंड में)</span>
+        </button>
+      `;
+
+      const tgl = document.getElementById('modal-toggle-suvichar');
+      if (tgl) {
+        tgl.addEventListener('click', async () => {
+          const p = getSuvicharPrefs();
+          p.enabled = !p.enabled;
+          saveSuvicharPrefs(p);
+          renderNotifModalBody();
+          render();
+          await scheduleMorningSuvichar(true);
+        });
+      }
+      body.querySelectorAll('[data-modal-suvichar-hour]').forEach((b) => {
+        b.addEventListener('click', async () => {
+          const p = getSuvicharPrefs();
+          p.enabled = true;
+          p.hour = Number(b.getAttribute('data-modal-suvichar-hour')) || 7;
+          p.minute = 0;
+          saveSuvicharPrefs(p);
+          renderNotifModalBody();
+          render();
+          await scheduleMorningSuvichar(true);
+        });
+      });
+      const tst = document.getElementById('modal-test-suvichar');
+      if (tst) {
+        tst.addEventListener('click', () => sendTestSuvicharNotification());
+      }
+    }
+
+    function openNotifModal() {
+      renderNotifModalBody();
+      const m = document.getElementById('notif-modal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeNotifModal() {
+      const m = document.getElementById('notif-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    // Wire static header & drawer buttons once
+    const menuBtn = document.getElementById('btn-menu');
+    if (menuBtn) menuBtn.addEventListener('click', openSideDrawer);
+
+    const closeDrawerBtn = document.getElementById('btn-close-drawer');
+    if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeSideDrawer);
+
+    const drawerBackdrop = document.getElementById('side-drawer-backdrop');
+    if (drawerBackdrop) {
+      drawerBackdrop.addEventListener('click', (e) => {
+        if (e.target === drawerBackdrop) closeSideDrawer();
+      });
+    }
+
+    const notifOpenBtn = document.getElementById('btn-notif-open');
+    if (notifOpenBtn) notifOpenBtn.addEventListener('click', openNotifModal);
+
+    const closeNotifBtn = document.getElementById('btn-close-notif-modal');
+    if (closeNotifBtn) closeNotifBtn.addEventListener('click', closeNotifModal);
+
+    const notifModalEl = document.getElementById('notif-modal');
+    if (notifModalEl) {
+      notifModalEl.addEventListener('click', (e) => {
+        if (e.target === notifModalEl) closeNotifModal();
+      });
+    }
+
+    const infoPageBtn = document.getElementById('btn-info-page');
+    if (infoPageBtn) {
+      infoPageBtn.addEventListener('click', () => {
+        state.view = 'about';
+        pushHistory();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        render();
+      });
+    }
+
+    document.querySelectorAll('[data-drawer-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-drawer-nav');
+        closeSideDrawer();
+        state.view = target;
+        pushHistory();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        render();
+      });
+    });
+
+    const drawerRefreshBtn = document.getElementById('drawer-btn-refresh');
+    if (drawerRefreshBtn) {
+      drawerRefreshBtn.addEventListener('click', async () => {
+        closeSideDrawer();
+        showToast('🔄 नया डेटा रिफ्रेश हो रहा है...');
+        const aOk = await syncFromAdminPanel(false);
+        await syncFromGoogleSheet(false);
+        render();
+        showToast(aOk ? `✅ ऐप रिफ्रेश हो गया! (${ITEMS.length} पाठ लाइव)` : '✅ डेटा अपडेट चेक पूरा हुआ!');
+      });
+    }
+
+    const drawerNotifBtn = document.getElementById('drawer-btn-notif');
+    if (drawerNotifBtn) {
+      drawerNotifBtn.addEventListener('click', () => {
+        closeSideDrawer();
+        openNotifModal();
+      });
+    }
+
+    const drawerBellSound = document.getElementById('drawer-btn-bell-sound');
+    if (drawerBellSound) {
+      drawerBellSound.addEventListener('click', () => {
+        if (typeof playTempleBell === 'function') playTempleBell();
+        showToast('🔔 मंदिर घंटी ध्वनि');
+      });
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.theme = btn.getAttribute('data-set-theme') || 'light';
+        safeWrite(STORAGE_KEYS.theme, state.theme);
+        applyTheme();
+        showToast('🎨 थीम बदल गई');
+      });
+    });
+
+    const drawerShareBtn = document.getElementById('drawer-btn-share');
+    if (drawerShareBtn) {
+      drawerShareBtn.addEventListener('click', () => {
+        closeSideDrawer();
+        shareText('सनातन पूजा संग्रह', '🙏 सनातन पूजा संग्रह ऐप — सभी आरती, चालीसा, स्तोत्र, स्तुति, मन्त्र और दैनिक सुविचार एक ही जगह!');
+      });
+    }
+
+    const drawerRateBtn = document.getElementById('drawer-btn-rate');
+    if (drawerRateBtn) {
+      drawerRateBtn.addEventListener('click', () => {
+        closeSideDrawer();
+        window.open('https://play.google.com/store/apps/details?id=com.sanatanpooja.app', '_blank');
+      });
+    }
+
+    // Silent auto-refresh when user returns to app after 2+ minutes
+    let lastAutoRefreshAt = Date.now();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastAutoRefreshAt > 120000) {
+        lastAutoRefreshAt = Date.now();
+        syncFromAdminPanel(false);
+      }
+    });
+
     // Native Android Back Button Hook (called by MainActivity.java)
     window.handleAndroidBack = function () {
+      const drawer = document.getElementById('side-drawer-backdrop');
+      if (drawer && !drawer.classList.contains('hidden')) {
+        closeSideDrawer();
+        return true;
+      }
+      const nModal = document.getElementById('notif-modal');
+      if (nModal && !nModal.classList.contains('hidden')) {
+        closeNotifModal();
+        return true;
+      }
       const modal = document.getElementById('note-modal');
       if (modal && !modal.classList.contains('hidden')) {
         closeNoteModal();
@@ -2663,6 +3305,7 @@
     render();
     syncFromAdminPanel(false);
     syncFromGoogleSheet(false);
+    scheduleMorningSuvichar(false);
 
     async function checkForAppUpdate() {
       try {
