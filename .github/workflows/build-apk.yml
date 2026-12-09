@@ -156,10 +156,11 @@ jobs:
           assert 'buildTypes {' in g, 'buildTypes block not found'
           g = g.replace('buildTypes {', signing_block, 1)
 
-          rel_anchor = 'release {\n'
+          rel_anchor = 'minifyEnabled false'
           assert rel_anchor in g, 'release block not found'
-          g = g.replace(rel_anchor, 'release {\n            signingConfig signingConfigs.release\n', 1)
-
+          g = g.replace(rel_anchor, 'signingConfig signingConfigs.release\n            minifyEnabled false', 1)
+          open(gradle_path, 'w', encoding='utf-8').write(g)
+          PYEOF
       - name: Build Signed Release APK & Play Store AAB
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
