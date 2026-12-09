@@ -55,6 +55,7 @@ jobs:
       - name: Install Capacitor & Add Android Platform
         run: |
           npm install
+          npm install @capacitor/local-notifications@6.0.0
           npx cap add android
           npx cap sync android
 
@@ -149,6 +150,15 @@ jobs:
               }
           }
           """)
+
+          # 3b. Add Android 13+ Notification Permission for Daily Morning Suvichar
+          manifest_path = 'android/app/src/main/AndroidManifest.xml'
+          if os.path.exists(manifest_path):
+            m = open(manifest_path, encoding='utf-8').read()
+            perm_tag = '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />'
+            if perm_tag not in m and '<application' in m:
+              m = m.replace('<application', '    ' + perm_tag + '\n    <application', 1)
+              open(manifest_path, 'w', encoding='utf-8').write(m)
 
           # 4. Patch android/app/build.gradle for Release Signing + Auto Version Increment
           gradle_path = 'android/app/build.gradle'
