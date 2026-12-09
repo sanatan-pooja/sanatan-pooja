@@ -531,7 +531,11 @@
             <i data-lucide="plus-circle" class="w-4 h-4"></i>
             <span>नया पाठ / फोटो जोड़ें</span>
           </button>
-          <label for="csv-import-input" class="cursor-pointer py-2.5 px-3.5 rounded-xl bg-white border border-[#eeddcc] text-xs font-bold text-[#b9380b] flex items-center gap-1.5 shadow-xs">
+          <button id="btn-import-gsheet" type="button" class="py-2.5 px-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700 flex items-center gap-1.5 shadow-xs">
+            <i data-lucide="cloud-download" class="w-4 h-4"></i>
+            <span>Sheet लाएँ</span>
+          </button>
+          <label for="csv-import-input" class="cursor-pointer py-2.5 px-3 rounded-xl bg-white border border-[#eeddcc] text-xs font-bold text-[#b9380b] flex items-center gap-1.5 shadow-xs">
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
             <span>CSV इम्पोर्ट</span>
           </label>
@@ -769,6 +773,24 @@
           render();
           const ni = document.getElementById('items-search-input');
           if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
+        });
+      }
+
+      const gsheetBtn = document.getElementById('btn-import-gsheet');
+      if (gsheetBtn) {
+        gsheetBtn.addEventListener('click', async () => {
+          const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTOYkFuUtdsjo3YaSpTdAoX-M8shZNPdAxeiDpg1LGXz4j_gk31XnBJRcOzlNXeqPkUGJq1Q0KzK0ID/pub?output=csv';
+          showToast('⏳ Google Sheet से सारा डेटा आ रहा है...');
+          try {
+            const res = await fetch(SHEET_URL + '&_t=' + Date.now(), { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const csvText = await res.text();
+            const count = importCSVText(csvText);
+            render();
+            showToast(`✅ Google Sheet से ${count} पाठ आ गए! अब Live Publish दबाएं`);
+          } catch (err) {
+            showToast('❌ Sheet लोड नहीं हुई — इंटरनेट जांचें');
+          }
         });
       }
 

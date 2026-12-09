@@ -2251,8 +2251,8 @@
       const syncBtn = document.getElementById('btn-sync-sheet');
       if (syncBtn) {
         syncBtn.addEventListener('click', async () => {
-          const ok = await syncFromAdminPanel(true);
-          if (!ok) syncFromGoogleSheet(true);
+          await syncFromAdminPanel(true);
+          await syncFromGoogleSheet(true);
         });
       }
 
@@ -2440,60 +2440,18 @@
       return rows;
     }
 
-    function applyExternalItems(extItems) {
-      CATEGORIES = [...BASE_CATEGORIES];
-      const itemMap = new Map();
-      BASE_ITEMS.forEach((it) => itemMap.set(it.id, it));
+    function rebuildAllData() {
+      const adminJson = safeRead(STORAGE_KEYS.adminCache, null);
+      const sheetItems = safeRead(STORAGE_KEYS.sheetCache, []);
 
-      const extraGradients = [
-        'from-orange-500 to-rose-600',
-        'from-amber-600 to-orange-700',
-        'from-teal-600 to-cyan-700',
-        'from-indigo-600 to-purple-700'
-      ];
-
-      extItems.forEach((raw, idx) => {
-        if (!raw || !raw.title || !raw.content) return;
-        const catRaw = (raw.category || 'aarti').trim();
-        const catId = catRaw.toLowerCase().replace(/\s+/g, '-');
-        if (!CATEGORIES.some((c) => c.id === catId)) {
-          CATEGORIES.push({
-            id: catId,
-            title: catRaw,
-            en: catId,
-            subtitle: 'नया संकलित संग्रह',
-            emoji: '🕉️',
-            gradient: extraGradients[idx % extraGradients.length]
-          });
-        }
-        const id = (raw.id && raw.id.trim()) ? raw.id.trim() : ('sheet_' + idx + '_' + catId);
-        itemMap.set(id, {
-          id,
-          category: catId,
-          title: raw.title.trim(),
-          subtitle: (raw.subtitle || '').trim() || 'संकलित पाठ',
-          keywords: ((raw.keywords || '') + ' ' + raw.title + ' ' + catRaw).trim(),
-          content: raw.content.replace(/\\n/g, '\n').trim()
-        });
-      });
-
-      ITEMS = Array.from(itemMap.values());
-    }
-
-    function loadCachedSheetItems() {
-      const cached = safeRead(STORAGE_KEYS.sheetCache, []);
-      if (Array.isArray(cached) && cached.length > 0) {
-        applyExternalItems(cached);
+      // 1. Brand & Categories
+      if (adminJson && typeof adminJson === 'object') {
+        if (adminJson.appName) APP_BRAND.appName = adminJson.appName;
+        if (adminJson.appSubtitle) APP_BRAND.appSubtitle = adminJson.appSubtitle;
+        if (adminJson.heroImage) APP_BRAND.heroImage = adminJson.heroImage;
       }
-    }
 
-    function applyAdminData(adminJson) {
-      if (!adminJson || typeof adminJson !== 'object') return;
-      if (adminJson.appName) APP_BRAND.appName = adminJson.appName;
-      if (adminJson.appSubtitle) APP_BRAND.appSubtitle = adminJson.appSubtitle;
-      if (adminJson.heroImage) APP_BRAND.heroImage = adminJson.heroImage;
-
-      if (Array.isArray(adminJson.categories) && adminJson.categories.length > 0) {
+      if (adminJson && Array.isArray(adminJson.categories) && adminJson.categories.length > 0) {
         CATEGORIES = adminJson.categories.map((c) => ({
           id: c.id,
           title: c.title || c.id,
@@ -2503,14 +2461,26 @@
           gradient: c.gradient || 'from-orange-500 to-amber-600',
           image: c.image || ''
         }));
+      } else {
+        CATEGORIES = [...BASE_CATEGORIES];
       }
 
-      if (Array.isArray(adminJson.items) && adminJson.items.length > 0) {
-        const merged = [];
-        const seen = new Set();
-        adminJson.items.forEach((it) => {
+      const extraGradients = [
+        'from-orange-500 to-rose-600',
+        'from-amber-600 to-orange-700',
+        'from-teal-600 to-cyan-700',
+        'from-indigo-600 to-purple-700'
+      ];
+
+      // 2. Merge Items in priority: Admin Panel -> Google Sheet CSV -> Built-in BASE_ITEMS
+      const merged = [];
+      const seen = new Set();
+
+      if (adminJson && Array.isArray(adminJson.items)) {
+        adminJson.items.forEach((it, idx) => {
           if (!it || !it.title || !it.content) return;
-          const id = it.id || ('adm_' + merged.length);
+          const id = it.id || ('adm_' + idx);
+          if (seen.has(id)) return;
           seen.add(id);
           merged.push({
             id,
@@ -2522,17 +2492,47 @@
             content: it.content
           });
         });
-        // Keep any built-in items not yet overridden in admin
-        BASE_ITEMS.forEach((b) => {
-          if (!seen.has(b.id)) merged.push(b);
-        });
-        ITEMS = merged;
       }
-    }
 
-    function loadCachedAdminData() {
-      const cached = safeRead(STORAGE_KEYS.adminCache, null);
-      if (cached) applyAdminData(cached);
+      if (Array.isArray(sheetItems)) {
+        sheetItems.forEach((raw, idx) => {
+          if (!raw || !raw.title || !raw.content) return;
+          const catRaw = (raw.category || 'aarti').trim();
+          const catId = catRaw.toLowerCase().replace(/\s+/g, '-');
+          if (!CATEGORIES.some((c) => c.id === catId)) {
+            CATEGORIES.push({
+              id: catId,
+              title: catRaw,
+              en: catId,
+              subtitle: 'नया संकलित संग्रह',
+              emoji: '🕉️',
+              gradient: extraGradients[idx % extraGradients.length],
+              image: ''
+            });
+          }
+          const id = (raw.id && raw.id.trim()) ? raw.id.trim() : ('sheet_' + idx + '_' + catId);
+          if (seen.has(id)) return;
+          seen.add(id);
+          merged.push({
+            id,
+            category: catId,
+            title: raw.title.trim(),
+            subtitle: (raw.subtitle || '').trim() || 'संकलित पाठ',
+            keywords: ((raw.keywords || '') + ' ' + raw.title + ' ' + catRaw).trim(),
+            image: '',
+            content: raw.content.replace(/\\n/g, '\n').trim()
+          });
+        });
+      }
+
+      BASE_ITEMS.forEach((b) => {
+        if (!seen.has(b.id)) {
+          seen.add(b.id);
+          merged.push(b);
+        }
+      });
+
+      ITEMS = merged;
     }
 
     async function syncFromAdminPanel(showFeedback) {
@@ -2542,7 +2542,7 @@
         const json = await res.json();
         if (json && Array.isArray(json.categories) && Array.isArray(json.items)) {
           safeWrite(STORAGE_KEYS.adminCache, json);
-          applyAdminData(json);
+          rebuildAllData();
           render();
           if (showFeedback) showToast('✅ Admin Panel से ' + json.items.length + ' पाठ और फोटो अपडेट हो गए!');
           return true;
@@ -2595,9 +2595,9 @@
         if (parsed.length > 0) {
           safeWrite(STORAGE_KEYS.sheetCache, parsed);
           safeWrite(STORAGE_KEYS.sheetSyncTime, new Date().toLocaleString('hi-IN'));
-          applyExternalItems(parsed);
+          rebuildAllData();
           render();
-          if (showFeedback) showToast('✅ ' + parsed.length + ' लाइव पाठ अपडेट हो गए!');
+          if (showFeedback) showToast('✅ Google Sheet से ' + parsed.length + ' पाठ भी जुड़ गए!');
         } else if (showFeedback) {
           showToast('शीट खाली है या कॉलम नाम जांचें');
         }
@@ -2658,11 +2658,11 @@
     try {
       history.replaceState({ view: 'home', selectedCategoryId: null, selectedItemId: null, previousView: 'home' }, '');
     } catch (e) {}
-    loadCachedSheetItems();
-    loadCachedAdminData();
+    rebuildAllData();
     applyTheme();
     render();
-    syncFromAdminPanel(false).then((ok) => { if (!ok) syncFromGoogleSheet(false); });
+    syncFromAdminPanel(false);
+    syncFromGoogleSheet(false);
 
     async function checkForAppUpdate() {
       try {
