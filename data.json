@@ -114,6 +114,14 @@
       "emoji": "🎵",
       "gradient": "from-rose-500 to-pink-600",
       "image": ""
+    },
+    {
+      "id": "स्तुति-संग्रह",
+      "title": "स्तुति संग्रह",
+      "subtitle": "नया संग्रह",
+      "emoji": "🕉️",
+      "gradient": "from-orange-500 to-amber-600",
+      "image": ""
     }
   ],
   "items": [
@@ -591,8 +599,8 @@
       "title": "श्री गणेश संकटनाशन स्तोत्रम्",
       "subtitle": "प्रणम्य शिरसा देवं गौरीपुत्रं विनायकम्",
       "keywords": "ganesh sankatnashan stotra narad puran",
-      "content": "नारद उवाच।\nप्रणम्य शिरसा देवं गौरीपुत्रं विनायकम्।\nभक्तावासं स्मरेन्नित्यमायुःकामार्थसिद्धये॥ १ ॥\n\nप्रथमं वक्रतुण्डं च एकदन्तं द्वितीयकम्।\nतृतीयं कृष्णपिङ्गाक्षं गजवक्त्रं चतुर्थकम्॥ २ ॥\n\nलम्बोदरं पञ्चमं च षष्ठं विकटमेव च।\nसप्तमं विघ्नराजेन्द्रं धूम्रवर्णं तथाष्टमम्॥ ३ ॥\n\nनवमं भालचन्द्रं च दशमं तु विनायकम्।\nएकादशं गणपतिं द्वादशं तु गजाननम्॥ ४ ॥\n\nद्वादशैतानि नामानि त्रिसन्ध्यं यः पठेन्नरः।\nन च विघ्नभयं तस्य सर्वसिद्धिकरं प्रभो॥ ५ ॥\n\nविद्यार्थी लभते विद्यां धनार्थी लभते धनम्।\nपुत्रार्थी लभते पुत्रान्मोक्षार्थी लभते गतिम्॥ ६ ॥\n\nजपेद्गणपतिस्तोत्रं षड्भिर्मासैः फलं लभेत्।\nसंवत्सरेण सिद्धिं च लभते नात्र संशयः॥ ७ ॥\n\nअष्टभ्यो ब्राह्मणेभ्यश्च लिखित्वा यः समर्पयेत्।\nतस्य विद्या भवेत्सर्वा गणेशस्य प्रसादतः॥ ८ ॥\n\n॥ इति श्रीनारदपुराणे संकटनाशनं गणेशस्तोत्रं सम्पूर्णम् ॥",
-      "image": ""
+      "image": "data:image/jpeg;base64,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",
+      "content": "नारद उवाच।\nप्रणम्य शिरसा देवं गौरीपुत्रं विनायकम्।\nभक्तावासं स्मरेन्नित्यमायुःकामार्थसिद्धये॥ १ ॥\n\nप्रथमं वक्रतुण्डं च एकदन्तं द्वितीयकम्।\nतृतीयं कृष्णपिङ्गाक्षं गजवक्त्रं चतुर्थकम्॥ २ ॥\n\nलम्बोदरं पञ्चमं च षष्ठं विकटमेव च।\nसप्तमं विघ्नराजेन्द्रं धूम्रवर्णं तथाष्टमम्॥ ३ ॥\n\nनवमं भालचन्द्रं च दशमं तु विनायकम्।\nएकादशं गणपतिं द्वादशं तु गजाननम्॥ ४ ॥\n\nद्वादशैतानि नामानि त्रिसन्ध्यं यः पठेन्नरः।\nन च विघ्नभयं तस्य सर्वसिद्धिकरं प्रभो॥ ५ ॥\n\nविद्यार्थी लभते विद्यां धनार्थी लभते धनम्।\nपुत्रार्थी लभते पुत्रान्मोक्षार्थी लभते गतिम्॥ ६ ॥\n\nजपेद्गणपतिस्तोत्रं षड्भिर्मासैः फलं लभेत्।\nसंवत्सरेण सिद्धिं च लभते नात्र संशयः॥ ७ ॥\n\nअष्टभ्यो ब्राह्मणेभ्यश्च लिखित्वा यः समर्पयेत्।\nतस्य विद्या भवेत्सर्वा गणेशस्य प्रसादतः॥ ८ ॥\n\n॥ इति श्रीनारदपुराणे संकटनाशनं गणेशस्तोत्रं सम्पूर्णम् ॥"
     },
     {
       "id": "stotra-shiv-panchakshar",
@@ -880,6 +888,96 @@
       "subtitle": "श्रीमत्पयोनिधिनिकेतन चक्रपाणे",
       "keywords": "lakshmi narasimha karavalamba stotram",
       "content": "श्रीमत्पयोनिधिनिकेतन चक्रपाणे भोगीन्द्रभोगमणिराजित पुण्यमूर्ते।\nयोगीश शाश्वत शरण्य भवाब्धिपोत लक्ष्मीनृसिंह मम देहि करावलम्बम्॥ १ ॥\n\nब्रह्मेन्द्ररुद्रमरुदर्ककिरीटकोटि सङ्घट्टिताङ्घ्रिकमलामलकान्तिकान्त।\nलक्ष्मीलसत्कुचसरोरुहराजहंस लक्ष्मीनृसिंह मम देहि करावलम्बम्॥ २ ॥\n\nसंसारघोरगहने चरतो मुरारे मारोग्रभीकरमृगप्रवरार्दितस्य।\nआर्तस्य मत्सरनिदाघनिपीडितस्य लक्ष्मीनृसिंह मम देहि करावलम्बम्॥ ३ ॥\n\nसंसारकूपमतिघोरमगाधमूलं सम्प्राप्य दुःखशतसर्पसमाकुलस्य।\nदीनस्य देव कृपया पदमागतस्य लक्ष्मीनृसिंह मम देहि करावलम्बम्॥ ४ ॥\n\nसंसारसागरनिमज्जनमुह्यमानं दीनं विलोकय विभो करुणानिधे माम्।\nप्रह्लादखेदपरिहारपरावतार लक्ष्मीनृसिंह मम देहि करावलम्बम्॥ ५ ॥",
+      "image": ""
+    },
+    {
+      "id": "stuti-ganesh",
+      "category": "स्तुति-संग्रह",
+      "title": "गणेश स्तुति",
+      "subtitle": "गाइये गणपति जगवंदन — श्री गणेश वंदना",
+      "keywords": "ganesh stuti gajanana ganpati vandana",
+      "content": "गाइये गणपति जगवंदन।\nशंकर सुवन भवानी के नंदन॥\n\nसिद्धि सदन गजवदन विनायक।\nकृपा सिंधु सुंदर सब लायक॥\n\nमोदक प्रिय मुद मंगल दाता।\nविद्या वारिधि बुद्धि विधाता॥\n\nमाँगत तुलसीदास कर जोरे।\nबसहिं रामसिय मानस मोरे॥\n\nवक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥\n\n॥ इति श्री गणेश स्तुति सम्पूर्णम् ॥",
+      "image": ""
+    },
+    {
+      "id": "stuti-saraswati",
+      "category": "स्तुति-संग्रह",
+      "title": "सरस्वती स्तुति",
+      "subtitle": "या कुन्देन्दुतुषारहारधवला — माँ सरस्वती वंदना",
+      "keywords": "saraswati stuti vandana vidya devi",
+      "content": "या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता\nया वीणावरदण्डमण्डितकरा या श्वेतपद्मासना।\nया ब्रह्माच्युतशंकरप्रभृतिभिर्देवैः सदा वन्दिता\nसा मां पातु सरस्वती भगवती निःशेषजाड्यापहा॥\n\nशुक्लां ब्रह्मविचारसारपरमामाद्यां जगद्व्यापिनीं\nवीणापुस्तकधारिणीमभयदां जाड्यान्धकारापहाम्।\nहस्ते स्फाटिकमालिकां विदधतीं पद्मासने संस्थितां\nवन्दे तां परमेश्वरीं भगवतीं बुद्धिप्रदां शारदाम्॥\n\nहे हंसवाहिनी ज्ञानदायिनी अम्ब विमल मति दे।\nजग सिरमौर बनायें भारत वह बल विक्रम दे॥\n\n॥ इति श्री सरस्वती स्तुति सम्पूर्णम् ॥",
+      "image": ""
+    },
+    {
+      "id": "stuti-vishnu",
+      "category": "स्तुति-संग्रह",
+      "title": "विष्णु स्तुति",
+      "subtitle": "शान्ताकारं भुजगशयनं — श्री विष्णु ध्यान स्तुति",
+      "keywords": "vishnu stuti shantakaram narayan hari",
+      "content": "शान्ताकारं भुजगशयनं पद्मनाभं सुरेशं\nविश्वाधारं गगनसदृशं मेघवर्णं शुभाङ्गम्।\nलक्ष्मीकान्तं कमलनयनं योगिभिर्ध्यानगम्यं\nवन्दे विष्णुं भवभयहरं सर्वलोकैकनाथम्॥\n\nमङ्गलम् भगवान् विष्णुः मङ्गलम् गरुडध्वजः।\nमङ्गलम् पुण्डरीकाक्षः मङ्गलायतनो हरिः॥\n\nसशङ्खचक्रं सकिरीटकुण्डलं\nसपीतवस्त्रं सरसीरुहेक्षणम्।\nसहारवक्षःस्थलशोभिकौस्तुभं\nनमामि विष्णुं शिरसा चतुर्भुजम्॥\n\n॥ इति श्री विष्णु स्तुति सम्पूर्णम् ॥",
+      "image": ""
+    },
+    {
+      "id": "stuti-lakshmi",
+      "category": "स्तुति-संग्रह",
+      "title": "लक्ष्मी स्तुति",
+      "subtitle": "नमस्तेऽस्तु महामाये — माँ महालक्ष्मी स्तुति",
+      "keywords": "lakshmi stuti mahalakshmi dhan devi",
+      "content": "नमस्तेऽस्तु महामाये श्रीपीठे सुरपूजिते।\nशङ्खचक्रगदाहस्ते महालक्ष्मि नमोऽस्तु ते॥\n\nनमस्ते गरुडारूढे कोलासुरभयङ्करि।\nसर्वपापहरे देवि महालक्ष्मि नमोऽस्तु ते॥\n\nसर्वज्ञे सर्ववरदे सर्वदुष्टभयङ्करि।\nसर्वदुःखहरे देवि महालक्ष्मि नमोऽस्तु ते॥\n\nसिद्धिबुद्धिप्रदे देवि भुक्तिमुक्तिप्रदायिनि।\nमन्त्रमूर्ते सदा देवि महालक्ष्मि नमोऽस्तु ते॥\n\nया सा पद्मासनस्था विपुलकटितटी पद्मपत्रायताक्षी\nगम्भीरावर्तनाभिः स्तनभरनमिता शुभ्रवस्त्रोत्तरीया।\nलक्ष्मीर्दिव्यैर्गजेन्द्रैर्मणिगणखचितैः स्नापिता हेमकुम्भैः\nनित्यं सा पद्महस्ता मम वसतु गृहे सर्वमाङ्गल्ययुक्ता॥\n\n॥ इति श्री लक्ष्मी स्तुति सम्पूर्णम् ॥",
+      "image": ""
+    },
+    {
+      "id": "stuti-shiv",
+      "category": "स्तुति-संग्रह",
+      "title": "शिव स्तुति",
+      "subtitle": "आशुतोष शशांक शेखर — श्री शिव स्तुति",
+      "keywords": "shiv stuti mahadev bholenath ashutosh shankar",
+      "content": "कर्पूरगौरं करुणावतारं संसारसारं भुजगेन्द्रहारम्।\nसदा वसन्तं हृदयारविन्दे भवं भवानीसहितं नमामि॥\n\nआशुतोष शशांक शेखर चन्द्रमौली चिदम्बरा।\nकोटि कोटि प्रणाम शम्भु कोटि नमन दिगम्बरा॥\n\nनिर्विकार ओमकार अविनाशी तुम्ही देवाधि देव।\nजगत सर्जक प्रलय करता शिवम सत्यम सुंदरा॥\n\nनिरंकार स्वरूप कालेश्वर महायोगीश्वरा।\nदयानिधि दानिश्वर जय जटाधर अभयंकरा॥\n\nशूलपानी त्रिशूलधारी औगड़ी बाघम्बरा।\nजय महेश त्रिलोचनाय विश्वनाथ विशम्भरा॥\n\nनाथ नागेश्वर हरो हर पाप साप अभिशाप तम।\nमहादेव महान भोले सदा शिव शिव शंकरा॥\n\n॥ इति श्री शिव स्तुति सम्पूर्णम् ॥",
+      "image": ""
+    },
+    {
+      "id": "stuti-krishna",
+      "category": "स्तुति-संग्रह",
+      "title": "कृष्ण स्तुति",
+      "subtitle": "कस्तूरी तिलकं ललाटपटले — श्री कृष्ण स्तुति",
+      "keywords": "krishna stuti kanha govind vasudev",
+      "content": "कस्तूरी तिलकं ललाटपटले वक्षःस्थले कौस्तुभं\nनासाग्रे वरमौक्तिकं करतले वेणुः करे कङ्कणम्।\nसर्वाङ्गे हरिचन्दनं सुललितं कण्ठे च मुक्तावली\nगोपस्त्रीपरिवेष्टितो विजयते गोपालचूडामणिः॥\n\nवसुदेवसुतं देवं कंसचाणूरमर्दनम्।\nदेवकीपरमानन्दं कृष्णं वन्दे जगद्गुरुम्॥\n\nमूकं करोति वाचालं पङ्गुं लङ्घयते गिरिम्।\nयत्कृपा तमहं वन्दे परमानन्दमाधवम्॥\n\nकृष्णाय वासुदेवाय हरये परमात्मने।\nप्रणतः क्लेशनाशाय गोविन्दाय नमो नमः॥\n\n॥ इति श्री कृष्ण स्तुति सम्पूर्णम् ॥",
+      "image": ""
+    },
+    {
+      "id": "stuti-ram",
+      "category": "स्तुति-संग्रह",
+      "title": "श्री राम स्तुति",
+      "subtitle": "श्री रामचन्द्र कृपालु भजु मन — गोस्वामी तुलसीदास कृत",
+      "keywords": "ram stuti ramchandra kripalu tulsidas",
+      "content": "श्री रामचन्द्र कृपालु भजु मन हरण भवभय दारुणम्।\nनवकंज लोचन कंज मुख कर कंज पद कंजारुणम्॥\n\nकन्दर्प अगणित अमित छवि नव नील नीरद सुन्दरम्।\nपट पीत मानहु तड़ित रुचि शुचि नौमि जनक सुतावरम्॥\n\nभजु दीनबन्धु दिनेश दानव दैत्य वंश निकन्दनम्।\nरघुनन्द आनन्दकन्द कोसलचन्द दशरथ नन्दनम्॥\n\nसिर मुकुट कुण्डल तिलक चारु उदारु अङ्ग विभूषणम्।\nआजानुभुज शर चाप धर संग्राम जित खर दूषणम्॥\n\nइति वदति तुलसीदास शंकर शेष मुनि मन रंजनम्।\nमम हृदय कंज निवास कुरु कामादि खल दल गंजनम्॥\n\nमनु जाहिं राचेउ मिलिहि सो बरु सहज सुन्दर साँवरो।\nकरुना निधान सुजान सीलु सनेहु जानत रावरो॥\n\nएहि भाँति गौरि असीस सुनि सिय सहित हियँ हरषीं अली।\nतुलसी भवानिहि पूजि पुनि पुनि मुदित मन मन्दिर चली॥\n\n॥ इति श्री राम स्तुति सम्पूर्णम् ॥",
+      "image": ""
+    },
+    {
+      "id": "stuti-durga",
+      "category": "स्तुति-संग्रह",
+      "title": "दुर्गा स्तुति",
+      "subtitle": "या देवी सर्वभूतेषु — माँ दुर्गा पावन स्तुति",
+      "keywords": "durga stuti devi mata bhavani navratri",
+      "content": "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके।\nशरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते॥\n\nया देवी सर्वभूतेषु शक्तिरूपेण संस्थिता।\nनमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥\n\nया देवी सर्वभूतेषु मातृरूपेण संस्थिता।\nनमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥\n\nया देवी सर्वभूतेषु बुद्धिरूपेण संस्थिता।\nनमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥\n\nया देवी सर्वभूतेषु लक्ष्मीरूपेण संस्थिता।\nनमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥\n\nशरणागतदीनार्तपरित्राणपरायणे।\nसर्वस्यार्तिहरे देवि नारायणि नमोऽस्तु ते॥\n\nजयन्ती मङ्गला काली भद्रकाली कपालिनी।\nदुर्गा क्षमा शिवा धात्री स्वाहा स्वधा नमोऽस्तु ते॥\n\n॥ इति श्री दुर्गा स्तुति सम्पूर्णम् ॥",
+      "image": ""
+    },
+    {
+      "id": "stuti-hanuman",
+      "category": "स्तुति-संग्रह",
+      "title": "हनुमान स्तुति",
+      "subtitle": "अतुलितबलधामं एवं मनोजवं — श्री हनुमान स्तुति",
+      "keywords": "hanuman stuti bajrangbali maruti pawanputra",
+      "content": "अतुलितबलधामं हेमशैलाभदेहं\nदनुजवनकृशानुं ज्ञानिनामग्रगण्यम्।\nसकलगुणनिधानं वानराणामधीशं\nरघुपतिप्रियभक्तं वातजातं नमामि॥\n\nमनोजवं मारुततुल्यवेगं जितेन्द्रियं बुद्धिमतां वरिष्ठम्।\nवातात्मजं वानरयूथमुख्यं श्रीरामदूतं शरणं प्रपद्ये॥\n\nबुद्धिर्बलं यशो धैर्यं निर्भयत्वमरोगता।\nअजाड्यं वाक्पटुत्वं च हनुमत्स्मरणाद्भवेत्॥\n\nअञ्जनीगर्भसम्भूत कपीन्द्रसचिवोत्तम।\nरामप्रिय नमस्तुभ्यं हनुमन् रक्ष सर्वदा॥\n\n॥ इति श्री हनुमान स्तुति सम्पूर्णम् ॥",
+      "image": ""
+    },
+    {
+      "id": "stuti-khatushyam",
+      "category": "स्तुति-संग्रह",
+      "title": "श्री खाटू श्याम स्तुति",
+      "subtitle": "हाथ जोड़ विनती करूँ — बाबा खाटू श्याम स्तुति",
+      "keywords": "khatu shyam stuti baba shyam barbarik",
+      "content": "हाथ जोड़ विनती करूँ, सुनियो चित्त लगाय।\nदास आ गयो शरण में, राखियो इसकी लाज॥\n\nधन्य ढूँढारो देश है, खाटू नगर सुजान।\nअनुपम छवि श्री श्याम की, दर्शन से कल्याण॥\n\nश्याम श्याम तो मैं रटूँ, श्याम है जीवन प्राण।\nश्याम भक्त जग में बड़े, उनको करूँ प्रणाम॥\n\nखाटू नगर के बीच में, बन्यो आपको धाम।\nफाल्गुन शुक्ला द्वादशी, उत्सव भारी नाम॥\n\nबाबा के दरबार में, मिलता सच्चा न्याय।\nहारे का है सहारा, जो शरण में आय॥\n\nमोरछड़ी लहराइये, संकट सब हर लेय।\nभक्तों की झोली सदा, खुशियों से भर देय॥\n\nशीश के दानी श्याम प्रभु, कलयुग के अवतार।\nकरुणा दृष्टि राखियो, बेड़ा करियो पार॥\n\n॥ बोलो हारे के सहारे श्री खाटू श्याम बाबा की जय ॥",
       "image": ""
     }
   ]
