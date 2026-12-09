@@ -55,7 +55,7 @@ jobs:
       - name: Install Capacitor & Add Android Platform
         run: |
           npm install
-          npm install @capacitor/local-notifications@6.0.0
+          npm install @capacitor/local-notifications@6.0.0 @capacitor/share@6.0.0
           npx cap add android
           npx cap sync android
 
