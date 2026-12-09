@@ -178,6 +178,19 @@
     <!-- Toast Notification -->
     <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#2b1810] text-white text-xs font-medium shadow-lg max-w-[90%] text-center whitespace-nowrap"></div>
 
+    <!-- In-App Update Modal -->
+    <div id="update-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="surface-card w-full max-w-[380px] rounded-2xl p-5 shadow-2xl text-center space-y-3">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#d9531e] to-[#f39c12] text-white text-2xl mx-auto flex items-center justify-center shadow">✨</div>
+        <h3 class="text-base font-bold">नया ऐप अपडेट उपलब्ध है!</h3>
+        <p id="update-modal-desc" class="text-xs text-muted">सनातन पूजा संग्रह का नया वर्ज़न आ गया है। बिना अनइंस्टॉल किए सीधे अपडेट करें।</p>
+        <div class="flex items-center justify-center gap-2 pt-1">
+          <button id="btn-update-later" type="button" class="px-4 py-2 rounded-xl surface-subtle text-xs font-semibold">बाद में</button>
+          <a id="btn-update-download" href="#" target="_blank" rel="noopener" class="px-5 py-2 rounded-xl bg-[#d9531e] text-white text-xs font-bold shadow">अभी अपडेट करें</a>
+        </div>
+      </div>
+    </div>
+
     <!-- Note Modal -->
     <div id="note-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
       <div class="surface-card w-full max-w-[460px] rounded-2xl p-5 shadow-2xl">
@@ -212,6 +225,8 @@
     // Apni Google Sheet ko "File -> Share -> Publish to web -> CSV" karke
     // jo link mile, use neeche quotes ke andar paste kar dein:
     const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTOYkFuUtdsjo3YaSpTdAoX-M8shZNPdAxeiDpg1LGXz4j_gk31XnBJRcOzlNXeqPkUGJq1Q0KzK0ID/pub?output=csv';
+    const APP_BUILD_NUMBER = __APP_BUILD_NUMBER__;
+    const GITHUB_RELEASES_API = 'https://api.github.com/repos/sanatan-pooja/sanatan-pooja/releases/latest';
 
     // =========================================================
     // 1. AUTHENTIC DEVOTIONAL CONTENT DATABASE (BUILT-IN + LIVE)
@@ -2517,6 +2532,35 @@
       }
     }
 
+    // Native Android Back Button Hook (called by MainActivity.java)
+    window.handleAndroidBack = function () {
+      const modal = document.getElementById('note-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        closeNoteModal();
+        return true;
+      }
+      if (state.view === 'reader') {
+        state.view = (state.previousView === 'favourites' || state.previousView === 'home')
+          ? state.previousView
+          : 'category';
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        render();
+        return true;
+      }
+      if (state.view === 'category' || state.view === 'mala' || state.view === 'favourites' || state.view === 'notebook' || state.view === 'about') {
+        state.view = 'home';
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        render();
+        return true;
+      }
+      if (state.view === 'home' && state.searchQuery && state.searchQuery.trim().length > 0) {
+        state.searchQuery = '';
+        render();
+        return true;
+      }
+      return false;
+    };
+
     // Android Hardware / Gesture Back Button Handler
     window.addEventListener('popstate', (event) => {
       const modal = document.getElementById('note-modal');
@@ -2544,6 +2588,39 @@
     applyTheme();
     render();
     syncFromGoogleSheet(false);
+
+    async function checkForAppUpdate() {
+      try {
+        const currentBuild = Number(APP_BUILD_NUMBER);
+        if (!currentBuild || Number.isNaN(currentBuild)) return;
+        const res = await fetch(GITHUB_RELEASES_API, { cache: 'no-store' });
+        if (!res.ok) return;
+        const rel = await res.json();
+        const tag = String(rel.tag_name || '');
+        const match = tag.match(/(\d+)/);
+        const latestBuild = match ? Number(match[1]) : 0;
+        const apkAsset = Array.isArray(rel.assets)
+          ? rel.assets.find((a) => a.name && a.name.endsWith('.apk'))
+          : null;
+        if (latestBuild > currentBuild && apkAsset && apkAsset.browser_download_url) {
+          const modal = document.getElementById('update-modal');
+          const desc = document.getElementById('update-modal-desc');
+          const dl = document.getElementById('btn-update-download');
+          if (desc) desc.textContent = 'नया वर्ज़न (v1.0.' + latestBuild + ') तैयार है। सीधे डाउनलोड करके अपडेट करें।';
+          if (dl) dl.href = apkAsset.browser_download_url;
+          if (modal) modal.classList.remove('hidden');
+        }
+      } catch (e) {}
+    }
+
+    const laterBtn = document.getElementById('btn-update-later');
+    if (laterBtn) {
+      laterBtn.addEventListener('click', () => {
+        const m = document.getElementById('update-modal');
+        if (m) m.classList.add('hidden');
+      });
+    }
+    checkForAppUpdate();
   </script>
 </body>
 </html>
