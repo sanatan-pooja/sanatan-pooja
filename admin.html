@@ -425,36 +425,58 @@
       render();
       try {
         const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
-        let sha = null;
-        const getRes = await fetch(apiUrl + `?ref=${encodeURIComponent(branch)}`, {
-          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
-        });
-        if (getRes.ok) {
-          const existing = await getRes.json();
-          sha = existing.sha;
-        }
+        const fetchLatestSha = async () => {
+          const getRes = await fetch(
+            `${apiUrl}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`,
+            {
+              cache: 'no-store',
+              headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/vnd.github+json'
+              }
+            }
+          );
+          if (getRes.ok) {
+            const existing = await getRes.json();
+            return existing.sha || null;
+          }
+          return null;
+        };
+
         const jsonStr = JSON.stringify(state.data, null, 2);
         const bytes = new TextEncoder().encode(jsonStr);
         let binary = '';
         bytes.forEach((b) => { binary += String.fromCharCode(b); });
         const contentB64 = btoa(binary);
 
-        const body = {
-          message: `Admin Panel Update (${state.data.items.length} items)`,
-          content: contentB64,
-          branch
+        const tryPut = async (sha) => {
+          const body = {
+            message: `Admin Panel Update (${state.data.items.length} items)`,
+            content: contentB64,
+            branch
+          };
+          if (sha) body.sha = sha;
+          return fetch(apiUrl, {
+            method: 'PUT',
+            cache: 'no-store',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
         };
-        if (sha) body.sha = sha;
 
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(body)
-        });
+        let sha = await fetchLatestSha();
+        let putRes = await tryPut(sha);
+
+        // If GitHub returns 409 SHA conflict, fetch fresh SHA once and retry automatically
+        if (putRes.status === 409 || putRes.status === 422) {
+          sha = await fetchLatestSha();
+          putRes = await tryPut(sha);
+        }
+
         if (!putRes.ok) {
           const err = await putRes.json().catch(() => ({}));
           throw new Error(err.message || 'Publish फेल हुआ — Token permission जांचें');
