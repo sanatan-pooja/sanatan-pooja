@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build-release:
     runs-on: ubuntu-latest
@@ -35,9 +38,12 @@ jobs:
           java-version: '17'
 
       - name: Prepare Offline Web Assets (www)
+        env:
+          BUILD_NUM: ${{ github.run_number }}
         run: |
           mkdir -p www/vendor
-          cp index.html www/index.html
+          NEXT_VER=$((BUILD_NUM + 1))
+          sed "s/__APP_BUILD_NUMBER__/${NEXT_VER}/g" index.html > www/index.html
           cp hero.jpg www/hero.jpg
           cp icon-512.png www/icon-512.png
           curl -fsSL https://cdn.tailwindcss.com/3.4.17 -o www/vendor/tailwind.js
@@ -49,11 +55,15 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Decode Release Keystore
+      - name: Decode & Verify Release Keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           echo "$KEYSTORE_BASE64" | tr -d '\n\r ' | base64 --decode > android/app/release.jks
+          CLEAN_PASS=$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d '\n\r ')
+          keytool -list -keystore android/app/release.jks -alias sanatanpooja -storepass "$CLEAN_PASS" > /dev/null
+          echo "Keystore verified successfully!"
 
       - name: Configure Icons, Theme, Back Handler & Release Signing
         env:
@@ -147,9 +157,9 @@ jobs:
           signing_block = """    signingConfigs {
                   release {
                       storeFile file("release.jks")
-                      storePassword System.getenv("KEYSTORE_PASSWORD")
+                      storePassword System.getenv("KEYSTORE_PASSWORD")?.trim()
                       keyAlias "sanatanpooja"
-                      keyPassword System.getenv("KEYSTORE_PASSWORD")
+                      keyPassword System.getenv("KEYSTORE_PASSWORD")?.trim()
                   }
               }
               buildTypes {"""
@@ -161,6 +171,7 @@ jobs:
           g = g.replace(rel_anchor, 'signingConfig signingConfigs.release\n            minifyEnabled false', 1)
           open(gradle_path, 'w', encoding='utf-8').write(g)
           PYEOF
+
       - name: Build Signed Release APK & Play Store AAB
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -176,3 +187,14 @@ jobs:
           path: |
             android/app/build/outputs/apk/release/app-release.apk
             android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Publish APK to GitHub Releases (For In-App Auto Update)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUILD_NUM: ${{ github.run_number }}
+        run: |
+          NEXT_VER=$((BUILD_NUM + 1))
+          TAG="v${NEXT_VER}"
+          gh release create "$TAG" android/app/build/outputs/apk/release/app-release.apk \
+            --title "Sanatan Pooja Sangrah v1.0.${NEXT_VER}" \
+            --notes "Latest signed Android APK update." || true
