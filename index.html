@@ -1768,6 +1768,45 @@
       }, 2400);
     }
 
+
+    const DEFAULT_APP_SHARE_URL = 'https://github.com/sanatan-pooja/sanatan-pooja/releases/latest';
+
+    function getAppShareUrl() {
+      return (APP_BRAND && APP_BRAND.shareUrl) ? APP_BRAND.shareUrl : DEFAULT_APP_SHARE_URL;
+    }
+
+    async function shareText(title, text, url) {
+      const shareUrl = url || '';
+      const fullText = shareUrl ? (text + '\n\n📲 ऐप डाउनलोड करें:\n' + shareUrl) : text;
+      try {
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share) {
+          await window.Capacitor.Plugins.Share.share({
+            title: title || 'सनातन पूजा संग्रह',
+            text: fullText,
+            dialogTitle: 'दोस्तों के साथ शेयर करें'
+          });
+          return;
+        }
+      } catch (e) {
+        // User cancelled share sheet or plugin unavailable
+        if (e && String(e.message || '').toLowerCase().includes('cancel')) return;
+      }
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: title || 'सनातन पूजा संग्रह', text: fullText });
+          return;
+        }
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+      // Fallback: Open WhatsApp directly
+      try {
+        window.open('https://wa.me/?text=' + encodeURIComponent(fullText), '_blank');
+      } catch (e) {
+        copyTextToClipboard(fullText, 'संदेश कॉपी हो गया — WhatsApp पर पेस्ट करें!');
+      }
+    }
+
     function copyTextToClipboard(text, successMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
@@ -2382,10 +2421,7 @@
                     </button>
                   `).join('')}
                 </div>
-                <button id="btn-test-suvichar" type="button" class="w-full py-2.5 rounded-xl bg-orange-500/15 border border-orange-300/60 text-[#d9531e] text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
-                  <span>🔔</span>
-                  <span>अभी टेस्ट नोटिफिकेशन भेजें (3 सेकंड में)</span>
-                </button>
+
               </div>
             `;
           })()}
@@ -2613,8 +2649,8 @@
         copyItemBtn.addEventListener('click', () => {
           const item = ITEMS.find((i) => i.id === state.selectedItemId);
           if (!item) return;
-          const shareText = `🙏 ${item.title}\n\n${item.content}\n\n— सनातन पूजा संग्रह ऐप`;
-          copyTextToClipboard(shareText, 'पाठ कॉपी हो गया — अब WhatsApp पर शेयर करें!');
+          const msg = `🙏 ${item.title}\n\n${item.content}\n\n— सनातन पूजा संग्रह ऐप`;
+          shareText(item.title, msg, getAppShareUrl());
         });
       }
 
@@ -2679,9 +2715,10 @@
       const shareAppBtn = document.getElementById('btn-share-app');
       if (shareAppBtn) {
         shareAppBtn.addEventListener('click', () => {
-          copyTextToClipboard(
-            '🙏 सनातन पूजा संग्रह — आरती, चालीसा, गीता, रामायण और दैनिक पूजा विधि का संपूर्ण संग्रह!',
-            'ऐप संदेश कॉपी हो गया!'
+          shareText(
+            'सनातन पूजा संग्रह ऐप',
+            '🙏 सनातन पूजा संग्रह — सभी आरती, चालीसा, स्तोत्र, स्तुति, मन्त्र, 108 जप माला और दैनिक सुबह सुविचार एक ही ऐप में!',
+            getAppShareUrl()
           );
         });
       }
@@ -2869,6 +2906,7 @@
         if (adminJson.appName) APP_BRAND.appName = adminJson.appName;
         if (adminJson.appSubtitle) APP_BRAND.appSubtitle = adminJson.appSubtitle;
         if (adminJson.heroImage) APP_BRAND.heroImage = adminJson.heroImage;
+        if (adminJson.shareUrl) APP_BRAND.shareUrl = adminJson.shareUrl;
       }
 
       if (adminJson && Array.isArray(adminJson.categories) && adminJson.categories.length > 0) {
@@ -3082,10 +3120,7 @@
           `).join('')}
         </div>
 
-        <button id="modal-test-suvichar" type="button" class="w-full py-2.5 rounded-xl bg-[#d9531e] text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
-          <span>🔔</span>
-          <span>अभी टेस्ट नोटिफिकेशन भेजें (3 सेकंड में)</span>
-        </button>
+
       `;
 
       const tgl = document.getElementById('modal-toggle-suvichar');
@@ -3159,7 +3194,7 @@
     if (infoPageBtn) {
       infoPageBtn.addEventListener('click', () => {
         state.view = 'about';
-        pushHistory();
+        pushNavState();
         window.scrollTo({ top: 0, behavior: 'instant' });
         render();
       });
@@ -3170,7 +3205,7 @@
         const target = btn.getAttribute('data-drawer-nav');
         closeSideDrawer();
         state.view = target;
-        pushHistory();
+        pushNavState();
         window.scrollTo({ top: 0, behavior: 'instant' });
         render();
       });
@@ -3217,7 +3252,7 @@
     if (drawerShareBtn) {
       drawerShareBtn.addEventListener('click', () => {
         closeSideDrawer();
-        shareText('सनातन पूजा संग्रह', '🙏 सनातन पूजा संग्रह ऐप — सभी आरती, चालीसा, स्तोत्र, स्तुति, मन्त्र और दैनिक सुविचार एक ही जगह!');
+        shareText('सनातन पूजा संग्रह ऐप', '🙏 सनातन पूजा संग्रह — सभी आरती, चालीसा, स्तोत्र, स्तुति, मन्त्र, 108 जप माला और दैनिक सुबह सुविचार एक ही ऐप में!', getAppShareUrl());
       });
     }
 
