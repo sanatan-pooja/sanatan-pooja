@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'data.json'
+      - 'admin.html'
 
 permissions:
   contents: write
