@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>सनातन पूजा संग्रह — Admin Control Panel</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: "Noto Sans Devanagari", "Inter", system-ui, -apple-system, sans-serif;
+      background-color: #f8f4ef;
+      color: #241610;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .panel-shell {
+      max-width: 680px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #fdfaf6;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 36px rgba(36, 22, 16, 0.08);
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #eeddcc;
+      border-radius: 16px;
+    }
+    .toast-anim {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="panel-shell">
+    <!-- Sticky Admin Header -->
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-[#9a2e08] via-[#d9531e] to-[#e67e22] text-white shadow-md">
+      <div class="px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg font-bold shrink-0">⚙️</div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold leading-tight truncate">Admin Control Panel</h1>
+            <p id="sync-status-label" class="text-[11px] text-orange-100 truncate">सनातन पूजा संग्रह • लाइव मैनेजर</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-top-publish" type="button" class="px-3 py-1.5 rounded-xl bg-white text-[#b9380b] text-xs font-extrabold shadow active:scale-95 transition flex items-center gap-1">
+            <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+            <span>Live Publish</span>
+          </button>
+        </div>
+      </div>
+      <!-- Tabs -->
+      <div class="grid grid-cols-4 bg-black/15 text-xs font-semibold">
+        <button data-tab="items" type="button" class="tab-btn py-2.5 text-center border-b-2 transition">📖 पाठ (Items)</button>
+        <button data-tab="categories" type="button" class="tab-btn py-2.5 text-center border-b-2 transition">📂 श्रेणियाँ</button>
+        <button data-tab="branding" type="button" class="tab-btn py-2.5 text-center border-b-2 transition">🎨 ऐप सेटिंग</button>
+        <button data-tab="publish" type="button" class="tab-btn py-2.5 text-center border-b-2 transition">🚀 GitHub</button>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <main id="admin-main" class="flex-1 p-4 pb-20 space-y-4">
+      <!-- Dynamic Content -->
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#241610] text-white text-xs font-semibold shadow-xl max-w-[92%] text-center"></div>
+
+    <!-- Item Add/Edit Modal -->
+    <div id="item-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-2 sm:p-4">
+      <div class="card w-full max-w-[540px] max-h-[92vh] overflow-y-auto p-4 sm:p-5 shadow-2xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 id="item-modal-heading" class="text-base font-bold text-[#b9380b]">नया पाठ जोड़ें</h2>
+          <button id="btn-close-item-modal" type="button" class="p-1.5 rounded-full bg-orange-50 text-[#b9380b]">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <form id="item-form" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="f-item-cat" class="block text-xs font-bold text-stone-600 mb-1">श्रेणी (Category) चुनें</label>
+              <select id="f-item-cat" required class="w-full px-3 py-2.5 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
+            </div>
+            <div>
+              <label for="f-item-title" class="block text-xs font-bold text-stone-600 mb-1">नाम / शीर्षक (Title)</label>
+              <input id="f-item-title" type="text" required placeholder="जैसे: श्री गणेश जी की आरती" class="w-full px-3 py-2.5 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="f-item-sub" class="block text-xs font-bold text-stone-600 mb-1">उप-शीर्षक (Subtitle)</label>
+              <input id="f-item-sub" type="text" placeholder="जैसे: जय गणेश जय गणेश देवा" class="w-full px-3 py-2.5 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+            <div>
+              <label for="f-item-keys" class="block text-xs font-bold text-stone-600 mb-1">सर्च कीवर्ड (English/Hindi)</label>
+              <input id="f-item-keys" type="text" placeholder="जैसे: ganesh aarti ganpati" class="w-full px-3 py-2.5 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+          </div>
+
+          <!-- Photo Uploader -->
+          <div class="p-3 rounded-xl bg-orange-50/70 border border-[#eeddcc] space-y-2">
+            <label class="block text-xs font-bold text-stone-700">📸 भगवान / पाठ की फोटो लगाएं (Optional)</label>
+            <div class="flex items-center gap-3">
+              <div id="item-img-preview" class="w-16 h-16 rounded-xl bg-white border border-[#eeddcc] flex items-center justify-center overflow-hidden shrink-0 text-2xl">
+                🪔
+              </div>
+              <div class="flex-1 space-y-1.5 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <label for="f-item-file" class="cursor-pointer px-3 py-1.5 rounded-lg bg-[#d9531e] text-white text-xs font-bold inline-flex items-center gap-1">
+                    <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                    <span>गैलरी से फोटो चुनें</span>
+                  </label>
+                  <input id="f-item-file" type="file" accept="image/*" class="hidden" />
+                  <button id="btn-clear-item-img" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#eeddcc] text-xs font-semibold text-stone-600">हटाएं</button>
+                </div>
+                <input id="f-item-img-url" type="text" placeholder="या सीधे Image URL (https://...) पेस्ट करें" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#eeddcc] text-xs focus:outline-none focus:ring-1 focus:ring-orange-500" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="f-item-content" class="block text-xs font-bold text-stone-600 mb-1">पूरा पाठ / आरती / चालीसा (Content)</label>
+            <textarea id="f-item-content" rows="7" required placeholder="यहाँ पूरी आरती, चालीसा, मंत्र या कथा लिखें या पेस्ट करें..." class="w-full px-3 py-2.5 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button id="btn-cancel-item" type="button" class="px-4 py-2 rounded-xl bg-stone-100 text-xs font-bold text-stone-700">रद्द करें</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#d9531e] text-white text-xs font-bold shadow active:scale-95 transition">सेव करें ✅</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Category Add/Edit Modal -->
+    <div id="cat-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-2 sm:p-4">
+      <div class="card w-full max-w-[480px] max-h-[90vh] overflow-y-auto p-4 sm:p-5 shadow-2xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 id="cat-modal-heading" class="text-base font-bold text-[#b9380b]">नई श्रेणी (Category) जोड़ें</h2>
+          <button id="btn-close-cat-modal" type="button" class="p-1.5 rounded-full bg-orange-50 text-[#b9380b]">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <form id="cat-form" class="space-y-3">
+          <div>
+            <label for="f-cat-title" class="block text-xs font-bold text-stone-600 mb-1">श्रेणी का नाम (Hindi Title)</label>
+            <input id="f-cat-title" type="text" required placeholder="जैसे: आरती संग्रह या नवरात्रि पूजा" class="w-full px-3 py-2.5 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="f-cat-id" class="block text-xs font-bold text-stone-600 mb-1">Category ID (English)</label>
+              <input id="f-cat-id" type="text" required placeholder="जैसे: aarti, navratri" class="w-full px-3 py-2.5 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+            <div>
+              <label for="f-cat-emoji" class="block text-xs font-bold text-stone-600 mb-1">Emoji आइकन</label>
+              <input id="f-cat-emoji" type="text" value="🕉️" class="w-full px-3 py-2.5 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-sm text-center focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+          </div>
+          <div>
+            <label for="f-cat-sub" class="block text-xs font-bold text-stone-600 mb-1">छोटा विवरण (Subtitle)</label>
+            <input id="f-cat-sub" type="text" placeholder="जैसे: प्रमुख देवी-देवताओं की आरती" class="w-full px-3 py-2.5 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+
+          <!-- Category Photo -->
+          <div class="p-3 rounded-xl bg-orange-50/70 border border-[#eeddcc] space-y-2">
+            <label class="block text-xs font-bold text-stone-700">📸 श्रेणी का फोटो (Optional — Emoji की जगह दिखेगा)</label>
+            <div class="flex items-center gap-3">
+              <div id="cat-img-preview" class="w-14 h-14 rounded-xl bg-white border border-[#eeddcc] flex items-center justify-center overflow-hidden shrink-0 text-2xl">
+                🕉️
+              </div>
+              <div class="flex-1 space-y-1.5 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <label for="f-cat-file" class="cursor-pointer px-3 py-1.5 rounded-lg bg-[#d9531e] text-white text-xs font-bold inline-flex items-center gap-1">
+                    <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                    <span>फोटो चुनें</span>
+                  </label>
+                  <input id="f-cat-file" type="file" accept="image/*" class="hidden" />
+                  <button id="btn-clear-cat-img" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#eeddcc] text-xs font-semibold text-stone-600">हटाएं</button>
+                </div>
+                <input id="f-cat-img-url" type="text" placeholder="या Image URL पेस्ट करें" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#eeddcc] text-xs focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button id="btn-cancel-cat" type="button" class="px-4 py-2 rounded-xl bg-stone-100 text-xs font-bold text-stone-700">रद्द करें</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#d9531e] text-white text-xs font-bold shadow active:scale-95 transition">सेव करें ✅</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DEFAULT DATA & STORAGE
+    // =========================================================
+    const STORE_DATA_KEY = 'sanatan_admin_data_v1';
+    const STORE_GH_KEY = 'sanatan_admin_gh_v1';
+
+    const DEFAULT_DATA = {
+      appName: 'सनातन पूजा संग्रह',
+      appSubtitle: 'संपूर्ण धर्म ग्रंथ एवं पूजा विधि',
+      heroImage: './hero.jpg',
+      categories: [
+        { id: 'din-pooja', title: 'दिन के अनुसार पूजा', subtitle: 'सोमवार से रविवार दैनिक पूजा विधि', emoji: '🪔', gradient: 'from-orange-500 to-amber-600', image: '' },
+        { id: 'aarti', title: 'आरती संग्रह', subtitle: 'प्रमुख देवी-देवताओं की आरती', emoji: '🔥', gradient: 'from-red-500 to-orange-600', image: '' },
+        { id: 'chalisa', title: 'चालीसा संग्रह', subtitle: 'हनुमान, गणेश व अन्य पावन चालीसा', emoji: '🙏', gradient: 'from-amber-500 to-yellow-600', image: '' },
+        { id: 'mantra', title: 'मन्त्र संग्रह', subtitle: 'वैदिक एवं सिद्ध मन्त्र अर्थ सहित', emoji: '🕉️', gradient: 'from-rose-600 to-red-700', image: '' },
+        { id: 'gita', title: 'श्रीमद्भगवद्गीता', subtitle: 'प्रमुख अध्याय, श्लोक एवं सरल अर्थ', emoji: '📖', gradient: 'from-indigo-600 to-blue-700', image: '' },
+        { id: 'ramcharitmanas', title: 'श्रीरामचरितमानस', subtitle: 'बालकाण्ड व सुन्दरकाण्ड की पावन चौपाइयाँ', emoji: '🏹', gradient: 'from-emerald-600 to-teal-700', image: '' },
+        { id: 'vrat', title: 'व्रत और उत्सव', subtitle: 'एकादशी, नवरात्रि व महाशिवरात्रि विधि', emoji: '🌺', gradient: 'from-pink-600 to-rose-600', image: '' },
+        { id: 'stotra', title: 'स्तोत्र संग्रह', subtitle: 'पावन स्तोत्र व ध्यान श्लोक', emoji: '✨', gradient: 'from-purple-600 to-violet-700', image: '' },
+        { id: 'kavach', title: 'सम्पूर्ण कवच संग्रह', subtitle: 'श्री दुर्गा एवं नारायण कवच पाठ', emoji: '🛡️', gradient: 'from-amber-600 to-red-700', image: '' },
+        { id: 'sahasranam', title: 'सहस्त्रनाम व नामावली', subtitle: 'विष्णु व ललिता सहस्त्रनाम परिचय', emoji: '📜', gradient: 'from-cyan-600 to-blue-700', image: '' },
+        { id: 'katha', title: 'पौराणिक कथाएँ', subtitle: 'प्रेरक धर्म कथाएँ एवं महात्म्य', emoji: '📚', gradient: 'from-teal-600 to-emerald-700', image: '' },
+        { id: 'havan', title: 'सम्पूर्ण हवन विधि', subtitle: 'दैनिक सरल हवन व आहुति मन्त्र', emoji: '🪵', gradient: 'from-orange-600 to-red-600', image: '' },
+        { id: 'sanskar', title: 'संस्कार विधि', subtitle: 'हिन्दू धर्म के सोलह प्रमुख संस्कार', emoji: '🪷', gradient: 'from-fuchsia-600 to-purple-700', image: '' },
+        { id: 'bhajan', title: 'भजन संग्रह', subtitle: 'मधुर भक्ति भजन एवं संकीर्तन', emoji: '🎵', gradient: 'from-rose-500 to-pink-600', image: '' }
+      ],
+      items: [
+        {
+          id: 'aarti-ganesh',
+          category: 'aarti',
+          title: 'श्री गणेश जी की आरती',
+          subtitle: 'जय गणेश जय गणेश देवा',
+          keywords: 'ganesh aarti jai ganesh deva',
+          image: '',
+          content: 'जय गणेश जय गणेश, जय गणेश देवा।\nमाता जाकी पार्वती, पिता महादेवा॥\n\nएक दंत दयावंत, चार भुजा धारी।\nमाथे सिंदूर सोहे, मूसे की सवारी॥'
+        },
+        {
+          id: 'chalisa-hanuman',
+          category: 'chalisa',
+          title: 'श्री हनुमान चालीसा',
+          subtitle: 'संपूर्ण दोहा एवं चौपाई',
+          keywords: 'hanuman chalisa bajrangbali',
+          image: '',
+          content: '॥ दोहा ॥\nश्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥'
+        }
+      ]
+    };
+
+    function safeRead(k, fb) {
+      try {
+        const raw = localStorage.getItem(k);
+        return raw ? JSON.parse(raw) : fb;
+      } catch (e) { return fb; }
+    }
+    function safeWrite(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    }
+
+    const state = {
+      tab: 'items', // 'items' | 'categories' | 'branding' | 'publish'
+      filterCat: 'all',
+      search: '',
+      data: safeRead(STORE_DATA_KEY, JSON.parse(JSON.stringify(DEFAULT_DATA))),
+      gh: safeRead(STORE_GH_KEY, {
+        owner: 'sanatan-pooja',
+        repo: 'sanatan-pooja',
+        branch: 'main',
+        filePath: 'data.json',
+        token: ''
+      }),
+      editingItemId: null,
+      editingCatId: null,
+      tempItemImage: '',
+      tempCatImage: '',
+      publishing: false
+    };
+
+    function persistData() {
+      safeWrite(STORE_DATA_KEY, state.data);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden', 'toast-anim');
+      void t.offsetWidth;
+      t.classList.add('toast-anim');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    // =========================================================
+    // 2. IMAGE COMPRESSOR (PHONE GALLERY -> LIGHTWEIGHT BASE64)
+    // =========================================================
+    function compressImageFile(file, maxDim, callback) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+            else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          callback(dataUrl);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================
+    // 3. CSV IMPORTER (IMPORTS OUR AARTI / CHALISA / STOTRA CSVs)
+    // =========================================================
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], field = '', inQ = false;
+      const clean = text.replace(/^\uFEFF/, '');
+      for (let i = 0; i < clean.length; i++) {
+        const c = clean[i], n = clean[i + 1];
+        if (inQ) {
+          if (c === '"' && n === '"') { field += '"'; i++; }
+          else if (c === '"') inQ = false;
+          else field += c;
+        } else {
+          if (c === '"') inQ = true;
+          else if (c === ',') { row.push(field); field = ''; }
+          else if (c === '\r' && n === '\n') { row.push(field); rows.push(row); row = []; field = ''; i++; }
+          else if (c === '\n' || c === '\r') { row.push(field); rows.push(row); row = []; field = ''; }
+          else field += c;
+        }
+      }
+      if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+      return rows;
+    }
+
+    function importCSVText(csvText) {
+      const rows = parseCSV(csvText);
+      if (rows.length === 0) return 0;
+      let startIdx = 0;
+      const first = rows[0].map((x) => x.trim().toLowerCase());
+      if (first.includes('title') && first.includes('content')) startIdx = 1;
+
+      let added = 0;
+      for (let i = startIdx; i < rows.length; i++) {
+        const cols = rows[i];
+        if (cols.length < 6) continue;
+        const [idRaw, catRaw, title, subtitle, keywords, content] = cols.map((x) => (x || '').trim());
+        if (!title || !content) continue;
+        const catId = (catRaw || 'aarti').toLowerCase().replace(/\s+/g, '-');
+        if (!state.data.categories.some((c) => c.id === catId)) {
+          state.data.categories.push({
+            id: catId,
+            title: catRaw || catId,
+            subtitle: 'नया संग्रह',
+            emoji: '🕉️',
+            gradient: 'from-orange-500 to-amber-600',
+            image: ''
+          });
+        }
+        const id = idRaw || ('item_' + Date.now() + '_' + i);
+        const existingIdx = state.data.items.findIndex((it) => it.id === id);
+        const obj = { id, category: catId, title, subtitle, keywords, content, image: existingIdx >= 0 ? (state.data.items[existingIdx].image || '') : '' };
+        if (existingIdx >= 0) state.data.items[existingIdx] = obj;
+        else state.data.items.push(obj);
+        added++;
+      }
+      persistData();
+      return added;
+    }
+
+    // =========================================================
+    // 4. GITHUB DIRECT LIVE SYNC (LOAD & PUBLISH data.json)
+    // =========================================================
+    async function loadFromGitHub() {
+      const { owner, repo, branch, filePath } = state.gh;
+      if (!owner || !repo) {
+        showToast('पहले GitHub Owner और Repo नाम भरें');
+        return;
+      }
+      try {
+        showToast('GitHub से data.json लोड हो रहा है...');
+        const url = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}?_t=${Date.now()}`;
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('फाइल नहीं मिली (पहली बार Publish करके बनाएं)');
+        const json = await res.json();
+        if (json && Array.isArray(json.categories) && Array.isArray(json.items)) {
+          state.data = json;
+          persistData();
+          render();
+          showToast(`✅ लोड हो गया (${json.categories.length} श्रेणियाँ, ${json.items.length} पाठ)`);
+        } else {
+          throw new Error('data.json फॉर्मेट सही नहीं है');
+        }
+      } catch (e) {
+        showToast('⚠️ ' + e.message);
+      }
+    }
+
+    async function publishToGitHub() {
+      const { owner, repo, branch, filePath, token } = state.gh;
+      if (!owner || !repo || !token) {
+        state.tab = 'publish';
+        render();
+        showToast('पहले GitHub टैब में अपना Token सेव करें');
+        return;
+      }
+      state.publishing = true;
+      render();
+      try {
+        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
+        let sha = null;
+        const getRes = await fetch(apiUrl + `?ref=${encodeURIComponent(branch)}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+        });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+        const jsonStr = JSON.stringify(state.data, null, 2);
+        const bytes = new TextEncoder().encode(jsonStr);
+        let binary = '';
+        bytes.forEach((b) => { binary += String.fromCharCode(b); });
+        const contentB64 = btoa(binary);
+
+        const body = {
+          message: `Admin Panel Update (${state.data.items.length} items)`,
+          content: contentB64,
+          branch
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+        if (!putRes.ok) {
+          const err = await putRes.json().catch(() => ({}));
+          throw new Error(err.message || 'Publish फेल हुआ — Token permission जांचें');
+        }
+        showToast('🚀 लाइव पब्लिश हो गया! अब सभी के ऐप में दिखने लगेगा ✅');
+      } catch (e) {
+        showToast('❌ ' + e.message);
+      } finally {
+        state.publishing = false;
+        render();
+      }
+    }
+
+    function downloadDataJson() {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('data.json डाउनलोड हो गई!');
+    }
+
+    // =========================================================
+    // 5. RENDER VIEWS
+    // =========================================================
+    function renderItemsTab() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.data.items.filter((it) => {
+        if (state.filterCat !== 'all' && it.category !== state.filterCat) return false;
+        if (!q) return true;
+        return (it.title + ' ' + it.subtitle + ' ' + it.keywords).toLowerCase().includes(q);
+      });
+
+      const catOpts = `<option value="all">सभी श्रेणियाँ (${state.data.items.length})</option>` +
+        state.data.categories.map((c) => {
+          const cnt = state.data.items.filter((i) => i.category === c.id).length;
+          return `<option value="${escapeHtml(c.id)}" ${state.filterCat === c.id ? 'selected' : ''}>${c.emoji} ${escapeHtml(c.title)} (${cnt})</option>`;
+        }).join('');
+
+      const listHtml = filtered.length === 0
+        ? `<div class="card p-6 text-center text-xs text-stone-500">इस श्रेणी में अभी कोई पाठ नहीं है। ऊपर "+ नया पाठ जोड़ें" या "CSV इम्पोर्ट" दबाएं।</div>`
+        : filtered.map((it) => {
+            const cat = state.data.categories.find((c) => c.id === it.category);
+            const realIdx = state.data.items.findIndex((x) => x.id === it.id);
+            return `
+              <div class="card p-3 flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-orange-50 border border-[#eeddcc] flex items-center justify-center overflow-hidden shrink-0 text-xl">
+                  ${it.image ? `<img src="${it.image}" alt="" class="w-full h-full object-cover" />` : (cat ? cat.emoji : '📖')}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="text-sm font-bold truncate">${escapeHtml(it.title)}</h3>
+                    ${it.image ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold shrink-0">📸 फोटो</span>` : ''}
+                  </div>
+                  <p class="text-[11px] text-stone-500 truncate">${escapeHtml(cat ? cat.title : it.category)} • ${escapeHtml(it.subtitle)}</p>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-move-item="${realIdx}" data-dir="-1" title="ऊपर ले जाएं" class="p-1.5 rounded-lg bg-stone-100 hover:bg-orange-100"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
+                  <button type="button" data-move-item="${realIdx}" data-dir="1" title="नीचे ले जाएं" class="p-1.5 rounded-lg bg-stone-100 hover:bg-orange-100"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></button>
+                  <button type="button" data-edit-item="${escapeHtml(it.id)}" title="एडिट करें" class="p-1.5 rounded-lg bg-orange-100 text-[#b9380b]"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                  <button type="button" data-del-item="${escapeHtml(it.id)}" title="हटाएं" class="p-1.5 rounded-lg bg-red-50 text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="btn-add-item" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-[#d9531e] text-white text-xs font-bold shadow flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>नया पाठ / फोटो जोड़ें</span>
+          </button>
+          <label for="csv-import-input" class="cursor-pointer py-2.5 px-3.5 rounded-xl bg-white border border-[#eeddcc] text-xs font-bold text-[#b9380b] flex items-center gap-1.5 shadow-xs">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>CSV इम्पोर्ट</span>
+          </label>
+          <input id="csv-import-input" type="file" accept=".csv,text/csv" class="hidden" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <select id="filter-cat-select" class="px-3 py-2.5 rounded-xl card text-xs font-bold focus:outline-none focus:ring-2 focus:ring-orange-500">
+            ${catOpts}
+          </select>
+          <input id="items-search-input" type="text" value="${escapeHtml(state.search)}" placeholder="पाठ खोजें... (जैसे: गणेश, हनुमान)" class="px-3 py-2.5 rounded-xl card text-xs focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+
+        <div class="space-y-2">${listHtml}</div>
+      `;
+    }
+
+    function renderCategoriesTab() {
+      const listHtml = state.data.categories.map((cat, idx) => {
+        const cnt = state.data.items.filter((i) => i.category === cat.id).length;
+        return `
+          <div class="card p-3 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-orange-50 border border-[#eeddcc] flex items-center justify-center overflow-hidden shrink-0 text-2xl">
+              ${cat.image ? `<img src="${cat.image}" alt="" class="w-full h-full object-cover" />` : escapeHtml(cat.emoji)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-sm font-bold truncate">${idx + 1}. ${escapeHtml(cat.title)}</h3>
+              <p class="text-[11px] text-stone-500 truncate">ID: ${escapeHtml(cat.id)} • ${cnt} पाठ</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-move-cat="${idx}" data-dir="-1" title="ऊपर ले जाएं" class="p-1.5 rounded-lg bg-stone-100 hover:bg-orange-100"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-move-cat="${idx}" data-dir="1" title="नीचे ले जाएं" class="p-1.5 rounded-lg bg-stone-100 hover:bg-orange-100"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-edit-cat="${escapeHtml(cat.id)}" title="एडिट करें" class="p-1.5 rounded-lg bg-orange-100 text-[#b9380b]"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-del-cat="${escapeHtml(cat.id)}" title="हटाएं" class="p-1.5 rounded-lg bg-red-50 text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <button id="btn-add-cat" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#d9531e] text-white text-xs font-bold shadow flex items-center justify-center gap-1.5 active:scale-95 transition">
+          <i data-lucide="folder-plus" class="w-4 h-4"></i>
+          <span>नई श्रेणी (Category) जोड़ें</span>
+        </button>
+        <p class="text-[11px] text-stone-500 px-1">⬆️ / ⬇️ तीर दबाकर तय करें कि ऐप के होम स्क्रीन पर कौनसी श्रेणी सबसे ऊपर दिखेगी।</p>
+        <div class="space-y-2">${listHtml}</div>
+      `;
+    }
+
+    function renderBrandingTab() {
+      return `
+        <div class="card p-4 space-y-3.5">
+          <h2 class="text-sm font-bold text-[#b9380b]">🎨 ऐप का नाम और होम बैनर बदलें</h2>
+          <div>
+            <label for="b-app-name" class="block text-xs font-bold text-stone-600 mb-1">ऐप का नाम (Header Title)</label>
+            <input id="b-app-name" type="text" value="${escapeHtml(state.data.appName)}" class="w-full px-3 py-2.5 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-sm font-semibold" />
+          </div>
+          <div>
+            <label for="b-app-sub" class="block text-xs font-bold text-stone-600 mb-1">टैगलाइन (Subtitle)</label>
+            <input id="b-app-sub" type="text" value="${escapeHtml(state.data.appSubtitle)}" class="w-full px-3 py-2.5 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-sm" />
+          </div>
+          <div class="p-3 rounded-xl bg-orange-50/70 border border-[#eeddcc] space-y-2">
+            <label class="block text-xs font-bold text-stone-700">🖼️ होम स्क्रीन बैनर फोटो</label>
+            ${state.data.heroImage && state.data.heroImage.startsWith('data:') ? `<img src="${state.data.heroImage}" alt="Banner" class="w-full h-32 object-cover rounded-xl" />` : `<p class="text-xs text-stone-500">वर्तमान: ${escapeHtml(state.data.heroImage || './hero.jpg')}</p>`}
+            <div class="flex items-center gap-2">
+              <label for="b-hero-file" class="cursor-pointer px-3 py-1.5 rounded-lg bg-[#d9531e] text-white text-xs font-bold inline-flex items-center gap-1">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                <span>नया बैनर चुनें</span>
+              </label>
+              <input id="b-hero-file" type="file" accept="image/*" class="hidden" />
+              <button id="btn-reset-hero" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-[#eeddcc] text-xs font-semibold">डिफ़ॉल्ट रखें</button>
+            </div>
+          </div>
+          <button id="btn-save-branding" type="button" class="w-full py-2.5 rounded-xl bg-[#d9531e] text-white text-xs font-bold shadow active:scale-95 transition">बदलाव सेव करें ✅</button>
+        </div>
+      `;
+    }
+
+    function renderPublishTab() {
+      return `
+        <div class="card p-4 space-y-3">
+          <h2 class="text-sm font-bold text-[#b9380b]">🚀 GitHub से 1-Tap Live Publish सेटअप</h2>
+          <p class="text-xs text-stone-600 leading-relaxed">यहाँ अपना <strong>GitHub Personal Access Token</strong> एक बार सेव करें। उसके बाद ऊपर <strong>Live Publish</strong> दबाते ही सभी यूजर्स के ऐप में नया डेटा, फोटो और क्रम तुरंत लाइव हो जाएगा!</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="gh-owner" class="block text-xs font-bold text-stone-600 mb-1">Owner / Org</label>
+              <input id="gh-owner" type="text" value="${escapeHtml(state.gh.owner)}" class="w-full px-3 py-2 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-xs" />
+            </div>
+            <div>
+              <label for="gh-repo" class="block text-xs font-bold text-stone-600 mb-1">Repository</label>
+              <input id="gh-repo" type="text" value="${escapeHtml(state.gh.repo)}" class="w-full px-3 py-2 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-xs" />
+            </div>
+          </div>
+          <div>
+            <label for="gh-token" class="block text-xs font-bold text-stone-600 mb-1">GitHub Personal Access Token (Sirf aapke phone mein save hoga)</label>
+            <input id="gh-token" type="password" value="${escapeHtml(state.gh.token)}" placeholder="ghp_xxxxxxxxxxxx या github_pat_xxxx" class="w-full px-3 py-2.5 rounded-xl bg-orange-50/60 border border-[#eeddcc] text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button id="btn-save-gh" type="button" class="py-2.5 rounded-xl bg-stone-800 text-white text-xs font-bold active:scale-95 transition">सेटिंग सेव करें</button>
+            <button id="btn-load-gh" type="button" class="py-2.5 rounded-xl bg-orange-100 text-[#b9380b] text-xs font-bold active:scale-95 transition">GitHub से लोड करें</button>
+          </div>
+          <button id="btn-publish-now" type="button" ${state.publishing ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-gradient-to-r from-[#b9380b] to-[#e67e22] text-white text-sm font-extrabold shadow flex items-center justify-center gap-2 active:scale-95 transition">
+            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+            <span>${state.publishing ? 'पब्लिश हो रहा है...' : '🚀 अभी Live Publish करें (data.json)'}</span>
+          </button>
+        </div>
+
+        <div class="card p-4 space-y-2.5">
+          <h3 class="text-xs font-bold text-stone-700">💾 बैकअप / मैन्युअल फाइल</h3>
+          <p class="text-[11px] text-stone-500">चाहें तो तैयार <code>data.json</code> फाइल डाउनलोड करके सीधे GitHub पर भी अपलोड कर सकते हैं।</p>
+          <button id="btn-download-json" type="button" class="w-full py-2.5 rounded-xl bg-white border border-[#eeddcc] text-xs font-bold text-[#b9380b] flex items-center justify-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>data.json डाउनलोड करें (${state.data.items.length} पाठ)</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function render() {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const active = btn.dataset.tab === state.tab;
+        btn.classList.toggle('border-amber-300', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-orange-100/80', !active);
+      });
+
+      const main = document.getElementById('admin-main');
+      if (state.tab === 'items') main.innerHTML = renderItemsTab();
+      else if (state.tab === 'categories') main.innerHTML = renderCategoriesTab();
+      else if (state.tab === 'branding') main.innerHTML = renderBrandingTab();
+      else main.innerHTML = renderPublishTab();
+
+      document.getElementById('sync-status-label').textContent =
+        `${state.data.categories.length} श्रेणियाँ • ${state.data.items.length} पाठ`;
+
+      if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+      bindDynamicEvents();
+    }
+
+    // =========================================================
+    // 6. MODALS & EVENTS
+    // =========================================================
+    function updateItemImgPreview() {
+      const box = document.getElementById('item-img-preview');
+      box.innerHTML = state.tempItemImage
+        ? `<img src="${state.tempItemImage}" alt="" class="w-full h-full object-cover" />`
+        : '🪔';
+    }
+
+    function openItemModal(itemId) {
+      const sel = document.getElementById('f-item-cat');
+      sel.innerHTML = state.data.categories.map((c) =>
+        `<option value="${escapeHtml(c.id)}">${c.emoji} ${escapeHtml(c.title)}</option>`
+      ).join('');
+
+      if (itemId) {
+        const it = state.data.items.find((x) => x.id === itemId);
+        if (!it) return;
+        state.editingItemId = itemId;
+        document.getElementById('item-modal-heading').textContent = 'पाठ संपादित करें';
+        sel.value = it.category;
+        document.getElementById('f-item-title').value = it.title;
+        document.getElementById('f-item-sub').value = it.subtitle || '';
+        document.getElementById('f-item-keys').value = it.keywords || '';
+        document.getElementById('f-item-content').value = it.content;
+        state.tempItemImage = it.image || '';
+        document.getElementById('f-item-img-url').value = (it.image && it.image.startsWith('http')) ? it.image : '';
+      } else {
+        state.editingItemId = null;
+        document.getElementById('item-modal-heading').textContent = 'नया पाठ जोड़ें';
+        if (state.filterCat !== 'all') sel.value = state.filterCat;
+        document.getElementById('f-item-title').value = '';
+        document.getElementById('f-item-sub').value = '';
+        document.getElementById('f-item-keys').value = '';
+        document.getElementById('f-item-content').value = '';
+        state.tempItemImage = '';
+        document.getElementById('f-item-img-url').value = '';
+      }
+      updateItemImgPreview();
+      document.getElementById('item-modal').classList.remove('hidden');
+    }
+
+    function updateCatImgPreview() {
+      const box = document.getElementById('cat-img-preview');
+      const em = document.getElementById('f-cat-emoji').value || '🕉️';
+      box.innerHTML = state.tempCatImage
+        ? `<img src="${state.tempCatImage}" alt="" class="w-full h-full object-cover" />`
+        : escapeHtml(em);
+    }
+
+    function openCatModal(catId) {
+      if (catId) {
+        const c = state.data.categories.find((x) => x.id === catId);
+        if (!c) return;
+        state.editingCatId = catId;
+        document.getElementById('cat-modal-heading').textContent = 'श्रेणी संपादित करें';
+        document.getElementById('f-cat-title').value = c.title;
+        document.getElementById('f-cat-id').value = c.id;
+        document.getElementById('f-cat-id').disabled = true;
+        document.getElementById('f-cat-emoji').value = c.emoji || '🕉️';
+        document.getElementById('f-cat-sub').value = c.subtitle || '';
+        state.tempCatImage = c.image || '';
+        document.getElementById('f-cat-img-url').value = (c.image && c.image.startsWith('http')) ? c.image : '';
+      } else {
+        state.editingCatId = null;
+        document.getElementById('cat-modal-heading').textContent = 'नई श्रेणी जोड़ें';
+        document.getElementById('f-cat-title').value = '';
+        document.getElementById('f-cat-id').value = '';
+        document.getElementById('f-cat-id').disabled = false;
+        document.getElementById('f-cat-emoji').value = '🕉️';
+        document.getElementById('f-cat-sub').value = '';
+        state.tempCatImage = '';
+        document.getElementById('f-cat-img-url').value = '';
+      }
+      updateCatImgPreview();
+      document.getElementById('cat-modal').classList.remove('hidden');
+    }
+
+    function bindDynamicEvents() {
+      const addItemBtn = document.getElementById('btn-add-item');
+      if (addItemBtn) addItemBtn.addEventListener('click', () => openItemModal(null));
+
+      const addCatBtn = document.getElementById('btn-add-cat');
+      if (addCatBtn) addCatBtn.addEventListener('click', () => openCatModal(null));
+
+      const filterSel = document.getElementById('filter-cat-select');
+      if (filterSel) filterSel.addEventListener('change', (e) => { state.filterCat = e.target.value; render(); });
+
+      const searchInp = document.getElementById('items-search-input');
+      if (searchInp) {
+        searchInp.addEventListener('input', (e) => {
+          state.search = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const ni = document.getElementById('items-search-input');
+          if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
+        });
+      }
+
+      const csvInp = document.getElementById('csv-import-input');
+      if (csvInp) {
+        csvInp.addEventListener('change', (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const count = importCSVText(ev.target.result);
+            render();
+            showToast(`✅ ${count} पाठ CSV से इम्पोर्ट हो गए!`);
+          };
+          reader.readAsText(f, 'UTF-8');
+        });
+      }
+
+      const saveBrand = document.getElementById('btn-save-branding');
+      if (saveBrand) {
+        saveBrand.addEventListener('click', () => {
+          state.data.appName = document.getElementById('b-app-name').value.trim() || 'सनातन पूजा संग्रह';
+          state.data.appSubtitle = document.getElementById('b-app-sub').value.trim();
+          persistData();
+          showToast('ऐप सेटिंग सेव हो गई ✅ (लाइव करने के लिए Live Publish दबाएं)');
+        });
+      }
+
+      const heroFile = document.getElementById('b-hero-file');
+      if (heroFile) {
+        heroFile.addEventListener('change', (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          compressImageFile(f, 800, (dataUrl) => {
+            state.data.heroImage = dataUrl;
+            persistData();
+            render();
+            showToast('नया बैनर फोटो लग गया 📸');
+          });
+        });
+      }
+
+      const resetHero = document.getElementById('btn-reset-hero');
+      if (resetHero) {
+        resetHero.addEventListener('click', () => {
+          state.data.heroImage = './hero.jpg';
+          persistData();
+          render();
+          showToast('डिफ़ॉल्ट बैनर सेट किया गया');
+        });
+      }
+
+      const saveGh = document.getElementById('btn-save-gh');
+      if (saveGh) {
+        saveGh.addEventListener('click', () => {
+          state.gh.owner = document.getElementById('gh-owner').value.trim();
+          state.gh.repo = document.getElementById('gh-repo').value.trim();
+          state.gh.token = document.getElementById('gh-token').value.trim();
+          safeWrite(STORE_GH_KEY, state.gh);
+          showToast('GitHub सेटिंग सेव हो गई ✅');
+        });
+      }
+
+      const loadGh = document.getElementById('btn-load-gh');
+      if (loadGh) loadGh.addEventListener('click', loadFromGitHub);
+
+      const pubNow = document.getElementById('btn-publish-now');
+      if (pubNow) pubNow.addEventListener('click', publishToGitHub);
+
+      const dlJson = document.getElementById('btn-download-json');
+      if (dlJson) dlJson.addEventListener('click', downloadDataJson);
+    }
+
+    // Delegated clicks inside main
+    document.getElementById('admin-main').addEventListener('click', (e) => {
+      const moveItem = e.target.closest('[data-move-item]');
+      if (moveItem) {
+        const idx = Number(moveItem.dataset.moveItem);
+        const dir = Number(moveItem.dataset.dir);
+        const target = idx + dir;
+        if (target >= 0 && target < state.data.items.length) {
+          const tmp = state.data.items[idx];
+          state.data.items[idx] = state.data.items[target];
+          state.data.items[target] = tmp;
+          persistData();
+          render();
+        }
+        return;
+      }
+      const editItem = e.target.closest('[data-edit-item]');
+      if (editItem) { openItemModal(editItem.dataset.editItem); return; }
+
+      const delItem = e.target.closest('[data-del-item]');
+      if (delItem) {
+        state.data.items = state.data.items.filter((x) => x.id !== delItem.dataset.delItem);
+        persistData();
+        render();
+        showToast('पाठ हटाया गया');
+        return;
+      }
+
+      const moveCat = e.target.closest('[data-move-cat]');
+      if (moveCat) {
+        const idx = Number(moveCat.dataset.moveCat);
+        const dir = Number(moveCat.dataset.dir);
+        const target = idx + dir;
+        if (target >= 0 && target < state.data.categories.length) {
+          const tmp = state.data.categories[idx];
+          state.data.categories[idx] = state.data.categories[target];
+          state.data.categories[target] = tmp;
+          persistData();
+          render();
+        }
+        return;
+      }
+      const editCat = e.target.closest('[data-edit-cat]');
+      if (editCat) { openCatModal(editCat.dataset.editCat); return; }
+
+      const delCat = e.target.closest('[data-del-cat]');
+      if (delCat) {
+        state.data.categories = state.data.categories.filter((x) => x.id !== delCat.dataset.delCat);
+        persistData();
+        render();
+        showToast('श्रेणी हटाई गई');
+      }
+    });
+
+    // Static Listeners
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => { state.tab = btn.dataset.tab; render(); });
+    });
+    document.getElementById('btn-top-publish').addEventListener('click', publishToGitHub);
+
+    document.getElementById('btn-close-item-modal').addEventListener('click', () => document.getElementById('item-modal').classList.add('hidden'));
+    document.getElementById('btn-cancel-item').addEventListener('click', () => document.getElementById('item-modal').classList.add('hidden'));
+    document.getElementById('btn-close-cat-modal').addEventListener('click', () => document.getElementById('cat-modal').classList.add('hidden'));
+    document.getElementById('btn-cancel-cat').addEventListener('click', () => document.getElementById('cat-modal').classList.add('hidden'));
+
+    document.getElementById('f-item-file').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      compressImageFile(f, 240, (dataUrl) => {
+        state.tempItemImage = dataUrl;
+        document.getElementById('f-item-img-url').value = '';
+        updateItemImgPreview();
+        showToast('फोटो लग गई 📸');
+      });
+    });
+    document.getElementById('f-item-img-url').addEventListener('input', (e) => {
+      state.tempItemImage = e.target.value.trim();
+      updateItemImgPreview();
+    });
+    document.getElementById('btn-clear-item-img').addEventListener('click', () => {
+      state.tempItemImage = '';
+      document.getElementById('f-item-img-url').value = '';
+      updateItemImgPreview();
+    });
+
+    document.getElementById('f-cat-file').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      compressImageFile(f, 240, (dataUrl) => {
+        state.tempCatImage = dataUrl;
+        document.getElementById('f-cat-img-url').value = '';
+        updateCatImgPreview();
+        showToast('श्रेणी फोटो लग गई 📸');
+      });
+    });
+    document.getElementById('f-cat-img-url').addEventListener('input', (e) => {
+      state.tempCatImage = e.target.value.trim();
+      updateCatImgPreview();
+    });
+    document.getElementById('btn-clear-cat-img').addEventListener('click', () => {
+      state.tempCatImage = '';
+      document.getElementById('f-cat-img-url').value = '';
+      updateCatImgPreview();
+    });
+
+    document.getElementById('item-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const obj = {
+        id: state.editingItemId || ('item_' + Date.now()),
+        category: document.getElementById('f-item-cat').value,
+        title: document.getElementById('f-item-title').value.trim(),
+        subtitle: document.getElementById('f-item-sub').value.trim(),
+        keywords: document.getElementById('f-item-keys').value.trim(),
+        image: state.tempItemImage,
+        content: document.getElementById('f-item-content').value.trim()
+      };
+      if (state.editingItemId) {
+        const idx = state.data.items.findIndex((x) => x.id === state.editingItemId);
+        if (idx >= 0) state.data.items[idx] = obj;
+      } else {
+        state.data.items.unshift(obj);
+      }
+      persistData();
+      document.getElementById('item-modal').classList.add('hidden');
+      render();
+      showToast('पाठ सेव हो गया ✅ (लाइव करने के लिए Live Publish दबाएं)');
+    });
+
+    document.getElementById('cat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('f-cat-id').value.trim().toLowerCase().replace(/\s+/g, '-');
+      const obj = {
+        id,
+        title: document.getElementById('f-cat-title').value.trim(),
+        subtitle: document.getElementById('f-cat-sub').value.trim(),
+        emoji: document.getElementById('f-cat-emoji').value.trim() || '🕉️',
+        gradient: 'from-orange-500 to-amber-600',
+        image: state.tempCatImage
+      };
+      if (state.editingCatId) {
+        const idx = state.data.categories.findIndex((x) => x.id === state.editingCatId);
+        if (idx >= 0) {
+          obj.gradient = state.data.categories[idx].gradient || obj.gradient;
+          state.data.categories[idx] = obj;
+        }
+      } else {
+        state.data.categories.push(obj);
+      }
+      persistData();
+      document.getElementById('cat-modal').classList.add('hidden');
+      render();
+      showToast('श्रेणी सेव हो गई ✅');
+    });
+
+    // Init
+    render();
+  </script>
+</body>
+</html>

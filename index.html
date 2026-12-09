@@ -227,6 +227,7 @@
     const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTOYkFuUtdsjo3YaSpTdAoX-M8shZNPdAxeiDpg1LGXz4j_gk31XnBJRcOzlNXeqPkUGJq1Q0KzK0ID/pub?output=csv';
     const APP_BUILD_NUMBER = __APP_BUILD_NUMBER__;
     const GITHUB_RELEASES_API = 'https://api.github.com/repos/sanatan-pooja/sanatan-pooja/releases/latest';
+    const ADMIN_DATA_JSON_URL = 'https://sanatan-pooja.github.io/sanatan-pooja/data.json';
 
     // =========================================================
     // 1. AUTHENTIC DEVOTIONAL CONTENT DATABASE (BUILT-IN + LIVE)
@@ -1294,11 +1295,17 @@
       fontSize: 'sanatan_app_fontsize_v1',
       mala: 'sanatan_app_mala_v1',
       sheetCache: 'sanatan_app_sheet_cache_v1',
-      sheetSyncTime: 'sanatan_app_sheet_sync_time_v1'
+      sheetSyncTime: 'sanatan_app_sheet_sync_time_v1',
+      adminCache: 'sanatan_app_admin_cache_v1'
     };
 
     let CATEGORIES = [...BASE_CATEGORIES];
     let ITEMS = [...BASE_ITEMS];
+    let APP_BRAND = {
+      appName: 'सनातन पूजा संग्रह',
+      appSubtitle: 'संपूर्ण धर्म ग्रंथ एवं पूजा विधि',
+      heroImage: './hero.jpg'
+    };
 
     const MALA_MANTRAS = [
       'ॐ नमः शिवाय',
@@ -1616,8 +1623,8 @@
       if (state.view === 'home') {
         btnBack.classList.add('hidden');
         brandOm.classList.remove('hidden');
-        titleEl.textContent = 'सनातन पूजा संग्रह';
-        subEl.textContent = 'संपूर्ण धर्म ग्रंथ एवं पूजा विधि';
+        titleEl.textContent = APP_BRAND.appName || 'सनातन पूजा संग्रह';
+        subEl.textContent = APP_BRAND.appSubtitle || 'संपूर्ण धर्म ग्रंथ एवं पूजा विधि';
       } else if (state.view === 'category') {
         const cat = CATEGORIES.find((c) => c.id === state.selectedCategoryId);
         btnBack.classList.remove('hidden');
@@ -1700,8 +1707,8 @@
         return `
           <button type="button" data-open-cat="${cat.id}" class="surface-card rounded-2xl p-3.5 text-left hover:shadow-md active:scale-[0.98] transition flex flex-col justify-between gap-2.5">
             <div class="flex items-center justify-between">
-              <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${cat.gradient} flex items-center justify-center text-2xl shadow-sm">
-                ${cat.emoji}
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${cat.gradient || 'from-orange-500 to-amber-600'} flex items-center justify-center text-2xl shadow-sm overflow-hidden">
+                ${cat.image ? `<img src="${cat.image}" alt="" class="w-full h-full object-cover" />` : (cat.emoji || '🕉️')}
               </div>
               <span class="text-[11px] font-bold px-2 py-0.5 rounded-full surface-subtle text-[#d9531e]">${count} पाठ</span>
             </div>
@@ -1717,7 +1724,7 @@
         <div class="p-4 space-y-4">
           <!-- Hero Devotional Banner -->
           <div class="relative rounded-2xl overflow-hidden shadow-md h-44">
-            <img src="./hero.jpg" alt="मंदिर आरती एवं दीपक" class="w-full h-full object-cover" />
+            <img src="${APP_BRAND.heroImage || './hero.jpg'}" alt="मंदिर आरती एवं दीपक" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent flex flex-col justify-end p-4 text-white">
               <span class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-amber-300 mb-1">
                 <span>✨</span> आज की विशेष पूजा
@@ -1770,8 +1777,8 @@
       return `
         <div class="surface-card rounded-2xl p-3.5 flex items-center justify-between gap-3 hover:shadow-sm transition">
           <button type="button" data-open-item="${item.id}" class="flex items-center gap-3 text-left flex-1 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${cat ? cat.gradient : 'from-orange-500 to-amber-500'} flex items-center justify-center text-lg shrink-0 shadow-xs">
-              ${cat ? cat.emoji : '📖'}
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${cat && cat.gradient ? cat.gradient : 'from-orange-500 to-amber-500'} flex items-center justify-center text-lg shrink-0 shadow-xs overflow-hidden">
+              ${item.image ? `<img src="${item.image}" alt="" class="w-full h-full object-cover" />` : (cat && cat.image ? `<img src="${cat.image}" alt="" class="w-full h-full object-cover" />` : (cat ? cat.emoji : '📖'))}
             </div>
             <div class="min-w-0">
               <h3 class="text-sm font-bold truncate">${item.title}</h3>
@@ -1844,7 +1851,7 @@
           <!-- Reading Card -->
           <article class="surface-card rounded-2xl p-5 sm:p-6 shadow-sm">
             <div class="text-center pb-4 mb-4 border-b border-[var(--border-soft)]">
-              <div class="text-2xl mb-1">ॐ</div>
+              ${item.image ? `<img src="${item.image}" alt="${escapeHtml(item.title)}" class="w-24 h-24 rounded-2xl object-cover mx-auto mb-2.5 shadow-md border-2 border-orange-200" />` : `<div class="text-2xl mb-1">ॐ</div>`}
               <h2 class="text-xl font-bold text-[#d9531e]">${item.title}</h2>
               <p class="text-xs text-muted mt-1">${item.subtitle}</p>
             </div>
@@ -2243,7 +2250,10 @@
 
       const syncBtn = document.getElementById('btn-sync-sheet');
       if (syncBtn) {
-        syncBtn.addEventListener('click', () => syncFromGoogleSheet(true));
+        syncBtn.addEventListener('click', async () => {
+          const ok = await syncFromAdminPanel(true);
+          if (!ok) syncFromGoogleSheet(true);
+        });
       }
 
       const shareAppBtn = document.getElementById('btn-share-app');
@@ -2477,6 +2487,70 @@
       }
     }
 
+    function applyAdminData(adminJson) {
+      if (!adminJson || typeof adminJson !== 'object') return;
+      if (adminJson.appName) APP_BRAND.appName = adminJson.appName;
+      if (adminJson.appSubtitle) APP_BRAND.appSubtitle = adminJson.appSubtitle;
+      if (adminJson.heroImage) APP_BRAND.heroImage = adminJson.heroImage;
+
+      if (Array.isArray(adminJson.categories) && adminJson.categories.length > 0) {
+        CATEGORIES = adminJson.categories.map((c) => ({
+          id: c.id,
+          title: c.title || c.id,
+          en: c.id,
+          subtitle: c.subtitle || '',
+          emoji: c.emoji || '🕉️',
+          gradient: c.gradient || 'from-orange-500 to-amber-600',
+          image: c.image || ''
+        }));
+      }
+
+      if (Array.isArray(adminJson.items) && adminJson.items.length > 0) {
+        const merged = [];
+        const seen = new Set();
+        adminJson.items.forEach((it) => {
+          if (!it || !it.title || !it.content) return;
+          const id = it.id || ('adm_' + merged.length);
+          seen.add(id);
+          merged.push({
+            id,
+            category: it.category || 'aarti',
+            title: it.title,
+            subtitle: it.subtitle || '',
+            keywords: ((it.keywords || '') + ' ' + it.title).trim(),
+            image: it.image || '',
+            content: it.content
+          });
+        });
+        // Keep any built-in items not yet overridden in admin
+        BASE_ITEMS.forEach((b) => {
+          if (!seen.has(b.id)) merged.push(b);
+        });
+        ITEMS = merged;
+      }
+    }
+
+    function loadCachedAdminData() {
+      const cached = safeRead(STORAGE_KEYS.adminCache, null);
+      if (cached) applyAdminData(cached);
+    }
+
+    async function syncFromAdminPanel(showFeedback) {
+      try {
+        const res = await fetch(ADMIN_DATA_JSON_URL + '?_t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return false;
+        const json = await res.json();
+        if (json && Array.isArray(json.categories) && Array.isArray(json.items)) {
+          safeWrite(STORAGE_KEYS.adminCache, json);
+          applyAdminData(json);
+          render();
+          if (showFeedback) showToast('✅ Admin Panel से ' + json.items.length + ' पाठ और फोटो अपडेट हो गए!');
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
     async function syncFromGoogleSheet(showFeedback) {
       if (!GOOGLE_SHEET_CSV_URL || !GOOGLE_SHEET_CSV_URL.trim().startsWith('http')) {
         if (showFeedback) showToast('पहले index.html में Google Sheet CSV लिंक जोड़ें');
@@ -2585,9 +2659,10 @@
       history.replaceState({ view: 'home', selectedCategoryId: null, selectedItemId: null, previousView: 'home' }, '');
     } catch (e) {}
     loadCachedSheetItems();
+    loadCachedAdminData();
     applyTheme();
     render();
-    syncFromGoogleSheet(false);
+    syncFromAdminPanel(false).then((ok) => { if (!ok) syncFromGoogleSheet(false); });
 
     async function checkForAppUpdate() {
       try {
