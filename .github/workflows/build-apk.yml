@@ -160,6 +160,39 @@ jobs:
               m = m.replace('<application', '    ' + perm_tag + '\n    <application', 1)
               open(manifest_path, 'w', encoding='utf-8').write(m)
 
+          # 3c. Custom Diya Notification Small Icon (replaces default 'i' icon in status bar)
+          drawable_dir = os.path.join(res_dir, 'drawable')
+          os.makedirs(drawable_dir, exist_ok=True)
+          with open(os.path.join(drawable_dir, 'ic_stat_diya.xml'), 'w', encoding='utf-8') as f:
+            f.write("""<vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp"
+              android:height="24dp"
+              android:viewportWidth="24"
+              android:viewportHeight="24">
+              <path
+                  android:fillColor="#FFFFFF"
+                  android:pathData="M12,2.2C12,2.2 8.8,6.4 8.8,9.2C8.8,11.0 10.2,12.5 12,12.5C13.8,12.5 15.2,11.0 15.2,9.2C15.2,6.4 12,2.2 12,2.2Z" />
+              <path
+                  android:fillColor="#FFFFFF"
+                  android:pathData="M2.5,14.2C3.8,18.0 7.5,20.3 12,20.3C16.5,20.3 20.2,18.0 21.5,14.2L12,15.8Z" />
+              <path
+                  android:fillColor="#FFFFFF"
+                  android:pathData="M8.8,21.0L15.2,21.0L14.4,22.4L9.6,22.4Z" />
+          </vector>
+          """)
+
+          import json
+          cap_cfg_path = 'android/app/src/main/assets/capacitor.config.json'
+          if os.path.exists(cap_cfg_path):
+            cfg = json.load(open(cap_cfg_path, encoding='utf-8'))
+            cfg.setdefault('plugins', {})
+            cfg['plugins']['LocalNotifications'] = {
+              'smallIcon': 'ic_stat_diya',
+              'iconColor': '#d9531e'
+            }
+            with open(cap_cfg_path, 'w', encoding='utf-8') as f:
+              json.dump(cfg, f, indent=2)
+
           # 4. Patch android/app/build.gradle for Release Signing + Auto Version Increment
           gradle_path = 'android/app/build.gradle'
           g = open(gradle_path, encoding='utf-8').read()
